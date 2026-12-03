@@ -1,0 +1,176 @@
+TÁI KIỂM TRA ML VÀ CHATBOT — 03/12/2026
+Run kiểm tra: run_20261203_154535 / split_20261203_154409
+
+KẾT LUẬN
+Đã có cải thiện rõ rệt về pipeline và bằng chứng thực nghiệm, nhưng chưa
+đủ điều kiện tuyên bố đã hoàn tất khắc phục. Bộ pytest hiện tại đạt 27/27;
+các probe mở rộng vẫn phát hiện lỗi phủ định, từ chối, ensemble và phép
+tính precision trích xuất. Không sửa mã sản phẩm, model hoặc dữ liệu gốc.
+Phạm vi vận hành được đánh giá: demo offline một người dùng trên máy này.
+
+NHỮNG ĐIỂM ĐÃ XÁC NHẬN ĐÚNG
+- Chạy pytest hiện tại: 27 passed, 13,57 giây; không skip/xfail trong kết quả.
+- Nạp và dự đoán lại đủ 15 model trên test hiện tại. Tái tính Accuracy,
+  Macro F1, Weighted F1, Top-3, LogLoss, Brier, ECE và Mean Confidence:
+  khớp bảng và metrics trong bundle theo độ làm tròn đã công bố.
+- Tái tính Val Macro F1 cũng khớp. Các xác suất có thứ tự lớp khớp encoder.
+- CSV/JSON có cùng khóa dataset/model/run_id và cùng giá trị số (18 dòng).
+- Hash train/val/test của cả 3 bộ khớp split_manifest.
+- Bộ bảng hiện có 54.005 mẫu, 377 feature nhị phân, không thiếu giá trị,
+  không lặp vector đặc trưng giữa các dòng clean_full.
+- Hai bộ text đã khử gần trùng và chia nhóm. Kiểm toán độc lập dùng cùng
+  biểu diễn char_wb 3–5 fit trên clean_full để đối chiếu nhóm, không tìm
+  thấy cặp xuyên split có similarity >= 0,80. Đây là kiểm tra theo biểu
+  diễn/ngưỡng đó, không phải xác minh nguồn gốc ngữ nghĩa của từng câu.
+- TF-IDF của classifier đã vào Pipeline của CV calibration, tránh nhìn
+  vocabulary/IDF của fold calibration. Có CI, báo cáo theo lớp và reliability.
+- Các lỗi phủ định cũ, parity chat/CSV cho câu có triệu chứng, đầu vào rỗng
+  và giá trị không nhị phân trong test hiện có đều pass.
+- AppTest khởi động không exception. Source hash không thay đổi trong
+  các probe chính của lần tái kiểm tra.
+
+CẦN SỬA
+
+1. P1 — PHỦ ĐỊNH VẪN SAI VỚI CÂU NGOÀI BỘ TEST
+Vị trí: 01_ma_nguon/ung_dung/bo_tra_loi_chatbot.py:274–294.
+Trường hợp thực tế đã chạy:
+- 'Tôi không chỉ sốt mà còn ho.' -> chỉ giữ cough, mất fever.
+- 'Tôi không bị sốt, ho hay khó thở.' -> bật cough, shortness of breath,
+  difficulty breathing, mặc dù đó là danh sách triệu chứng bị phủ định.
+- 'Tôi không ho và tôi bị sốt cao.' -> không giữ feature nào, mất fever.
+- 'I am not only coughing but also have fever.' -> chỉ giữ fever, mất cough.
+Nguyên nhân: tách mệnh đề bằng dấu phẩy rồi xóa toàn bộ phần sau từ phủ
+định, không phân biệt danh sách phủ định với câu ghép hoặc 'không chỉ'.
+Sửa nhỏ nhất: xử lý ngoại lệ 'không chỉ/not only', phạm vi danh sách và
+mệnh đề có chủ ngữ/khẳng định mới; bổ sung test các câu trên.
+Nếu bỏ qua: parser vẫn đảo ý người dùng dù 27 test hiện có xanh.
+
+2. P1 — CHƯA CÓ CƠ CHẾ TỪ CHỐI THỐNG NHẤT CHO CHAT VÀ BATCH
+Vị trí: bo_tra_loi_chatbot.py:355–378, 459–488;
+ung_dung/khu_vuc_hang_loat.py:19–38.
+- 'hello' được chat chấp nhận (no_feature_matched=False), trả drug reaction
+  8,56%; một từ thuộc vocabulary không đồng nghĩa là có triệu chứng.
+- 'Tôi không ho, không sốt.' được chat đánh dấu no_feature_matched=True,
+  nhưng CSV và nhập nhiều dòng vẫn xuất Phản ứng/Dị ứng thuốc 8,64%.
+- Câu ngoài phạm vi có thêm 'đau đầu' vẫn được ép vào các nhãn trong tập.
+Nguyên nhân: chat chỉ kiểm tra vector rỗng; batch không xử lý trạng thái
+từ chối và _predict_text_lines lấy predictions[0] vô điều kiện.
+Sửa: có hợp đồng kết quả chung với status/reason, dùng chung cho 3 lối
+nhập; không xuất bệnh với dòng đã bị từ chối. Đánh giá ngưỡng/gating trên
+validation/QA phù hợp, không đặt ngưỡng tùy ý từ Test.
+Nếu bỏ qua: thông báo rejection 100% trên 5 câu hiện tại tạo cảm giác
+bảo đảm trong khi những câu rất đơn giản khác vẫn bị phân loại thành bệnh.
+
+3. P1 — BẬT ENSEMBLE NHƯNG APP KHÔNG DÙNG TRỌNG SỐ ĐÃ ĐÁNH GIÁ
+Vị trí: ung_dung/app_streamlit.py:107–129.
+Ba bộ trọng số hiện tại đều chỉ có một model có trọng số dương:
+- symptom2disease: SVC=1; symptom_to_diagnosis: SVC=1; tabular: NB=1.
+App chỉ gán ensemble_bundles nếu len(loaded)>=2. Do đó cả 3 bộ đều rơi
+về model đang chọn thay vì model có trọng số 1.
+Đã kiểm tra AppTest: bật checkbox ensemble với cấu hình mặc định vẫn
+hiển thị 'Đối chiếu với Symptom2Disease · Naive Bayes', trong khi artifact
+ensemble yêu cầu SVC. Không gửi chat hoặc ghi lịch sử trong probe này.
+Sửa: chấp nhận một model dương và gọi đúng kết quả tối ưu, hoặc hiển thị
+rõ ensemble suy biến thành model đơn và chuyển sang model đó.
+Nếu bỏ qua: bảng đối chứng và hành vi demo là hai cấu hình khác nhau.
+
+4. P1 — PRECISION TRÍCH XUẤT 1,0 CHƯA PHẢI PHÉP ĐO ĐẦY ĐỦ
+Vị trí: danh_gia/danh_gia_chatbot_tieng_viet.py:37–55.
+False positive chỉ được cộng ở các câu should_reject thuộc category
+khong_trieu_chung. Trên câu có triệu chứng, các triệu chứng trích xuất
+thừa không bị trừ. TP/recall lại tìm substring trong toàn mapped_text,
+bao gồm cả văn bản gốc, thay vì đối chiếu tập symptom ID đã trích xuất.
+Đã thực hiện mutation check chỉ trên evaluator, trong thư mục tạm:
+thêm triệu chứng giả 'cough' vào kết quả trích xuất của qa_01 vốn không
+có cough. Precision vẫn 1,0 và F1 vẫn 0,9706; không giảm so với ban đầu.
+Đây là lỗi cách đo, không phải thử thay đổi mô hình hay dữ liệu thật.
+Sửa: ground truth và prediction dùng cùng tập symptom ID chuẩn hóa;
+tính TP/FP/FN trên mọi câu, tách đo phủ định với phân loại.
+Nếu bỏ qua: không thể dùng F1=0,9706 để chứng minh extraction đã gần hoàn hảo.
+
+5. P1 — TRAIN RIÊNG MỘT DATASET GHI ĐÈ BẢNG TOÀN DỰ ÁN
+Vị trí: huan_luyen/train_15_to_hop.py:496–498, 657–681.
+--dataset chỉ chạy một bộ, nhưng all_rows bắt đầu rỗng rồi ghi đè các
+file ket_qua_15_to_hop, ensemble, manifest_run chung. Model hai bộ còn
+lại vẫn ở thư mục model, nên artifact sẽ lệch run_id và mất bảng điểm.
+Đã thực thi main với fit/evaluation/plotting giả lập và toàn bộ đầu ra
+trong thư mục tạm: bảng ban đầu 18 dòng còn 6 dòng sau
+--dataset symptom2disease; manifest.models_count=5. Không train thực,
+không ghi đè artifact chính thức trong kiểm tra này.
+Sửa: xuất theo run riêng và chỉ publish manifest hoàn chỉnh; hoặc cấm
+ghi vào bộ artifact toàn dự án khi chạy --dataset đơn lẻ.
+Nếu bỏ qua: một lần train thử hợp lệ có thể làm hỏng bản demo đang đầy đủ.
+
+NÊN XỬ LÝ TRƯỚC KHI TUYÊN BỐ HOÀN TẤT CHẤT LƯỢNG ML
+
+6. P2 — KẾT QUẢ TIẾNG VIỆT CÒN THẤP, TẬP QA CHƯA ĐỦ ĐỂ NGHIỆM THU
+Đã tái tính trực tiếp trên 14 câu có nhãn của bộ QA kỹ thuật hiện tại,
+cùng xử lý rejection và tên bệnh như script:
+  Model                 Top-1 đúng      Top-3       Macro F1
+  Naive Bayes             4/14          71,43%        0,1310
+  Logistic Regression     3/14          78,57%        0,0729
+  LinearSVC               5/14          71,43%        0,1667
+  Random Forest           3/14          57,14%        0,1000
+  XGBoost                 2/14          35,71%        0,0875
+Tất cả từ chối hai câu tiếng Việt thiếu dấu trong tập này.
+LR tái tính khớp hoàn toàn báo cáo QA đã lưu. QA chỉ đánh giá một dataset,
+các nhãn chưa được duyệt lâm sàng và nhiều triệu chứng có thể phù hợp
+nhiều bệnh. Những số trên chỉ là độ khớp với nhãn QA, không phải ước
+lượng độ chính xác chẩn đoán. Không chọn model/tuning theo 14 câu này.
+Sửa: sửa cách đo extraction, bổ sung ground truth được duyệt/nhãn nhiều
+khả năng khi cần, tách tập phát triển với tập nghiệm thu độc lập và đo
+cả 3 dataset. Không lấy Test tiếng Anh thay cho chất lượng chat tiếng Việt.
+Nếu bỏ qua: báo cáo F1 classifier khoảng 0,98 che mất khoảng cách thực tế
+giữa cách nhập người dùng và dữ liệu train.
+
+7. P2 — MAJORITY VOTE CHỦ YẾU ĐANG LÀ TIE-BREAK
+Vị trí: tien_xu_ly/chuan_hoa_du_lieu.py:239–252.
+Đã bỏ giữ nhãn đầu và công bố chính sách, nhưng trong 1.295 vector mâu
+thuẫn ở top50 có 1.255 vector (96,91%) hòa số phiếu cao nhất; với những
+vector này mỗi nhãn chỉ có một lần xuất hiện. Nhãn được chọn bằng tần
+suất bệnh toàn cục rồi alphabet, không phải ưu thế số phiếu của vector.
+Điều này không chứng minh nhãn được chọn là sai, nhưng cũng không phải
+xác nhận nhãn đúng. Cần tách rõ tie/majority và thống kê tác động lên lớp.
+Sửa: giữ audit theo vector và quyết định tie có giải trình (loại nhóm
+mơ hồ khỏi tập đánh giá hoặc adjudication phù hợp), so sánh ảnh hưởng
+bằng quy trình không tuning trên Test. Không gọi tất cả là đã xác thực.
+Nếu bỏ qua: benchmark chỉ đo khả năng bắt chước nhãn được quy tắc gán lại.
+
+8. P2 — ĐÃ ĐO CALIBRATION NHƯNG TEXT VẪN CHƯA ĐƯỢC HIỆU CHUẨN TỐT
+Các số mới đã được tái tính, không dùng ảnh/bảng cũ:
+- LR symptom2disease: Accuracy 98,28%, mean confidence 58,85%, ECE 0,3943.
+- NB symptom2disease: ECE 0,4119.
+- SVC symptom2disease: ECE 0,1981.
+- NB tabular: ECE 0,0031, tốt hơn nhiều trên tập nội bộ hiện tại.
+Đây chủ yếu là thiếu tự tin của text, không phải khẳng định mọi model
+quá tự tin. Có biểu đồ/số đo chưa đồng nghĩa đã khắc phục confidence.
+Sửa: đánh giá lựa chọn calibration bằng OOF/train hoặc tập calibration
+độc lập phù hợp; công bố trước/sau và giữ Test ngoài quá trình chọn.
+Nếu bỏ qua: phần trăm giữa model không có ý nghĩa tin cậy đồng đều.
+
+9. P3 — MỘT SỐ NHÃN BÁO CÁO VẪN CHƯA ĐÚNG NGHĨA
+- Batch timer bắt đầu trước cả predict_proba(validation) và test, nhưng
+  chỉ chia cho số mẫu test (train_15_to_hop.py:342–345). Sửa: đo test riêng.
+- single_query_e2e chỉ gọi model trên text tiếng Anh/vector có sẵn;
+  không gồm ánh xạ Việt, gating và format kết quả (dòng 294–307).
+  Sửa: đổi nhãn thành model/pipeline latency hoặc đo predict_top_k thật.
+- Trọng số ensemble có một model bằng 1,0, nhưng ghi chú ở bộ diagnosis
+  nói 'tốt hơn' dù F1/LogLoss bằng đúng SVC. Điều kiện >= và <= đang coi
+  bằng nhau là cải thiện (dòng 649–653). Sửa: ghi bằng nhau và nêu model đơn.
+- Manifest có commit HEAD nhưng mã sản phẩm hiện còn untracked/modified;
+  commit đó chưa đại diện đủ source của run. Cần source hash/dirty flag
+  hoặc commit bản mã tương ứng trước khi khẳng định tái lập theo commit.
+
+GIỚI HẠN
+Không train lại toàn bộ; không đánh giá y khoa các nhãn; không có người
+duyệt lâm sàng. Đã đọc luồng khởi động không thấy fit/LLM API, nhưng
+chưa kiểm thử trình duyệt thủ công đầy đủ hoặc chạy trong môi trường bị
+chặn mạng. AppTest là kiểm tra Streamlit ở mức ứng dụng, không phải browser.
+
+TỆP BẰNG CHỨNG
+- tai_kiem_tra_pytest_2026-12-03.xml: kết quả 27/27 pytest.
+- tai_kiem_tra_ml_2026-12-03.json: số đo, hash source, probe thực tế,
+  mutation check evaluator và kiểm tra --dataset trong thư mục tạm.
+
+Ưu tiên: sửa 1–5 và bổ sung test tái hiện; sau đó giải quyết ground truth,
+chất lượng tiếng Việt và calibration ở 6–8 trước khi đóng băng sản phẩm.

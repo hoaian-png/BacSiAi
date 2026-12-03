@@ -32,7 +32,7 @@
 ## 4. Ba Bộ Dữ Liệu (Datasets)
 1. **`Symptom2Disease` (Kaggle — Dạng Text):** ~1.200 mẫu câu mô tả triệu chứng bằng ngôn ngữ tự nhiên (tiếng Anh), **24 nhóm bệnh**.
 2. **`gretelai/symptom_to_diagnosis` (HuggingFace — Dạng Text):** ~1.065 mẫu mô tả triệu chứng lâm sàng (tiếng Anh), **22 nhóm bệnh**.
-3. **`Disease Prediction (Symptom-Based)` (Kaggle — Dạng Tabular):** ~4.920 mẫu, **132 cột triệu chứng nhị phân (0/1)** → **41 nhóm bệnh**.
+3. **`Disease Symptom Extensive` (`dhivyeshrk/Disease-Symptom-Extensive-Clean` — Dạng Tabular):** `246.945` dòng gốc, **377 cột triệu chứng nhị phân (0/1)**; lọc Top 50 bệnh phổ biến nhất, xử lý vector trùng nhau nhiều nhãn bằng **Majority Vote** thu được **`52.750` mẫu sạch** (nâng tổng 3 bộ dữ liệu lên **`54.880` mẫu sạch**, sau khi đã khử cả câu gần trùng trên 2 bộ Text).
 
 ### Quy chuẩn Tiền xử lý & Chia tập
 - **2 bộ Text:** Chuẩn hóa văn bản, vector hóa bằng `TF-IDF` (chỉ `fit` trên tập Train, sau đó `transform` Validation/Test).

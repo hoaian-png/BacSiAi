@@ -1,0 +1,115 @@
+{
+  "split_run_id": "split_20261203_161036",
+  "random_state": 42,
+  "created_at": "2026-12-03T16:10:50",
+  "datasets": [
+    {
+      "dataset": "symptom2disease",
+      "raw_hashes": {
+        "Symptom2Disease.csv": "3ac15e98fa1e93d5"
+      },
+      "split_hashes": {
+        "clean_full_hash": "db9607b994a1bc5f",
+        "train_hash": "61e021fab518b442",
+        "val_hash": "98135004e360d35d",
+        "test_hash": "a4211c2a0cfeae9c"
+      },
+      "num_similarity_groups": 1033,
+      "sample_removed_near_duplicate_pairs": [
+        {
+          "kept_text": "I'm dripping with perspiration and can't seem to catch my breath. My throat is filled with a lot of phlegm, and I feel awful. My heart is po",
+          "removed_text": "I'm dripping with perspiration and can't seem to catch my breath. My throat is filled with a lot of phlegm, and I feel awful. My heart is po",
+          "similarity": 0.9535,
+          "same_label": true
+        },
+        {
+          "kept_text": "I've recently been suffering with chills, lethargy, a cough, a high temperature, and difficulties breathing. I've been sweating profusely an",
+          "removed_text": "I've recently been suffering with chills, lethargy, a cough, a high temperature, and difficulties breathing. I've been sweating profusely an",
+          "similarity": 0.9826,
+          "same_label": true
+        },
+        {
+          "kept_text": "I've recently been suffering with chills, lethargy, a cough, a high temperature, and difficulties breathing. I've been sweating profusely an",
+          "removed_text": "I've had chills, lethargy, a cough, a high temperature, and difficulties breathing lately. I've been sweating profusely and generally feelin",
+          "similarity": 0.9202,
+          "same_label": true
+        },
+        {
+          "kept_text": "I've been having a lot of trouble going to the bathroom lately, and it's been really painful. I've also noticed that my stool has been blood",
+          "removed_text": "I've been having a lot of trouble going to the bathroom lately. It's been really painful and I've been experiencing pain in my anus. My stoo",
+          "similarity": 0.9057,
+          "same_label": true
+        },
+        {
+          "kept_text": "I've been having a lot of trouble with my bowel movements lately. It's hard to go and it hurts when I do. My anus is really sore and it's be",
+          "removed_text": "I'm having a lot of trouble with my bowel movements lately. It's hard to go and it hurts when I do. My anus is really sore and it's been ble",
+          "similarity": 0.9959,
+          "same_label": true
+        }
+      ]
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "raw_hashes": {
+        "train.csv": "49c6a41788d2357f",
+        "test.csv": "22d7bad08d5b1659"
+      },
+      "split_hashes": {
+        "clean_full_hash": "ede5998c237eaa10",
+        "train_hash": "dcc464bd6df22dd1",
+        "val_hash": "e69fd57d97e7004a",
+        "test_hash": "5a9f445fc75c91c4"
+      },
+      "num_similarity_groups": 959,
+      "sample_removed_near_duplicate_pairs": [
+        {
+          "kept_text": "I've been feeling really thirsty and hungry lately. I also get really tired sometimes.",
+          "removed_text": "I've been feeling really thirsty and hungry lately. I also feel really tired sometimes.",
+          "similarity": 0.9736,
+          "same_label": true
+        },
+        {
+          "kept_text": "I have been experiencing headaches, blurred and distorted vision, excessive hunger, a stiff neck, depression, irritability, and visual distu",
+          "removed_text": "I have been having headaches and distorted vision, excessive hunger, a stiff neck, depression, irritability, and visual disturbance.",
+          "similarity": 0.934,
+          "same_label": true
+        },
+        {
+          "kept_text": "I have been experiencing headaches, blurred and distorted vision, excessive hunger, a stiff neck, depression, irritability, and visual distu",
+          "removed_text": "I have been experiencing headaches, as well as blurred and distorted vision, excessive hunger, a stiff neck, depression, irritability, and v",
+          "similarity": 0.9741,
+          "same_label": true
+        },
+        {
+          "kept_text": "I've been feeling really itchy all over, and I've been throwing up. I've also lost a lot of weight, and I'm always tired. My skin and my pee",
+          "removed_text": "I've been feeling really itchy all over, and I've been throwing up. I'm also really tired, and I've lost a lot of weight. My skin and my pee",
+          "similarity": 0.9446,
+          "same_label": true
+        },
+        {
+          "kept_text": "I have a sour taste in my mouth, even when I haven't eaten anything acidic. I also get hiccups and a feeling of a lump in my throat.",
+          "removed_text": "I have a sour taste in my mouth all the time, even when I haven't eaten anything acidic. I also get hiccups and a lump in my throat a lot.",
+          "similarity": 0.9616,
+          "same_label": true
+        }
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "policy": "filter_top50_keep_strict_majority_drop_ties",
+      "raw_hashes": {
+        "DiseaseSymptomExtensive.parquet": "28ba4029d78d689f"
+      },
+      "split_hashes": {
+        "clean_full_hash": "b7ccadbe33cff8b1",
+        "train_hash": "8a94ddfe1fccbe2d",
+        "val_hash": "3db29cbc76333369",
+        "test_hash": "cad41e26700dcbc3"
+      },
+      "conflicting_vectors_count": 1295,
+      "strict_majority_kept": 40,
+      "tied_vectors_dropped": 1255,
+      "total_rows_after_top50": 56599
+    }
+  ]
+}

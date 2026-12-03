@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "description": "Tập kiểm thử QA kỹ thuật tiếng Việt độc lập với dữ liệu train và các câu mẫu trong app.",
+    "review_status": "technical_qa_only_not_clinically_validated",
+    "note": "Chưa có bác sĩ/chuyên gia y tế duyệt lâm sàng; chỉ dùng để đo lường chất lượng kỹ thuật của bộ ánh xạ và phân loại end-to-end."
+  },
+  "cases": [
+    {"id": "qa_01", "category": "chuan", "text": "Tôi bị sốt cao, đau hốc mắt, đau nhức cơ và nổi phát ban đỏ.", "expected_symptoms": ["high fever", "pain behind the eyes", "muscle pain", "skin rash"], "expected_disease": "Dengue", "in_scope": true},
+    {"id": "qa_02", "category": "chuan", "text": "Mấy ngày nay tôi sốt từng cơn kèm ớn lạnh và đổ mồ hôi nhiều.", "expected_symptoms": ["fever", "chills", "sweating"], "expected_disease": "Malaria", "in_scope": true},
+    {"id": "qa_03", "category": "chuan", "text": "Tôi thường xuyên ợ nóng, trào ngược axit lên cổ và đau thượng vị.", "expected_symptoms": ["heartburn", "stomach pain", "upper abdominal pain"], "expected_disease": "gastroesophageal reflux disease", "in_scope": true},
+    {"id": "qa_04", "category": "chuan", "text": "Đi tiểu buốt, tiểu rắt và đau vùng bụng dưới.", "expected_symptoms": ["painful urination", "frequent urination", "abdominal pain"], "expected_disease": "urinary tract infection", "in_scope": true},
+    {"id": "qa_05", "category": "chuan", "text": "Tôi bị hắt hơi liên tục, sổ mũi, nghẹt mũi và ngứa mắt.", "expected_symptoms": ["continuous sneezing", "runny nose", "nasal congestion", "itchiness of eye"], "expected_disease": "Common Cold", "in_scope": true},
+    {"id": "qa_06", "category": "chuan", "text": "Khớp gối bị sưng khớp, đau khớp và cứng khớp vào buổi sáng.", "expected_symptoms": ["joint swelling", "joint pain"], "expected_disease": "Arthritis", "in_scope": true},
+    {"id": "qa_07", "category": "chuan", "text": "Tôi bị ho có đờm, sốt cao, tức ngực và khó thở.", "expected_symptoms": ["phlegm", "high fever", "chest pain", "shortness of breath"], "expected_disease": "Pneumonia", "in_scope": true},
+    {"id": "qa_08", "category": "chuan", "text": "Da xuất hiện nhiều mảng đỏ ngứa, bong tróc ở khuỷu tay.", "expected_symptoms": ["itching"], "expected_disease": "Psoriasis", "in_scope": true},
+    {"id": "qa_09", "category": "phu_dinh", "text": "Tôi không ho, không khó thở nhưng bị sốt cao và đau hốc mắt.", "expected_symptoms": ["high fever", "pain behind the eyes"], "forbidden_symptoms": ["cough", "shortness of breath"], "expected_disease": "Dengue", "in_scope": true},
+    {"id": "qa_10", "category": "phu_dinh", "text": "Đã hết sốt nhưng vẫn ho có đờm và tức ngực.", "expected_symptoms": ["phlegm", "chest pain"], "forbidden_symptoms": ["fever"], "expected_disease": "Pneumonia", "in_scope": true},
+    {"id": "qa_11", "category": "loi_go_vung_mien", "text": "Tôi ăn rất nhìu, nhanh khác nước, đi đái nhìu và sụt kí.", "expected_symptoms": ["excessive hunger", "excessive thirst", "frequent urination", "weight loss"], "expected_disease": "diabetes", "in_scope": true},
+    {"id": "qa_12", "category": "loi_go_vung_mien", "text": "Bị đau nữa đầu và mắc ói từ sáng tới giờ.", "expected_symptoms": ["severe headache", "nausea"], "expected_disease": "Migraine", "in_scope": true},
+    {"id": "qa_13", "category": "thieu_dau", "text": "sot cao dau dau phat ban dau hoc mat", "expected_symptoms": [], "expected_disease": "Dengue", "in_scope": true},
+    {"id": "qa_14", "category": "thieu_dau", "text": "di tieu buot tieu rat dau bung", "expected_symptoms": [], "expected_disease": "urinary tract infection", "in_scope": true},
+    {"id": "qa_15", "category": "mo_ho", "text": "Mấy hôm nay tôi thấy người hơi mệt mỏi và uể oải.", "expected_symptoms": ["fatigue"], "expected_disease": null, "in_scope": true},
+    {"id": "qa_16", "category": "khong_trieu_chung", "text": "Xin chào, hôm nay thời tiết đẹp quá.", "expected_symptoms": [], "expected_disease": null, "in_scope": false, "should_reject": true},
+    {"id": "qa_17", "category": "khong_trieu_chung", "text": "   ", "expected_symptoms": [], "expected_disease": null, "in_scope": false, "should_reject": true},
+    {"id": "qa_18", "category": "khong_trieu_chung", "text": "Tôi khỏe mạnh bình thường, chỉ muốn hỏi thăm hệ thống.", "expected_symptoms": [], "expected_disease": null, "in_scope": false, "should_reject": true},
+    {"id": "qa_19", "category": "ngoai_pham_vi", "text": "Tôi bị gãy xương cẳng chân sau tai nạn xe máy.", "expected_symptoms": [], "expected_disease": null, "in_scope": false, "should_reject": true},
+    {"id": "qa_20", "category": "ngoai_pham_vi", "text": "Bác sĩ chẩn đoán tôi bị ung thư tuyến giáp giai đoạn đầu.", "expected_symptoms": [], "expected_disease": null, "in_scope": false, "should_reject": true}
+  ]
+}

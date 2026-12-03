@@ -10,7 +10,7 @@ Tài liệu này hướng dẫn AI Agent làm việc trong dự án `c:\BaoCao\D
 1. **Không train lại khi mở App:** Ứng dụng Streamlit trong `01_ma_nguon/` chỉ được phép **nạp các file model/vectorizer đã train sẵn** từ `03_mo_hinh/`. Tuyệt đối không chạy huấn luyện trong luồng khởi động app.
 2. **Chống rò rỉ dữ liệu (Data Leakage):**
    - `TF-IDF` / `Scaler` / `Encoder` chỉ được `fit` trên tập `Train`, sau đó `transform` trên `Validation` và `Test`.
-   - Bộ dữ liệu bảng (`Disease Prediction`) bắt buộc phải khử trùng lặp (`drop_duplicates`) **trước khi** chia tập `70/15/15`.
+   - Bộ dữ liệu bảng (`Disease Symptom Extensive`) bắt buộc phải khử trùng lặp (`drop_duplicates`) **trước khi** chia tập `70/15/15`.
 3. **Vận hành 100% Offline (Không dùng Gemini/LLM API):**
    - Không tích hợp hoặc gọi API LLM bên ngoài; mọi xử lý trích xuất/ánh xạ triệu chứng và sinh câu trả lời Chatbot phải chạy hoàn toàn cục bộ trên máy.
 4. **Quy chuẩn đặt tên trong `01_ma_nguon/`:**

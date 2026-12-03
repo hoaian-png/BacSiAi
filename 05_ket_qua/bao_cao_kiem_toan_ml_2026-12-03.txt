@@ -1,0 +1,166 @@
+BIÊN BẢN KIỂM TOÁN ML VÀ CHATBOT — 03/12/2026
+
+Kết luận: các mô hình có học và số liệu phân loại đã kiểm chứng khớp;
+chưa đủ cơ sở coi phần trăm dự đoán là độ tin cậy cho người dùng thực tế.
+Chưa nên đóng băng sản phẩm vì còn lỗi xử lý phủ định và thiếu đánh giá
+toàn bộ chuỗi nhập tiếng Việt -> ánh xạ -> dự đoán.
+
+PHẠM VI VÀ BẰNG CHỨNG
+- Đọc quy định dự án, tiền xử lý, huấn luyện, ứng dụng và bộ test.
+- Chạy 9 test cũ: 9 pass. Nạp và dự đoán lại trên test của đủ 15 bundle.
+- Accuracy, Macro F1, Weighted F1 của cả 15 bundle khớp số liệu bảng và
+  metrics trong bundle, sau khi làm tròn 4 chữ số như pipeline.
+- AppTest khởi động được và thấy 3 tab, không có exception tại snapshot
+  kiểm tra. Đây là smoke test, chưa phải kiểm thử trình duyệt đầy đủ.
+- Bổ sung 12 ca hồi quy trong 06_kiem_thu/test_kiem_toan_ml.py.
+  Lần chạy toàn bộ cuối: 19 passed, 2 failed; có JUnit XML đi kèm.
+- Không huấn luyện lại, không sửa model, dữ liệu gốc hay mã sản phẩm.
+  Có thay đổi mã sản phẩm từ bên ngoài trong lúc kiểm tra. Các lỗi đã
+  sửa giữa chừng được ghi riêng; không dùng bằng chứng cũ để kết luận
+  mã mới còn lỗi. Kết quả áp dụng cho snapshot tại thời điểm chạy.
+
+1. P1 — PHỦ ĐỊNH CÒN SAI, ĐÃ TÁI HIỆN BẰNG TEST
+Vị trí: 01_ma_nguon/ung_dung/bo_tra_loi_chatbot.py,
+strip_negated_clauses, map_vietnamese_to_english.
+- 'no cough and no fever' vẫn tạo feature fever.
+- 'Tôi không ho nhưng sốt cao' trả về không có feature nào, mất fever.
+Nguyên nhân: regex tiếng Anh xóa một lượng từ cố định; regex tiếng Việt
+xóa cả đoạn đến dấu câu, chưa giới hạn phạm vi theo từ nối/ngữ cảnh.
+Đề nghị xử lý theo cụm triệu chứng và phạm vi phủ định, thêm ca phối hợp
+có/không, dấu phẩy, nhưng/but, and, triệu chứng đã hết và tiền sử.
+Nghiệm thu: cả hai test trên pass và không làm mất triệu chứng dương tính.
+
+2. P1 — NHÃN MÂU THUẪN BỊ GIỮ TÙY THEO THỨ TỰ DÒNG
+Vị trí: 01_ma_nguon/tien_xu_ly/chuan_hoa_du_lieu.py:178.
+Raw tabular có 246.945 dòng, 773 nhãn, 169.888 vector đặc trưng riêng.
+Có 12.634 vector giống nhau nhưng mang nhiều nhãn bệnh, liên quan đến
+39.728 dòng. Trong 52.177 dòng sạch còn 3.618 vector thuộc nhóm mâu thuẫn.
+drop_duplicates(subset=feat_cols) mặc định giữ dòng đầu, nên mất thông tin
+mơ hồ và chọn nhãn theo thứ tự nguồn. Đây là vấn đề chính sách làm sạch,
+không phải bằng chứng bộ dữ liệu có một nhãn đúng duy nhất cho mọi vector.
+Đề nghị thống kê riêng nhóm mâu thuẫn, quyết định cách loại/giữ có giải
+trình và giữ provenance; không âm thầm coi nhãn dòng đầu là ground truth.
+Nếu đổi chính sách cần chia/train/evaluate lại 15 tổ hợp phù hợp và ghi run.
+
+3. P1 — PHẦN TRĂM DỰ ĐOÁN CHƯA ĐƯỢC HIỆU CHUẨN ĐỒNG ĐỀU
+Đã đo top-label ECE bằng 10 khoảng đều trên test, chỉ dùng để chẩn đoán,
+không dùng test để chọn tham số hiệu chuẩn. ECE phụ thuộc cách chia bin
+và số mẫu; không phải chỉ số đủ để khẳng định giá trị lâm sàng.
+Ví dụ từ model đã lưu:
+  Dataset / model                 Accuracy   Mean top probability   ECE
+  symptom2disease / LR              97,19%          71,21%           25,98%
+  symptom2disease / NB              95,51%          58,38%           37,36%
+  tabular / Random Forest          96,42%          40,63%           55,79%
+  tabular / LR                      96,88%          96,47%            0,82%
+Nhiều model ở đây thiếu tự tin trên tập nội bộ, không phải tất cả đều
+quá tự tin. Không thể suy ra chất lượng confidence chỉ từ Accuracy/F1.
+UI hiện có câu giải thích điểm mô hình không phải xác suất mắc bệnh;
+đó là điểm tốt. Template JSON vẫn dùng 'chẩn đoán sơ bộ' và phần trăm.
+Đề nghị thêm reliability bins, log loss/Brier và đánh giá theo lớp;
+hiệu chuẩn bằng dự đoán ngoài fold trong train hoặc tập calibration độc lập.
+Với SVC, TF-IDF đang fit trên toàn train trước CV calibration; nên đưa
+TF-IDF vào estimator Pipeline để từng fold tự fit, tránh nhìn vocabulary/
+IDF của fold calibration. Đây không phải rò rỉ từ outer test/validation.
+Tài liệu đối chiếu:
+https://scikit-learn.org/stable/modules/calibration.html
+
+4. P2 — KHỬ TRÙNG CHÍNH XÁC CHƯA LOẠI ĐƯỢC CÂU GẦN TRÙNG
+Không tìm thấy giao nhau chính xác giữa các split bằng các test hiện có;
+hai bộ text cũng không giao nhau sau lowercase và bỏ dấu câu.
+Nhưng cosine TF-IDF ký tự 3–5, chỉ dùng phục vụ kiểm toán, phát hiện:
+- symptom2disease: 5/178 câu test gần câu train với similarity >= 0,95.
+- symptom_to_diagnosis: 1/162 câu test đạt ngưỡng đó.
+Có cặp chỉ khác 'I've been having' và 'I have been experiencing'.
+Đây là dấu hiệu nguy cơ đánh giá lạc quan do paraphrase/template, chưa
+chứng minh tất cả các cặp có chung người bệnh hoặc cùng nguồn sinh.
+Đề nghị kiểm tra nguồn và nhóm câu tương tự trước khi chia, dùng group
+split nếu xác nhận chung template/nguồn. Không tuyên bố '0 leakage' chỉ
+dựa trên so khớp dòng tuyệt đối. Ví dụ đầy đủ nằm trong JSON kiểm toán.
+
+5. P2 — ĐIỂM TEST CHƯA ĐO ĐÚNG CHẤT LƯỢNG CHATBOT TIẾNG VIỆT
+Pipeline đánh giá text tiếng Anh và vector 0/1 trực tiếp. Nó không đánh
+giá bộ ánh xạ tiếng Việt, phủ định, lỗi gõ, thiếu dấu và symptom extraction.
+Vì vậy F1 khoảng 0,97 của classifier không chứng minh chatbot tiếng Việt
+đúng 97%. Các test mới đã tìm ra sai sót mà các chỉ số này không phản ánh.
+Đề nghị tạo tập kiểm thử tiếng Việt có nhãn, duyệt thủ công, độc lập với
+câu hỏi mẫu và tuning. Báo riêng extraction precision/recall, end-to-end
+Macro F1/Top-3 và tỷ lệ từ chối; gồm câu ngoài phạm vi và không có bệnh
+trong 50 nhãn đang hỗ trợ. Phạm vi top 50 đã được đặc tả, không phải lỗi
+việc không huấn luyện đủ 773 nhãn, nhưng cần công bố rõ phạm vi.
+
+6. P2 — ENSEMBLE CHƯA CÓ THỰC NGHIỆM CHỨNG MINH CẢI THIỆN
+app_streamlit.py:107 cố định LR/SVC/NB với trọng số 0,45/0,35/0,20.
+Bảng 15 tổ hợp chưa báo điểm, hiệu chuẩn hoặc so sánh ensemble.
+Tên '3 mô hình mạnh nhất' và mô tả tăng ổn định chưa có đủ bằng chứng.
+Đề nghị chọn trọng số theo validation/OOF và so sánh với model đơn tốt
+nhất, báo rõ đây là thực nghiệm bổ sung ngoài 15 tổ hợp bắt buộc.
+
+7. P2 — TÁI LẬP VÀ ĐỒNG BỘ ARTIFACT CÒN THIẾU
+Bundle có model, vectorizer, encoder và metrics nhưng thiếu run_id,
+hash dữ liệu/split, phiên bản thư viện và phiên bản mã nguồn.
+requirements.txt chỉ đặt cận dưới phiên bản. Cấu hình XGBoost tabular
+được ghi lúc train không chứa subsample/colsample_bytree như code hiện
+tại. Không suy ra điểm đã bịa: điểm model đã kiểm chứng khớp; nhưng
+không đủ provenance để bảo đảm chạy code hiện tại tái tạo đúng bundle cũ.
+Có nhiều CSV kết quả; JSON được app ưu tiên. Trong lúc audit baseline
+tabular đã được bổ sung vào JSON nên test completeness đã pass; cần
+đồng bộ CSV, JSON, biểu đồ, bundle theo cùng run thay vì cập nhật rời.
+Đề nghị manifest và kiểm tra nhất quán theo khóa dataset/model/run_id.
+
+8. P2 — THỐNG KÊ LÀM SẠCH HIỂN THỊ CHƯA NHẤT QUÁN
+khu_vuc_thuc_nghiem.py:170 đọc duplicates_removed cho cả 3 dataset;
+JSON tabular lại dùng duplicates_removed_or_filtered, dẫn đến ô trống.
+194.768 dòng không phải toàn bộ là trùng: số đó gộp cả lọc ngoài top 50.
+Đề nghị tách missing/invalid, duplicate, conflicting và outside_top50;
+kiểm tra tổng số dòng qua từng bước và dùng cùng schema cho 3 bộ.
+
+9. P2 — CHƯA ĐO ĐỘ ỔN ĐỊNH VÀ SAI SỐ THEO LỚP
+Hai bộ text chỉ có 178 và 162 mẫu test, khoảng 6–8 mẫu mỗi bệnh.
+Một mẫu làm recall một lớp thay đổi khoảng 12,5–16,7 điểm phần trăm.
+Hiện chỉ một seed/split và chưa báo khoảng tin cậy, recall/F1 từng lớp.
+Chênh lệch F1 nhỏ giữa các model chưa đủ chứng minh model nào ổn định hơn.
+Đề nghị bootstrap khoảng tin cậy bằng dự đoán test cố định; dùng CV/
+repeated split trong train để so độ ổn định, tránh liên tục tuning trên test.
+
+10. P3 — CHỈ SỐ THỜI GIAN VÀ CONFUSION MATRIX CÒN HẠN CHẾ
+train_time_s chỉ là thời gian fit ứng viên thắng, không phải tổng tuning.
+Inference ms là predict cả batch chia số mẫu, chưa gồm tiền xử lý, predict_proba
+và render/chat; không nên dùng như độ trễ tương tác một lượt.
+Confusion matrix nhận class_names nhưng chưa dùng tên bệnh làm tick label.
+Đề nghị đổi nhãn thời gian đúng nghĩa, đo thêm độ trễ end-to-end lặp nhiều
+lần (median/p95), lưu matrix số kèm danh sách lớp, thêm nhãn trục dễ tra.
+
+11. P3 — HAI NHÁNH CẦN GIA CỐ TRONG TƯƠNG LAI
+- Nhánh model không có predict_proba tự gán confidence 100%; không xảy
+  ra với 15 bundle hiện tại, nhưng sẽ sai nếu fallback SVC được kích hoạt.
+- reorganize_raw_folders có nhánh xóa thư mục đích rồi di chuyển dữ liệu
+  gốc. Chưa thực thi nhánh đó trong audit. Nên tách migration ra khỏi
+  preprocessing và bảo vệ dữ liệu gốc theo quy định read-only của dự án.
+
+CÁC LỖI ĐÃ ĐƯỢC CẬP NHẬT BÊN NGOÀI TRONG LÚC AUDIT
+- Khớp nhầm 'ho' trong từ khác và 'ear pain' trong 'heart pain': các ca
+  tương ứng hiện pass. Thử tái dựng vector từ tên feature trên 100 dòng
+  đầu: snapshot cũ 84 mismatch, sau sửa lần kiểm tra này còn 0/100.
+- Chat/CSV bỏ qua ánh xạ tiếng Việt: 2 ca parity hiện pass.
+- CSV rỗng và tabular -1/2 không bị chặn: các ca hiện pass.
+- Thiếu baseline tabular: test JSON hiện pass; CSV vẫn cần đồng bộ.
+Các kết quả cũ trong JSON kiểm toán là bằng chứng lịch sử; ưu tiên mục
+latest_snapshot và JUnit XML cho trạng thái kiểm thử cuối.
+
+THỨ TỰ XỬ LÝ ĐỀ XUẤT
+1. Sửa hai ca phủ định còn fail, mở rộng test phạm vi phủ định.
+2. Chốt chính sách nhãn mâu thuẫn và câu gần trùng trước khi train lại.
+3. Đánh giá confidence/ensemble và tập kiểm thử tiếng Việt độc lập.
+4. Đồng bộ artifact, bổ sung provenance, kiểm tra Tab 2 và benchmark.
+
+Tệp liên quan:
+- 05_ket_qua/kiem_toan_ml_2026-12-03.json: số đo và probe thực tế.
+- 05_ket_qua/kiem_toan_pytest_2026-12-03.xml: 21 ca, 19 pass, 2 fail.
+- 06_kiem_thu/test_kiem_toan_ml.py: 12 ca hồi quy mới, không xfail.
+Lệnh chạy: .venv/Scripts/python.exe -m pytest 06_kiem_thu/ -q
+
+Giới hạn: không train lại toàn bộ; không xác minh chuyên môn y khoa của
+từng nhãn/template; chưa kiểm thử mạng bị ngắt hay UI trình duyệt đầy đủ.
+Đọc code khởi động không thấy fit model hoặc gọi LLM API. Tính đúng
+fit-train/transform-val-test của TF-IDF và LabelEncoder được xác nhận
+trong mã hiện tại; bộ test chưa chứng minh lịch sử tất cả lần train.

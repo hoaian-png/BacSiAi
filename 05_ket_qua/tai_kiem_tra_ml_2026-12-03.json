@@ -1,0 +1,703 @@
+{
+  "models": [
+    {
+      "dataset": "symptom2disease",
+      "model": "linear_svc",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.977,
+      "test_macro_f1": 0.9775,
+      "test_weighted_f1": 0.9769,
+      "test_log_loss": 0.2798,
+      "test_brier_score": 0.0894,
+      "test_ece_10bins": 0.1981,
+      "mean_confidence_pct": 77.89,
+      "test_top3_accuracy": 1.0,
+      "val_macro_f1": 0.9776,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "logistic_regression",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.9828,
+      "test_macro_f1": 0.9827,
+      "test_weighted_f1": 0.9827,
+      "test_log_loss": 0.6279,
+      "test_brier_score": 0.2356,
+      "test_ece_10bins": 0.3943,
+      "mean_confidence_pct": 58.85,
+      "test_top3_accuracy": 1.0,
+      "val_macro_f1": 0.9776,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "naive_bayes",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.977,
+      "test_macro_f1": 0.9776,
+      "test_weighted_f1": 0.9755,
+      "test_log_loss": 0.8094,
+      "test_brier_score": 0.3064,
+      "test_ece_10bins": 0.4119,
+      "mean_confidence_pct": 56.51,
+      "test_top3_accuracy": 0.9943,
+      "val_macro_f1": 0.9389,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "random_forest",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.9368,
+      "test_macro_f1": 0.9398,
+      "test_weighted_f1": 0.9383,
+      "test_log_loss": 0.4066,
+      "test_brier_score": 0.1511,
+      "test_ece_10bins": 0.1903,
+      "mean_confidence_pct": 74.65,
+      "test_top3_accuracy": 1.0,
+      "val_macro_f1": 0.9284,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "xgboost",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.8276,
+      "test_macro_f1": 0.8306,
+      "test_weighted_f1": 0.8265,
+      "test_log_loss": 0.6579,
+      "test_brier_score": 0.2613,
+      "test_ece_10bins": 0.0885,
+      "mean_confidence_pct": 75.18,
+      "test_top3_accuracy": 0.9253,
+      "val_macro_f1": 0.7709,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "linear_svc",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.8986,
+      "test_macro_f1": 0.9041,
+      "test_weighted_f1": 0.8975,
+      "test_log_loss": 0.4711,
+      "test_brier_score": 0.1763,
+      "test_ece_10bins": 0.181,
+      "mean_confidence_pct": 72.65,
+      "test_top3_accuracy": 0.973,
+      "val_macro_f1": 0.9124,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "logistic_regression",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.9054,
+      "test_macro_f1": 0.9091,
+      "test_weighted_f1": 0.9036,
+      "test_log_loss": 0.7847,
+      "test_brier_score": 0.3043,
+      "test_ece_10bins": 0.362,
+      "mean_confidence_pct": 54.34,
+      "test_top3_accuracy": 0.9797,
+      "val_macro_f1": 0.9059,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "naive_bayes",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.8784,
+      "test_macro_f1": 0.878,
+      "test_weighted_f1": 0.8775,
+      "test_log_loss": 1.0861,
+      "test_brier_score": 0.4021,
+      "test_ece_10bins": 0.4122,
+      "mean_confidence_pct": 46.62,
+      "test_top3_accuracy": 0.9595,
+      "val_macro_f1": 0.8546,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "random_forest",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.8649,
+      "test_macro_f1": 0.8685,
+      "test_weighted_f1": 0.8623,
+      "test_log_loss": 0.6208,
+      "test_brier_score": 0.2425,
+      "test_ece_10bins": 0.1923,
+      "mean_confidence_pct": 67.7,
+      "test_top3_accuracy": 0.9662,
+      "val_macro_f1": 0.8553,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "xgboost",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.8176,
+      "test_macro_f1": 0.8219,
+      "test_weighted_f1": 0.8213,
+      "test_log_loss": 0.6692,
+      "test_brier_score": 0.2768,
+      "test_ece_10bins": 0.0631,
+      "mean_confidence_pct": 76.73,
+      "test_top3_accuracy": 0.9392,
+      "val_macro_f1": 0.7492,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "linear_svc",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.953,
+      "test_macro_f1": 0.9504,
+      "test_weighted_f1": 0.953,
+      "test_log_loss": 0.1161,
+      "test_brier_score": 0.0581,
+      "test_ece_10bins": 0.0281,
+      "mean_confidence_pct": 93.79,
+      "test_top3_accuracy": 0.9981,
+      "val_macro_f1": 0.9558,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "logistic_regression",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.9541,
+      "test_macro_f1": 0.952,
+      "test_weighted_f1": 0.954,
+      "test_log_loss": 0.116,
+      "test_brier_score": 0.0579,
+      "test_ece_10bins": 0.0289,
+      "mean_confidence_pct": 92.54,
+      "test_top3_accuracy": 0.9989,
+      "val_macro_f1": 0.9555,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "naive_bayes",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.9544,
+      "test_macro_f1": 0.9521,
+      "test_weighted_f1": 0.9541,
+      "test_log_loss": 0.0737,
+      "test_brier_score": 0.0498,
+      "test_ece_10bins": 0.0031,
+      "mean_confidence_pct": 95.28,
+      "test_top3_accuracy": 0.9993,
+      "val_macro_f1": 0.9533,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "random_forest",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.9517,
+      "test_macro_f1": 0.9495,
+      "test_weighted_f1": 0.9517,
+      "test_log_loss": 0.1271,
+      "test_brier_score": 0.0623,
+      "test_ece_10bins": 0.036,
+      "mean_confidence_pct": 94.59,
+      "test_top3_accuracy": 0.9989,
+      "val_macro_f1": 0.9518,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "xgboost",
+      "run_id": "run_20261203_154535",
+      "split_run_id": "split_20261203_154409",
+      "test_accuracy": 0.9495,
+      "test_macro_f1": 0.9475,
+      "test_weighted_f1": 0.9496,
+      "test_log_loss": 0.101,
+      "test_brier_score": 0.0588,
+      "test_ece_10bins": 0.015,
+      "mean_confidence_pct": 95.37,
+      "test_top3_accuracy": 0.9989,
+      "val_macro_f1": 0.9515,
+      "mismatches": {},
+      "classes_match_probability_order": true
+    }
+  ],
+  "splits": [
+    {
+      "dataset": "symptom2disease",
+      "rows": {
+        "train": 773,
+        "val": 164,
+        "test": 174
+      },
+      "hashes": {
+        "train": "61e021fab518b442",
+        "val": "98135004e360d35d",
+        "test": "a4211c2a0cfeae9c"
+      },
+      "hashes_match_manifest": true,
+      "class_support": {
+        "train": {
+          "classes": 24,
+          "min": 22,
+          "max": 36
+        },
+        "val": {
+          "classes": 24,
+          "min": 5,
+          "max": 8
+        },
+        "test": {
+          "classes": 24,
+          "min": 5,
+          "max": 12
+        }
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "rows": {
+        "train": 713,
+        "val": 158,
+        "test": 148
+      },
+      "hashes": {
+        "train": "dcc464bd6df22dd1",
+        "val": "e69fd57d97e7004a",
+        "test": "5a9f445fc75c91c4"
+      },
+      "hashes_match_manifest": true,
+      "class_support": {
+        "train": {
+          "classes": 22,
+          "min": 22,
+          "max": 36
+        },
+        "val": {
+          "classes": 22,
+          "min": 4,
+          "max": 10
+        },
+        "test": {
+          "classes": 22,
+          "min": 3,
+          "max": 8
+        }
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "rows": {
+        "train": 37809,
+        "val": 8098,
+        "test": 8098
+      },
+      "hashes": {
+        "train": "c5ec3a593d0bd8d8",
+        "val": "bd49f91f1bb7c6a9",
+        "test": "f27d33717ea2206d"
+      },
+      "hashes_match_manifest": true,
+      "class_support": {
+        "train": {
+          "classes": 50,
+          "min": 469,
+          "max": 852
+        },
+        "val": {
+          "classes": 50,
+          "min": 100,
+          "max": 183
+        },
+        "test": {
+          "classes": 50,
+          "min": 100,
+          "max": 183
+        }
+      }
+    }
+  ],
+  "probes": [
+    {
+      "type": "chat_rejection",
+      "input": "hello",
+      "result": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 8.56
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.11
+          },
+          {
+            "disease": "peptic ulcer disease",
+            "confidence": 6.31
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "empty_input": false,
+        "inference_ms": 7.53
+      }
+    },
+    {
+      "type": "csv_rejection",
+      "input": "hello",
+      "result": [
+        {
+          "text": "hello",
+          "predicted_disease": "Phản ứng / Dị ứng thuốc",
+          "confidence_pct": 8.56
+        }
+      ]
+    },
+    {
+      "type": "lines_rejection",
+      "input": "hello",
+      "result": [
+        {
+          "stt": 1,
+          "mo_ta_trieu_chung": "hello",
+          "trieu_chung_anh_xa": "",
+          "benh_du_doan": "Phản ứng / Dị ứng thuốc",
+          "muc_do_phu_hop_pct": 8.56
+        }
+      ]
+    },
+    {
+      "type": "chat_rejection",
+      "input": "Tôi không ho, không sốt.",
+      "result": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 8.64
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.19
+          },
+          {
+            "disease": "peptic ulcer disease",
+            "confidence": 6.35
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "empty_input": false,
+        "inference_ms": 2.45
+      }
+    },
+    {
+      "type": "csv_rejection",
+      "input": "Tôi không ho, không sốt.",
+      "result": [
+        {
+          "text": "Tôi không ho, không sốt.",
+          "predicted_disease": "Phản ứng / Dị ứng thuốc",
+          "confidence_pct": 8.64
+        }
+      ]
+    },
+    {
+      "type": "lines_rejection",
+      "input": "Tôi không ho, không sốt.",
+      "result": [
+        {
+          "stt": 1,
+          "mo_ta_trieu_chung": "Tôi không ho, không sốt.",
+          "trieu_chung_anh_xa": "",
+          "benh_du_doan": "Phản ứng / Dị ứng thuốc",
+          "muc_do_phu_hop_pct": 8.64
+        }
+      ]
+    },
+    {
+      "type": "chat_rejection",
+      "input": "Tôi được chẩn đoán ung thư tuyến giáp và bị đau đầu.",
+      "result": {
+        "predictions": [
+          {
+            "disease": "Dengue",
+            "confidence": 17.83
+          },
+          {
+            "disease": "Hypertension",
+            "confidence": 15.15
+          },
+          {
+            "disease": "Typhoid",
+            "confidence": 6.82
+          }
+        ],
+        "vi_matches": [
+          "đau đầu → severe headache head pain"
+        ],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "empty_input": false,
+        "inference_ms": 2.13
+      }
+    },
+    {
+      "type": "csv_rejection",
+      "input": "Tôi được chẩn đoán ung thư tuyến giáp và bị đau đầu.",
+      "result": [
+        {
+          "text": "Tôi được chẩn đoán ung thư tuyến giáp và bị đau đầu.",
+          "predicted_disease": "Sốt xuất huyết",
+          "confidence_pct": 17.83
+        }
+      ]
+    },
+    {
+      "type": "lines_rejection",
+      "input": "Tôi được chẩn đoán ung thư tuyến giáp và bị đau đầu.",
+      "result": [
+        {
+          "stt": 1,
+          "mo_ta_trieu_chung": "Tôi được chẩn đoán ung thư tuyến giáp và bị đau đầu.",
+          "trieu_chung_anh_xa": "đau đầu → severe headache head pain",
+          "benh_du_doan": "Dengue",
+          "muc_do_phu_hop_pct": 17.83
+        }
+      ]
+    },
+    {
+      "type": "negation",
+      "input": "Tôi không chỉ sốt mà còn ho.",
+      "mapped": "tôi còn ho cough coughing",
+      "matched": [
+        "cough"
+      ]
+    },
+    {
+      "type": "negation",
+      "input": "Tôi không bị sốt, ho hay khó thở.",
+      "mapped": "tôi ho hay khó thở shortness of breath breathlessness difficulty breathing cough coughing",
+      "matched": [
+        "shortness of breath",
+        "cough",
+        "difficulty breathing"
+      ]
+    },
+    {
+      "type": "negation",
+      "input": "Tôi không ho và tôi bị sốt cao.",
+      "mapped": "tôi",
+      "matched": []
+    },
+    {
+      "type": "negation",
+      "input": "I am not only coughing but also have fever.",
+      "mapped": "i am also have fever",
+      "matched": [
+        "fever"
+      ]
+    }
+  ],
+  "source_sha256_start": {
+    "01_ma_nguon\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\danh_gia\\danh_gia_chatbot_tieng_viet.py": "6d52828a263f8590e2c475b5b374abc2902db52b6029e332c4e45edb42989fa0",
+    "01_ma_nguon\\danh_gia\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\huan_luyen\\train_15_to_hop.py": "9174de53f50e6981fbbfb4618d78691e9621892db95db5d9f0159a21fbc5a081",
+    "01_ma_nguon\\huan_luyen\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\tien_xu_ly\\chuan_hoa_du_lieu.py": "83ea0f5b172c97bba097782509958f71ea428e081d6971f013a2d5ef3705015b",
+    "01_ma_nguon\\tien_xu_ly\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\ung_dung\\app_streamlit.py": "ab7306bfeb5bd9725798917d8ce83c79f067bf2dc3dab7e51dd44849d59eb243",
+    "01_ma_nguon\\ung_dung\\bo_nap_tai_nguyen.py": "a83ecd1fa6f96cd8e2c7c311bf4a85ed83951f31612cf51806423f744035fe96",
+    "01_ma_nguon\\ung_dung\\bo_tra_loi_chatbot.py": "e093903371856346f1eaf3c7e708cd951efd22aab52e4d8f755dcd3964e7f7f1",
+    "01_ma_nguon\\ung_dung\\cau_hinh.py": "a144404bb5e6f97c4b8e54be43d6b398036061190985d6daeb714cd4690cc25b",
+    "01_ma_nguon\\ung_dung\\giao_dien.py": "bb16c0835c7ec66948534613993257373e9b0aa08bce1b333ebbe0b1354e74a5",
+    "01_ma_nguon\\ung_dung\\khu_vuc_hang_loat.py": "d85df1e6b28922c50fd7bd6868cc1d4c1778df1993577e89a6ced6a1cb1e66ad",
+    "01_ma_nguon\\ung_dung\\khu_vuc_thuc_nghiem.py": "499855b94050c7b3472f1151679562612abaaf82ec4bb4d81ed25e394ad05c67",
+    "01_ma_nguon\\ung_dung\\khu_vuc_tu_van.py": "b22d9c24d943aeab5a364dba6dda80d14023015674953e2d9b9e42f472b0b4e7",
+    "01_ma_nguon\\ung_dung\\__init__.py": "a174f98f8ea14b2447f0a561374e4897c8206690bd3482e4339a0bc3a4d762df"
+  },
+  "csv_json_equal": false,
+  "run_ids": [
+    "run_20261203_154535"
+  ],
+  "csv_json_numeric_equal": true,
+  "csv_json_keys_equal": true,
+  "app": {
+    "initial_exceptions": [],
+    "ensemble_checked": true,
+    "ensemble_exceptions": [],
+    "captions_after_ensemble": [
+      "Đối chiếu với **Symptom2Disease** · **Naive Bayes**"
+    ]
+  },
+  "majority_vote": {
+    "conflicting_vectors": 1295,
+    "ties_for_largest_label_count": 1255,
+    "all_label_counts_one": 1255
+  },
+  "source_changed_during_probes": [],
+  "source_sha256_end": {
+    "01_ma_nguon\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\danh_gia\\danh_gia_chatbot_tieng_viet.py": "6d52828a263f8590e2c475b5b374abc2902db52b6029e332c4e45edb42989fa0",
+    "01_ma_nguon\\danh_gia\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\huan_luyen\\train_15_to_hop.py": "9174de53f50e6981fbbfb4618d78691e9621892db95db5d9f0159a21fbc5a081",
+    "01_ma_nguon\\huan_luyen\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\tien_xu_ly\\chuan_hoa_du_lieu.py": "83ea0f5b172c97bba097782509958f71ea428e081d6971f013a2d5ef3705015b",
+    "01_ma_nguon\\tien_xu_ly\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "01_ma_nguon\\ung_dung\\app_streamlit.py": "ab7306bfeb5bd9725798917d8ce83c79f067bf2dc3dab7e51dd44849d59eb243",
+    "01_ma_nguon\\ung_dung\\bo_nap_tai_nguyen.py": "a83ecd1fa6f96cd8e2c7c311bf4a85ed83951f31612cf51806423f744035fe96",
+    "01_ma_nguon\\ung_dung\\bo_tra_loi_chatbot.py": "e093903371856346f1eaf3c7e708cd951efd22aab52e4d8f755dcd3964e7f7f1",
+    "01_ma_nguon\\ung_dung\\cau_hinh.py": "a144404bb5e6f97c4b8e54be43d6b398036061190985d6daeb714cd4690cc25b",
+    "01_ma_nguon\\ung_dung\\giao_dien.py": "bb16c0835c7ec66948534613993257373e9b0aa08bce1b333ebbe0b1354e74a5",
+    "01_ma_nguon\\ung_dung\\khu_vuc_hang_loat.py": "d85df1e6b28922c50fd7bd6868cc1d4c1778df1993577e89a6ced6a1cb1e66ad",
+    "01_ma_nguon\\ung_dung\\khu_vuc_thuc_nghiem.py": "499855b94050c7b3472f1151679562612abaaf82ec4bb4d81ed25e394ad05c67",
+    "01_ma_nguon\\ung_dung\\khu_vuc_tu_van.py": "b22d9c24d943aeab5a364dba6dda80d14023015674953e2d9b9e42f472b0b4e7",
+    "01_ma_nguon\\ung_dung\\__init__.py": "a174f98f8ea14b2447f0a561374e4897c8206690bd3482e4339a0bc3a4d762df"
+  },
+  "vietnamese_qa_recomputed": [
+    {
+      "model": "naive_bayes",
+      "cases": 14,
+      "correct_top1": 4,
+      "top1_accuracy": 0.2857,
+      "macro_f1": 0.131,
+      "top3_accuracy": 0.7143,
+      "rejected_in_scope": 2
+    },
+    {
+      "model": "logistic_regression",
+      "cases": 14,
+      "correct_top1": 3,
+      "top1_accuracy": 0.2143,
+      "macro_f1": 0.0729,
+      "top3_accuracy": 0.7857,
+      "rejected_in_scope": 2
+    },
+    {
+      "model": "linear_svc",
+      "cases": 14,
+      "correct_top1": 5,
+      "top1_accuracy": 0.3571,
+      "macro_f1": 0.1667,
+      "top3_accuracy": 0.7143,
+      "rejected_in_scope": 2
+    },
+    {
+      "model": "random_forest",
+      "cases": 14,
+      "correct_top1": 3,
+      "top1_accuracy": 0.2143,
+      "macro_f1": 0.1,
+      "top3_accuracy": 0.5714,
+      "rejected_in_scope": 2
+    },
+    {
+      "model": "xgboost",
+      "cases": 14,
+      "correct_top1": 2,
+      "top1_accuracy": 0.1429,
+      "macro_f1": 0.0875,
+      "top3_accuracy": 0.3571,
+      "rejected_in_scope": 2
+    }
+  ],
+  "extraction_evaluator_mutation_check": {
+    "note": "Artificial false cough added only to extraction output for qa_01 (which has no cough). Classifier and source unchanged. This checks whether reported precision penalizes a known false positive.",
+    "baseline": {
+      "precision": 1.0,
+      "recall": 0.9429,
+      "f1": 0.9706,
+      "negation_violations": 0
+    },
+    "with_false_positive": {
+      "precision": 1.0,
+      "recall": 0.9429,
+      "f1": 0.9706,
+      "negation_violations": 0
+    },
+    "same_reported_precision": true
+  },
+  "qa_saved_report_matches_recomputed": true,
+  "text_group_checks": [
+    {
+      "dataset": "symptom2disease",
+      "reference": "TF-IDF fit on clean_full only for independent grouping audit, not classifier training",
+      "cross_split_pairs_ge_080": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "max_similarity": {
+        "train_val": 0.7963695899321264,
+        "train_test": 0.7937504914891854,
+        "val_test": 0.7644573756784987
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "reference": "TF-IDF fit on clean_full only for independent grouping audit, not classifier training",
+      "cross_split_pairs_ge_080": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "max_similarity": {
+        "train_val": 0.7967644040011242,
+        "train_test": 0.79041398227965,
+        "val_test": 0.7755394485494201
+      }
+    }
+  ],
+  "tabular_current_domain": {
+    "rows": 54005,
+    "nonbinary_values": 0,
+    "missing_cells": 0,
+    "duplicates_feature_vector": 0
+  },
+  "source_changed_since_previous_snapshot": [],
+  "partial_training_overwrite_proof": {
+    "method": "main executed with fitting/evaluation/plotting mocked; all output redirected into a temporary directory, production artifacts unchanged",
+    "initial_score_rows": 18,
+    "score_rows_after_dataset_flag": 6,
+    "remaining_datasets": [
+      "symptom2disease"
+    ],
+    "manifest_models_count": 5
+  }
+}

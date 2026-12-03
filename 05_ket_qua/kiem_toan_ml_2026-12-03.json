@@ -1,0 +1,1062 @@
+{
+  "models": [
+    {
+      "dataset": "symptom2disease",
+      "model": "linear_svc",
+      "test_macro_f1": 0.9722,
+      "test_accuracy": 0.9719,
+      "test_weighted_f1": 0.9721,
+      "ece_10_bins": 0.19629547408160258,
+      "mean_confidence": 0.7837492169811553,
+      "log_loss": 0.29578216377761235,
+      "top3_accuracy": 0.9831460674157303,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "logistic_regression",
+      "test_macro_f1": 0.9731,
+      "test_accuracy": 0.9719,
+      "test_weighted_f1": 0.9725,
+      "ece_10_bins": 0.25980505749427685,
+      "mean_confidence": 0.7121050548652736,
+      "log_loss": 0.41511609770894736,
+      "top3_accuracy": 0.9887640449438202,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "naive_bayes",
+      "test_macro_f1": 0.9564,
+      "test_accuracy": 0.9551,
+      "test_weighted_f1": 0.9558,
+      "ece_10_bins": 0.3735502976416749,
+      "mean_confidence": 0.5838129553206688,
+      "log_loss": 0.7503266648666602,
+      "top3_accuracy": 0.9831460674157303,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "random_forest",
+      "test_macro_f1": 0.9661,
+      "test_accuracy": 0.9663,
+      "test_weighted_f1": 0.9662,
+      "ece_10_bins": 0.3824044943820225,
+      "mean_confidence": 0.5838876404494383,
+      "log_loss": 0.6396086250664992,
+      "top3_accuracy": 0.9887640449438202,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom2disease",
+      "model": "xgboost",
+      "test_macro_f1": 0.7916,
+      "test_accuracy": 0.7865,
+      "test_weighted_f1": 0.7879,
+      "ece_10_bins": 0.06801959302987946,
+      "mean_confidence": 0.7667991518974304,
+      "log_loss": 0.7394546270370483,
+      "top3_accuracy": 0.9044943820224719,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "linear_svc",
+      "test_macro_f1": 0.9386,
+      "test_accuracy": 0.9383,
+      "test_weighted_f1": 0.9386,
+      "ece_10_bins": 0.19255597093662133,
+      "mean_confidence": 0.7457156340016503,
+      "log_loss": 0.37790173350429573,
+      "top3_accuracy": 1.0,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "logistic_regression",
+      "test_macro_f1": 0.9511,
+      "test_accuracy": 0.9506,
+      "test_weighted_f1": 0.9508,
+      "ece_10_bins": 0.2676681857402569,
+      "mean_confidence": 0.6829490982103603,
+      "log_loss": 0.49640138967249303,
+      "top3_accuracy": 1.0,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "naive_bayes",
+      "test_macro_f1": 0.8792,
+      "test_accuracy": 0.8827,
+      "test_weighted_f1": 0.8814,
+      "ece_10_bins": 0.3676151855178018,
+      "mean_confidence": 0.5151008638649143,
+      "log_loss": 0.9667482642944911,
+      "top3_accuracy": 0.9753086419753086,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "random_forest",
+      "test_macro_f1": 0.9076,
+      "test_accuracy": 0.9074,
+      "test_weighted_f1": 0.9056,
+      "ece_10_bins": 0.35320987654320984,
+      "mean_confidence": 0.5492592592592592,
+      "log_loss": 0.7435319613717627,
+      "top3_accuracy": 0.9814814814814815,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "model": "xgboost",
+      "test_macro_f1": 0.8286,
+      "test_accuracy": 0.821,
+      "test_weighted_f1": 0.8255,
+      "ece_10_bins": 0.053788267811875276,
+      "mean_confidence": 0.7832044363021851,
+      "log_loss": 0.5977573394775391,
+      "top3_accuracy": 0.9320987654320988,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "linear_svc",
+      "test_macro_f1": 0.9657,
+      "test_accuracy": 0.9664,
+      "test_weighted_f1": 0.9664,
+      "ece_10_bins": 0.01972165885843997,
+      "mean_confidence": 0.9505948799285453,
+      "log_loss": 0.09565427716317605,
+      "top3_accuracy": 0.9987223712789064,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "logistic_regression",
+      "test_macro_f1": 0.968,
+      "test_accuracy": 0.9688,
+      "test_weighted_f1": 0.9687,
+      "ece_10_bins": 0.008163971882358699,
+      "mean_confidence": 0.9646886587142944,
+      "log_loss": 0.06757744401693344,
+      "top3_accuracy": 0.9992334227673438,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "naive_bayes",
+      "test_macro_f1": 0.9666,
+      "test_accuracy": 0.9677,
+      "test_weighted_f1": 0.9675,
+      "ece_10_bins": 0.007118382450005118,
+      "mean_confidence": 0.9606440904369553,
+      "log_loss": 0.06255349402220513,
+      "top3_accuracy": 0.9989778970231251,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "random_forest",
+      "test_macro_f1": 0.9633,
+      "test_accuracy": 0.9642,
+      "test_weighted_f1": 0.9641,
+      "ece_10_bins": 0.5579291642812858,
+      "mean_confidence": 0.40629723152809194,
+      "log_loss": 1.0914446859408722,
+      "top3_accuracy": 0.9987223712789064,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "model": "xgboost",
+      "test_macro_f1": 0.9653,
+      "test_accuracy": 0.9659,
+      "test_weighted_f1": 0.9659,
+      "ece_10_bins": 0.007017512362289986,
+      "mean_confidence": 0.9636342525482178,
+      "log_loss": 0.07957837730646133,
+      "top3_accuracy": 0.9992334227673438,
+      "metric_mismatches": {},
+      "param_mismatches": {}
+    }
+  ],
+  "data": [
+    {
+      "dataset": "symptom2disease",
+      "split_sizes": [
+        797,
+        178,
+        178
+      ],
+      "test_support_min_max": [
+        6,
+        8
+      ],
+      "normalized_overlap": [
+        0,
+        0,
+        0
+      ],
+      "near_train_ge_095": 5,
+      "near_examples": [
+        {
+          "similarity": 0.9688266132515466,
+          "test": "I've been feeling extremely scratchy, sick, and worn out. In addition, I've lost weight and have a temperature. My urine is dark, and my skin has turned yellow. Additionally, I have been experiencing stomach pain.",
+          "train": "I've been feeling extremely scratchy, sick, and worn out. In addition, I've lost weight and have a temperature. My urine is dark, and my skin has turned yellow. Additionally, I've been having stomach pain."
+        },
+        {
+          "similarity": 0.98322057983967,
+          "test": "I've been drinking more water and urinating more frequently. My throat and mouth frequently feel dry. Recently, both my hunger and appetite have grown.",
+          "train": "I'm drinking more water and urinating more frequently. My throat and mouth are frequently dry. Recently, my appetite and hunger have both grown."
+        },
+        {
+          "similarity": 0.9886846321046611,
+          "test": "I have been experiencing acidity, indigestion, and headaches, as well as blurred and distorted vision, excessive hunger, a stiff neck, depression, irritability, and visual disturbance",
+          "train": "I have been experiencing acidity, indigestion, headaches, and blurred and distorted vision, as well as excessive hunger, a stiff neck, depression, irritability, and visual disturbance."
+        }
+      ]
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "split_sizes": [
+        736,
+        162,
+        162
+      ],
+      "test_support_min_max": [
+        6,
+        8
+      ],
+      "normalized_overlap": [
+        0,
+        0,
+        0
+      ],
+      "near_train_ge_095": 1,
+      "near_examples": [
+        {
+          "similarity": 0.906254030324442,
+          "test": "I have been feeling very sick lately. I have been having severe itching, vomiting, and fatigue. I have also lost weight and have a high fever. My skin has turned yellow and my urine is dark. I am also experiencing abdominal pain.",
+          "train": "I have been feeling very sick lately. I have been having a lot of itching, vomiting, and fatigue. I have also lost a lot of weight and have a high fever. My skin has turned yellow and my urine is dark. I have also been having some abdominal pain."
+        },
+        {
+          "similarity": 0.9359216959288533,
+          "test": "I have a lot of sneezing and a sore throat. My lips and the area around my eyes sometimes swell up. I can't stop sneezing once I start.",
+          "train": "I have a lot of sneezing and a sore throat. My lips and the skin around my eyes will sometimes swell up. I can't stop sneezing once I start."
+        },
+        {
+          "similarity": 0.9810973027828862,
+          "test": "I have been experiencing stiffness and weakness in my neck muscles recently. My joints have grown and it is hard for me to walk without getting stiff. Walking has been extremely uncomfortable.",
+          "train": "I've been experiencing stiffness and weakness in my neck muscles recently. My joints have grown, and it's hard for me to walk without getting stiff. Walking has been extremely uncomfortable."
+        }
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "split_sizes": [
+        36523,
+        7827,
+        7827
+      ],
+      "test_support_min_max": [
+        119,
+        182
+      ]
+    }
+  ],
+  "probes": [
+    {
+      "dataset": "symptom2disease",
+      "input": "Tôi không sốt, không ho, không đau đầu.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "Dengue",
+            "confidence": 12.08
+          },
+          {
+            "disease": "Common Cold",
+            "confidence": 10.57
+          },
+          {
+            "disease": "Bronchial Asthma",
+            "confidence": 9.1
+          }
+        ],
+        "vi_matches": [
+          "đau đầu → severe headache head pain",
+          "sốt → fever high temperature",
+          "ho → coughing"
+        ],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "inference_ms": 1.06
+      }
+    },
+    {
+      "dataset": "symptom2disease",
+      "input": "Tôi bị sốt, ho, đau đầu.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "Dengue",
+            "confidence": 12.08
+          },
+          {
+            "disease": "Common Cold",
+            "confidence": 10.57
+          },
+          {
+            "disease": "Bronchial Asthma",
+            "confidence": 9.1
+          }
+        ],
+        "vi_matches": [
+          "đau đầu → severe headache head pain",
+          "sốt → fever high temperature",
+          "ho → coughing"
+        ],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "inference_ms": 0.9
+      }
+    },
+    {
+      "dataset": "symptom2disease",
+      "input": "Tôi đi học bình thường.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 8.89
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.94
+          },
+          {
+            "disease": "peptic ulcer disease",
+            "confidence": 6.59
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 0.83
+      }
+    },
+    {
+      "dataset": "symptom2disease",
+      "input": "hello",
+      "output": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 8.89
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.94
+          },
+          {
+            "disease": "peptic ulcer disease",
+            "confidence": 6.59
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 0.78
+      }
+    },
+    {
+      "dataset": "symptom2disease",
+      "input": "",
+      "output": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 8.89
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.94
+          },
+          {
+            "disease": "peptic ulcer disease",
+            "confidence": 6.59
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 0.79
+      }
+    },
+    {
+      "dataset": "symptom2disease",
+      "input": "I have no fever and no cough.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "Bronchial Asthma",
+            "confidence": 36.12
+          },
+          {
+            "disease": "Cervical spondylosis",
+            "confidence": 5.33
+          },
+          {
+            "disease": "allergy",
+            "confidence": 4.62
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "inference_ms": 0.79
+      }
+    },
+    {
+      "dataset": "symptom2disease",
+      "batch_input": "Tôi bị sốt cao, đau đầu, phát ban đỏ và đau hốc mắt.",
+      "output": [
+        {
+          "text": "Tôi bị sốt cao, đau đầu, phát ban đỏ và đau hốc mắt.",
+          "predicted_disease": "Phản ứng / Dị ứng thuốc",
+          "confidence_pct": 8.89
+        }
+      ]
+    },
+    {
+      "dataset": "symptom2disease",
+      "batch_input": "",
+      "output": [
+        {
+          "text": "",
+          "predicted_disease": "Phản ứng / Dị ứng thuốc",
+          "confidence_pct": 8.89
+        }
+      ]
+    },
+    {
+      "dataset": "symptom2disease",
+      "batch_input": null,
+      "output": {
+        "error": "np.nan is an invalid document, expected byte or unicode string."
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "input": "Tôi không sốt, không ho, không đau đầu.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "dengue",
+            "confidence": 22.59
+          },
+          {
+            "disease": "malaria",
+            "confidence": 7.78
+          },
+          {
+            "disease": "common cold",
+            "confidence": 7.64
+          }
+        ],
+        "vi_matches": [
+          "đau đầu → severe headache head pain",
+          "sốt → fever high temperature",
+          "ho → coughing"
+        ],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "inference_ms": 1.03
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "input": "Tôi bị sốt, ho, đau đầu.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "dengue",
+            "confidence": 22.59
+          },
+          {
+            "disease": "malaria",
+            "confidence": 7.78
+          },
+          {
+            "disease": "common cold",
+            "confidence": 7.64
+          }
+        ],
+        "vi_matches": [
+          "đau đầu → severe headache head pain",
+          "sốt → fever high temperature",
+          "ho → coughing"
+        ],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "inference_ms": 1.36
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "input": "Tôi đi học bình thường.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 9.91
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.63
+          },
+          {
+            "disease": "psoriasis",
+            "confidence": 6.95
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 1.06
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "input": "hello",
+      "output": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 9.91
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.63
+          },
+          {
+            "disease": "psoriasis",
+            "confidence": 6.95
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 0.94
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "input": "",
+      "output": {
+        "predictions": [
+          {
+            "disease": "drug reaction",
+            "confidence": 9.91
+          },
+          {
+            "disease": "diabetes",
+            "confidence": 7.63
+          },
+          {
+            "disease": "psoriasis",
+            "confidence": 6.95
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 0.85
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "input": "I have no fever and no cough.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "bronchial asthma",
+            "confidence": 21.56
+          },
+          {
+            "disease": "impetigo",
+            "confidence": 6.5
+          },
+          {
+            "disease": "cervical spondylosis",
+            "confidence": 6.35
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": false,
+        "inference_ms": 0.85
+      }
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "batch_input": "Tôi bị sốt cao, đau đầu, phát ban đỏ và đau hốc mắt.",
+      "output": [
+        {
+          "text": "Tôi bị sốt cao, đau đầu, phát ban đỏ và đau hốc mắt.",
+          "predicted_disease": "Phản ứng / Dị ứng thuốc",
+          "confidence_pct": 9.91
+        }
+      ]
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "batch_input": "",
+      "output": [
+        {
+          "text": "",
+          "predicted_disease": "Phản ứng / Dị ứng thuốc",
+          "confidence_pct": 9.91
+        }
+      ]
+    },
+    {
+      "dataset": "symptom_to_diagnosis",
+      "batch_input": null,
+      "output": {
+        "error": "np.nan is an invalid document, expected byte or unicode string."
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "input": "Tôi không sốt, không ho, không đau đầu.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "nose disorder",
+            "confidence": 53.38
+          },
+          {
+            "disease": "acute bronchitis",
+            "confidence": 19.76
+          },
+          {
+            "disease": "strep throat",
+            "confidence": 17.77
+          }
+        ],
+        "vi_matches": [
+          "đau đầu → severe headache head pain",
+          "sốt → fever high temperature",
+          "ho → coughing"
+        ],
+        "matched_tabular_features": [
+          "cough",
+          "headache",
+          "fever"
+        ],
+        "no_feature_matched": false,
+        "inference_ms": 2.28
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "input": "Tôi bị sốt, ho, đau đầu.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "nose disorder",
+            "confidence": 53.38
+          },
+          {
+            "disease": "acute bronchitis",
+            "confidence": 19.76
+          },
+          {
+            "disease": "strep throat",
+            "confidence": 17.77
+          }
+        ],
+        "vi_matches": [
+          "đau đầu → severe headache head pain",
+          "sốt → fever high temperature",
+          "ho → coughing"
+        ],
+        "matched_tabular_features": [
+          "cough",
+          "headache",
+          "fever"
+        ],
+        "no_feature_matched": false,
+        "inference_ms": 1.52
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "input": "Tôi đi học bình thường.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "panic disorder",
+            "confidence": 7.49
+          },
+          {
+            "disease": "injury to the arm",
+            "confidence": 6.67
+          },
+          {
+            "disease": "benign prostatic hyperplasia (bph)",
+            "confidence": 5.15
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 1.46
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "input": "hello",
+      "output": {
+        "predictions": [
+          {
+            "disease": "panic disorder",
+            "confidence": 7.49
+          },
+          {
+            "disease": "injury to the arm",
+            "confidence": 6.67
+          },
+          {
+            "disease": "benign prostatic hyperplasia (bph)",
+            "confidence": 5.15
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 1.38
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "input": "",
+      "output": {
+        "predictions": [
+          {
+            "disease": "panic disorder",
+            "confidence": 7.49
+          },
+          {
+            "disease": "injury to the arm",
+            "confidence": 6.67
+          },
+          {
+            "disease": "benign prostatic hyperplasia (bph)",
+            "confidence": 5.15
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [],
+        "no_feature_matched": true,
+        "inference_ms": 1.35
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "input": "I have no fever and no cough.",
+      "output": {
+        "predictions": [
+          {
+            "disease": "acute sinusitis",
+            "confidence": 18.06
+          },
+          {
+            "disease": "conjunctivitis",
+            "confidence": 16.75
+          },
+          {
+            "disease": "asthma",
+            "confidence": 14.05
+          }
+        ],
+        "vi_matches": [],
+        "matched_tabular_features": [
+          "cough",
+          "fever"
+        ],
+        "no_feature_matched": false,
+        "inference_ms": 1.41
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "ho",
+      "matched": [
+        "cough"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "không ho",
+      "matched": [
+        "cough"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "đau đầu",
+      "matched": [
+        "headache"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "không đau đầu",
+      "matched": [
+        "headache"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "fever",
+      "matched": [
+        "fever"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "no fever",
+      "matched": [
+        "fever"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "ear pain",
+      "matched": [
+        "ear pain"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "tabular_input": "heartburn",
+      "matched": [
+        "heartburn"
+      ]
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "invalid_feature_value": "-1",
+      "output": {
+        "predicted_disease": "Viêm bể thận",
+        "confidence_pct": 53.70000076293945
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "invalid_feature_value": "2",
+      "output": {
+        "predicted_disease": "Viêm da cơ địa (Chàm)",
+        "confidence_pct": 86.3499984741211
+      }
+    },
+    {
+      "dataset": "disease_symptom_extensive",
+      "invalid_feature_value": "nan",
+      "output": {
+        "error": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+      }
+    }
+  ],
+  "raw_tabular": {
+    "rows": 246945,
+    "classes": 773,
+    "unique_feature_vectors": 169888,
+    "conflicting_feature_vectors": 12634,
+    "rows_in_conflicting_vectors": 39728,
+    "retained_ambiguous_vectors": 3618
+  },
+  "metric_files": {
+    "ket_qua_15_to_hop.csv": 17,
+    "ket_qua_15_to_hop_moi.csv": 15
+  },
+  "json_rows": 17,
+  "chat_csv_comparison": {
+    "input": "Tôi bị sốt cao, đau đầu, phát ban đỏ và đau hốc mắt.",
+    "chat": {
+      "predictions": [
+        {
+          "disease": "Dengue",
+          "confidence": 47.03
+        },
+        {
+          "disease": "Chicken pox",
+          "confidence": 14.16
+        },
+        {
+          "disease": "Impetigo",
+          "confidence": 4.08
+        }
+      ],
+      "vi_matches": [
+        "đau hốc mắt → severe pain behind the eyes retro orbital pain",
+        "phát ban → red skin rash spots",
+        "sốt cao → high fever spike temperature",
+        "đau đầu → severe headache head pain"
+      ],
+      "matched_tabular_features": [],
+      "no_feature_matched": false,
+      "inference_ms": 6.59
+    }
+  },
+  "false_substring_probes": [
+    {
+      "input": "Tôi khoẻ mạnh",
+      "mapped": [
+        "ho → coughing"
+      ]
+    },
+    {
+      "input": "Tôi muốn hỏi thông tin",
+      "mapped": []
+    },
+    {
+      "input": "Tôi không bị bệnh",
+      "mapped": []
+    }
+  ],
+  "feature_roundtrip": {
+    "samples": 100,
+    "mismatches": 84,
+    "examples": [
+      {
+        "row": 0,
+        "extra": [
+          "cough"
+        ],
+        "missing": []
+      },
+      {
+        "row": 1,
+        "extra": [
+          "cough"
+        ],
+        "missing": []
+      },
+      {
+        "row": 2,
+        "extra": [
+          "cough"
+        ],
+        "missing": []
+      },
+      {
+        "row": 3,
+        "extra": [
+          "cough"
+        ],
+        "missing": []
+      },
+      {
+        "row": 5,
+        "extra": [
+          "cough"
+        ],
+        "missing": []
+      }
+    ]
+  },
+  "app_smoke": {
+    "exceptions": [],
+    "tabs": [
+      "Tra cứu triệu chứng",
+      "Kết quả thực nghiệm",
+      "Dự đoán hàng loạt"
+    ]
+  },
+  "final_snapshot": {
+    "note": "Mapping code changed externally during audit; original substring and feature_roundtrip probes above describe the earlier snapshot. The checks below describe the final snapshot. No production code was edited by this audit.",
+    "source_sha256": {
+      "01_ma_nguon\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "01_ma_nguon\\huan_luyen\\train_15_to_hop.py": "50d8d3e39b4bee1dae24a7385471ca22a0a792d35c9d6289dfee2befaad51734",
+      "01_ma_nguon\\huan_luyen\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "01_ma_nguon\\tien_xu_ly\\chuan_hoa_du_lieu.py": "2207a3c0e670d072e60a45adbb9b633e4773ee35b0a8240a6a1edb6ad0eb165e",
+      "01_ma_nguon\\tien_xu_ly\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "01_ma_nguon\\ung_dung\\app_streamlit.py": "3141b68053d16f79f011d30eb1b053fb78162544fc92e65d0d481ca4cf73b477",
+      "01_ma_nguon\\ung_dung\\bo_nap_tai_nguyen.py": "a83ecd1fa6f96cd8e2c7c311bf4a85ed83951f31612cf51806423f744035fe96",
+      "01_ma_nguon\\ung_dung\\bo_tra_loi_chatbot.py": "333e6d8beda24849c65c5f9c18effdfeb7e42256e8c9d51ebb40145e3eb67647",
+      "01_ma_nguon\\ung_dung\\cau_hinh.py": "a144404bb5e6f97c4b8e54be43d6b398036061190985d6daeb714cd4690cc25b",
+      "01_ma_nguon\\ung_dung\\giao_dien.py": "6b7c5d07eb7a6451688587476d46dae5f8efba31e649a286c12f9d97f0368853",
+      "01_ma_nguon\\ung_dung\\khu_vuc_hang_loat.py": "d85df1e6b28922c50fd7bd6868cc1d4c1778df1993577e89a6ced6a1cb1e66ad",
+      "01_ma_nguon\\ung_dung\\khu_vuc_thuc_nghiem.py": "c33ba5b96c3ef66c410d71df1093a862d511fc280f17b00835ef2f9ec4527a52",
+      "01_ma_nguon\\ung_dung\\khu_vuc_tu_van.py": "b22d9c24d943aeab5a364dba6dda80d14023015674953e2d9b9e42f472b0b4e7",
+      "01_ma_nguon\\ung_dung\\__init__.py": "a174f98f8ea14b2447f0a561374e4897c8206690bd3482e4339a0bc3a4d762df"
+    },
+    "healthy_phrase_mapping": [],
+    "english_shortness_matches": [
+      "shortness of breath"
+    ],
+    "heart_pain_matches": [
+      "ear pain"
+    ],
+    "roundtrip_100_mismatches": 0,
+    "roundtrip_examples": [],
+    "tabular_xgboost_parameters": {
+      "subsample": null,
+      "colsample_bytree": null
+    },
+    "new_regression_tests": {
+      "passed": 2,
+      "failed": 8
+    }
+  },
+  "latest_snapshot": {
+    "note": "Production source changed externally during audit. Prefer this snapshot and JUnit XML over historical probe outcomes. No production code or models changed by the auditing agent.",
+    "tests": 21,
+    "failures": 2,
+    "passed": 19,
+    "failed_cases": [
+      "test_negated_symptoms_are_not_positive[no cough and no fever]",
+      "test_positive_symptom_after_negation_is_preserved"
+    ],
+    "metric_files": {
+      "ket_qua_15_to_hop.csv": 17,
+      "ket_qua_15_to_hop.json": 18,
+      "ket_qua_15_to_hop_moi.csv": 15
+    },
+    "source_sha256": {
+      "01_ma_nguon\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "01_ma_nguon\\huan_luyen\\train_15_to_hop.py": "50d8d3e39b4bee1dae24a7385471ca22a0a792d35c9d6289dfee2befaad51734",
+      "01_ma_nguon\\huan_luyen\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "01_ma_nguon\\tien_xu_ly\\chuan_hoa_du_lieu.py": "2207a3c0e670d072e60a45adbb9b633e4773ee35b0a8240a6a1edb6ad0eb165e",
+      "01_ma_nguon\\tien_xu_ly\\__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "01_ma_nguon\\ung_dung\\app_streamlit.py": "3141b68053d16f79f011d30eb1b053fb78162544fc92e65d0d481ca4cf73b477",
+      "01_ma_nguon\\ung_dung\\bo_nap_tai_nguyen.py": "a83ecd1fa6f96cd8e2c7c311bf4a85ed83951f31612cf51806423f744035fe96",
+      "01_ma_nguon\\ung_dung\\bo_tra_loi_chatbot.py": "d499a1b69b67a8f802bef1aedc946a16e7dc53d686a6b12ec3d7b9a5ce668685",
+      "01_ma_nguon\\ung_dung\\cau_hinh.py": "a144404bb5e6f97c4b8e54be43d6b398036061190985d6daeb714cd4690cc25b",
+      "01_ma_nguon\\ung_dung\\giao_dien.py": "6b7c5d07eb7a6451688587476d46dae5f8efba31e649a286c12f9d97f0368853",
+      "01_ma_nguon\\ung_dung\\khu_vuc_hang_loat.py": "d85df1e6b28922c50fd7bd6868cc1d4c1778df1993577e89a6ced6a1cb1e66ad",
+      "01_ma_nguon\\ung_dung\\khu_vuc_thuc_nghiem.py": "c33ba5b96c3ef66c410d71df1093a862d511fc280f17b00835ef2f9ec4527a52",
+      "01_ma_nguon\\ung_dung\\khu_vuc_tu_van.py": "b22d9c24d943aeab5a364dba6dda80d14023015674953e2d9b9e42f472b0b4e7",
+      "01_ma_nguon\\ung_dung\\__init__.py": "a174f98f8ea14b2447f0a561374e4897c8206690bd3482e4339a0bc3a4d762df"
+    }
+  }
+}

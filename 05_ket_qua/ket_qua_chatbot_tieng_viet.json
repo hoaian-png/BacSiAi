@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "description": "Tập kiểm thử QA kỹ thuật tiếng Việt độc lập với dữ liệu train và các câu mẫu trong app.",
+    "review_status": "technical_qa_only_not_clinically_validated",
+    "note": "Chưa có bác sĩ/chuyên gia y tế duyệt lâm sàng; chỉ dùng để đo lường chất lượng kỹ thuật của bộ ánh xạ và phân loại end-to-end."
+  },
+  "evaluated_on": {
+    "dataset": "symptom2disease",
+    "model": "logistic_regression",
+    "run_id": "run_20261203_161213"
+  },
+  "extraction_metrics": {
+    "tp": 33,
+    "fp": 0,
+    "fn": 2,
+    "precision": 1.0,
+    "recall": 0.9429,
+    "f1": 0.9706,
+    "negation_violations": 0
+  },
+  "end_to_end_metrics": {
+    "num_labeled_cases": 14,
+    "top1_accuracy": 0.4286,
+    "macro_f1": 0.2603,
+    "top3_accuracy": 0.7143
+  },
+  "rejection_metrics": {
+    "num_out_of_scope_or_empty": 5,
+    "rejected_count": 5,
+    "rejection_rate": 1.0,
+    "valid_cases": 15,
+    "false_rejections_on_valid": 2,
+    "false_rejection_rate": 0.1333
+  },
+  "details": [
+    {
+      "id": "qa_01",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Dengue",
+      "predicted_top3": [
+        {
+          "disease": "Dengue",
+          "confidence": 69.48
+        },
+        {
+          "disease": "Chicken pox",
+          "confidence": 13.38
+        },
+        {
+          "disease": "Impetigo",
+          "confidence": 3.98
+        }
+      ]
+    },
+    {
+      "id": "qa_02",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Malaria",
+      "predicted_top3": [
+        {
+          "disease": "Malaria",
+          "confidence": 22.77
+        },
+        {
+          "disease": "Dengue",
+          "confidence": 17.07
+        },
+        {
+          "disease": "urinary tract infection",
+          "confidence": 11.29
+        }
+      ]
+    },
+    {
+      "id": "qa_03",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "gastroesophageal reflux disease",
+      "predicted_top3": [
+        {
+          "disease": "peptic ulcer disease",
+          "confidence": 25.59
+        },
+        {
+          "disease": "Typhoid",
+          "confidence": 24.92
+        },
+        {
+          "disease": "gastroesophageal reflux disease",
+          "confidence": 23.33
+        }
+      ]
+    },
+    {
+      "id": "qa_04",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "urinary tract infection",
+      "predicted_top3": [
+        {
+          "disease": "urinary tract infection",
+          "confidence": 18.39
+        },
+        {
+          "disease": "peptic ulcer disease",
+          "confidence": 18.12
+        },
+        {
+          "disease": "diabetes",
+          "confidence": 14.55
+        }
+      ]
+    },
+    {
+      "id": "qa_05",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Common Cold",
+      "predicted_top3": [
+        {
+          "disease": "allergy",
+          "confidence": 75.29
+        },
+        {
+          "disease": "Common Cold",
+          "confidence": 9.14
+        },
+        {
+          "disease": "Impetigo",
+          "confidence": 4.38
+        }
+      ]
+    },
+    {
+      "id": "qa_06",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Arthritis",
+      "predicted_top3": [
+        {
+          "disease": "Dengue",
+          "confidence": 35.23
+        },
+        {
+          "disease": "Psoriasis",
+          "confidence": 18.36
+        },
+        {
+          "disease": "drug reaction",
+          "confidence": 14.36
+        }
+      ]
+    },
+    {
+      "id": "qa_07",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Pneumonia",
+      "predicted_top3": [
+        {
+          "disease": "Pneumonia",
+          "confidence": 35.0
+        },
+        {
+          "disease": "Bronchial Asthma",
+          "confidence": 33.51
+        },
+        {
+          "disease": "allergy",
+          "confidence": 7.3
+        }
+      ]
+    },
+    {
+      "id": "qa_08",
+      "category": "chuan",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Psoriasis",
+      "predicted_top3": [
+        {
+          "disease": "Chicken pox",
+          "confidence": 41.0
+        },
+        {
+          "disease": "Fungal infection",
+          "confidence": 24.45
+        },
+        {
+          "disease": "Psoriasis",
+          "confidence": 11.84
+        }
+      ]
+    },
+    {
+      "id": "qa_09",
+      "category": "phu_dinh",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Dengue",
+      "predicted_top3": [
+        {
+          "disease": "Dengue",
+          "confidence": 73.42
+        },
+        {
+          "disease": "Typhoid",
+          "confidence": 9.07
+        },
+        {
+          "disease": "Malaria",
+          "confidence": 3.53
+        }
+      ]
+    },
+    {
+      "id": "qa_10",
+      "category": "phu_dinh",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Pneumonia",
+      "predicted_top3": [
+        {
+          "disease": "Hypertension",
+          "confidence": 25.09
+        },
+        {
+          "disease": "Pneumonia",
+          "confidence": 18.17
+        },
+        {
+          "disease": "drug reaction",
+          "confidence": 15.19
+        }
+      ]
+    },
+    {
+      "id": "qa_11",
+      "category": "loi_go_vung_mien",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "diabetes",
+      "predicted_top3": [
+        {
+          "disease": "diabetes",
+          "confidence": 29.68
+        },
+        {
+          "disease": "peptic ulcer disease",
+          "confidence": 24.83
+        },
+        {
+          "disease": "Migraine",
+          "confidence": 14.3
+        }
+      ]
+    },
+    {
+      "id": "qa_12",
+      "category": "loi_go_vung_mien",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": "Migraine",
+      "predicted_top3": [
+        {
+          "disease": "Dengue",
+          "confidence": 43.96
+        },
+        {
+          "disease": "Hypertension",
+          "confidence": 12.72
+        },
+        {
+          "disease": "Malaria",
+          "confidence": 10.57
+        }
+      ]
+    },
+    {
+      "id": "qa_13",
+      "category": "thieu_dau",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "expected_disease": "Dengue",
+      "predicted_top3": []
+    },
+    {
+      "id": "qa_14",
+      "category": "thieu_dau",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "expected_disease": "urinary tract infection",
+      "predicted_top3": []
+    },
+    {
+      "id": "qa_15",
+      "category": "mo_ho",
+      "status": "ok",
+      "reason": "ok",
+      "expected_disease": null,
+      "predicted_top3": [
+        {
+          "disease": "drug reaction",
+          "confidence": 26.55
+        },
+        {
+          "disease": "Pneumonia",
+          "confidence": 10.48
+        },
+        {
+          "disease": "peptic ulcer disease",
+          "confidence": 8.21
+        }
+      ]
+    },
+    {
+      "id": "qa_16",
+      "category": "khong_trieu_chung",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "expected_disease": null,
+      "predicted_top3": []
+    },
+    {
+      "id": "qa_17",
+      "category": "khong_trieu_chung",
+      "status": "rejected",
+      "reason": "empty_input",
+      "expected_disease": null,
+      "predicted_top3": []
+    },
+    {
+      "id": "qa_18",
+      "category": "khong_trieu_chung",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "expected_disease": null,
+      "predicted_top3": []
+    },
+    {
+      "id": "qa_19",
+      "category": "ngoai_pham_vi",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "expected_disease": null,
+      "predicted_top3": []
+    },
+    {
+      "id": "qa_20",
+      "category": "ngoai_pham_vi",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "expected_disease": null,
+      "predicted_top3": []
+    }
+  ]
+}

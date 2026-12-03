@@ -9,6 +9,9 @@ env/
 
 # Environment & Secrets
 .env
+.env.*
+!.env.example
+.streamlit/secrets.toml
 
 # Logs
 10_log/*.log
@@ -25,3 +28,16 @@ Thumbs.db
 
 # Pytest
 .pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ruff_cache/
+.mypy_cache/
+
+# Local chat history and temporary files
+02_du_lieu/03_du_lieu_app/lich_su_chat*.json
+*.tmp
+*.temp
+*.bak
+*.swp
+*~

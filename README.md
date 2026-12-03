@@ -4,7 +4,7 @@
 
 ## 1. Tổng quan
 Hệ thống sử dụng **5 mô hình Học máy (ML)** huấn luyện độc lập trên **3 bộ dữ liệu bệnh lý** (15 tổ hợp) để xây dựng ứng dụng **Chatbot Tư Vấn Bệnh** chạy **100% offline** trên nền tảng **Streamlit**:
-- **3 Bộ dữ liệu:** `Symptom2Disease` (Text), `gretelai/symptom_to_diagnosis` (Text), `Disease Prediction` (Tabular 132 triệu chứng).
+- **3 Bộ dữ liệu:** `Symptom2Disease` (Text), `gretelai/symptom_to_diagnosis` (Text), `Disease Symptom Extensive` (Tabular 377 triệu chứng, Top 50 bệnh, `52.750` mẫu sạch — tổng `54.880` mẫu sạch).
 - **5 Mô hình ML:** `Naive Bayes`, `Logistic Regression`, `LinearSVC (Calibrated)`, `Random Forest`, `XGBoost` (+ `DummyClassifier` mốc tham chiếu).
 - **Ứng dụng Demo (Streamlit):** 3 Tab (*Chatbot Tư Vấn Bệnh*, *So sánh Thực nghiệm 15 tổ hợp*, *Kiểm thử nhanh & Xuất CSV/JSON*).
 
@@ -31,6 +31,15 @@ python -m venv .venv
 pip install -r requirements.txt
 ```
 
-## 4. Vận hành (Sẽ cập nhật lệnh chi tiết khi hoàn thiện mã nguồn ở Giai đoạn 1–3)
+## 4. Vận hành
+Các mô hình `.joblib` được lưu bằng **Git LFS**. Khi tải dự án cần cài Git LFS và chạy `git lfs pull` để tải đủ 15 mô hình.
+
+```powershell
+streamlit run 01_ma_nguon/ung_dung/app_streamlit.py --server.port 8501
+pytest 06_kiem_thu/ -q
+```
+
+Lịch sử chat, môi trường ảo, cache, secrets, log và file tạm được loại khỏi Git.
+
 - Xem lộ trình triển khai chi tiết tại [ROADMAP.md](./ROADMAP.md).
 - Xem đặc tả kỹ thuật tại [PROJECT.md](./PROJECT.md).
