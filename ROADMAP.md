@@ -9,7 +9,7 @@
 ## Giai đoạn 1: Thiết lập Môi trường & Dữ liệu (03/12 – 08/12/2026)
 - **Đầu vào:** Đặc tả trong `PROJECT.md`, 3 nguồn dataset công khai (Kaggle, HuggingFace).
 - **Việc cần làm:**
-  - Khởi tạo môi trường ảo Python, cài đặt thư viện trong `requirements.txt`, cấu hình `.env` (`GEMINI_API_KEY`) và kết nối GitHub.
+  - Khởi tạo môi trường ảo Python, cài đặt thư viện trong `requirements.txt` và kết nối GitHub.
   - Tải 3 bộ dữ liệu gốc vào `02_du_lieu/01_du_lieu_goc/`.
   - Viết notebook EDA trong `04_thu_nghiem/` để kiểm tra phân bố lớp, giá trị thiếu, số dòng trùng lặp (đặc biệt trên bộ Tabular).
   - Viết script tiền xử lý & chia tập `70/15/15 (Stratified)` lưu vào `02_du_lieu/02_da_xu_ly/` (đảm bảo khử trùng lặp trước khi chia trên bộ Tabular).
@@ -37,10 +37,10 @@
 
 ---
 
-## Giai đoạn 3: Tích hợp Gemini LLM & Xây dựng App Demo Streamlit (18/12 – 25/12/2026)
-- **Đầu vào:** 15 model trong `03_mo_hinh/`, kết quả thực nghiệm trong `05_ket_qua/`, `GEMINI_API_KEY`.
+## Giai đoạn 3: Xây dựng Bộ Ánh Xạ & App Demo Streamlit Offline (18/12 – 25/12/2026)
+- **Đầu vào:** 15 model trong `03_mo_hinh/`, kết quả thực nghiệm trong `05_ket_qua/`.
 - **Việc cần làm:**
-  - Xây dựng module gọi Gemini API trong `01_ma_nguon/` (bước 1: chuẩn hóa/trích xuất triệu chứng tiếng Việt → tiếng Anh; bước 2: diễn giải kết quả ML + khuyến cáo y tế tiếng Việt; kèm cơ chế **fallback** khi mất mạng/lỗi API).
+  - Xây dựng module xử lý câu hỏi & trả lời theo mẫu (rule-based + từ điển ánh xạ triệu chứng Việt–Anh + thông tin khuyến cáo y tế) trong `01_ma_nguon/` để Chatbot hoạt động **100% offline**.
   - Xây dựng giao diện **Streamlit** với 3 Tab:
     1. *Chatbot Tư Vấn Bệnh* (chọn dataset/model, câu hỏi mẫu, lưu lịch sử chat `JSON` vào `02_du_lieu/03_du_lieu_app/`).
     2. *So sánh Thực nghiệm 15 tổ hợp* (nạp bảng/biểu đồ từ `05_ket_qua/`).
@@ -48,20 +48,20 @@
 - **Sản phẩm đầu ra:**
   - Ứng dụng Streamlit hoàn chỉnh trong `01_ma_nguon/`, dữ liệu mẫu trong `02_du_lieu/03_du_lieu_app/`.
 - **Tiêu chí nghiệm thu:**
-  - App khởi động nhanh, **chỉ nạp model sẵn** (không train lại), demo mượt cả 3 tab, lưu lịch sử `JSON` và xuất file `CSV/JSON` thành công, không crash khi ngắt mạng (fallback hoạt động).
+  - App khởi động nhanh, chạy **100% offline**, **chỉ nạp model sẵn** (không train lại), demo mượt cả 3 tab, lưu lịch sử `JSON` và xuất file `CSV/JSON` thành công.
 
 ---
 
 ## Giai đoạn 4: Kiểm thử Toàn diện & Đóng băng Sản phẩm (26/12 – 29/12/2026)
 - **Đầu vào:** Toàn bộ mã nguồn trong `01_ma_nguon/`, model trong `03_mo_hinh/`, app Streamlit.
 - **Việc cần làm:**
-  - Viết và chạy bộ kiểm thử tự động (`pytest`) trong `06_kiem_thu/` cho: tiền xử lý, chống rò rỉ dữ liệu, nạp 15 model, luồng dự đoán ML và fallback LLM.
-  - Kiểm thử thủ công toàn bộ kịch bản demo bảo vệ (câu hỏi tiếng Việt/Anh, chuyển đổi qua lại 3 dataset × 5 model, tải CSV, xuất CSV/JSON).
+  - Viết và chạy bộ kiểm thử tự động (`pytest`) trong `06_kiem_thu/` cho: tiền xử lý, chống rò rỉ dữ liệu, nạp 15 model, luồng dự đoán ML và bộ trả lời Chatbot.
+  - Kiểm thử thủ công toàn bộ kịch bản demo bảo vệ (câu hỏi mẫu, chuyển đổi qua lại 3 dataset × 5 model, tải CSV, xuất CSV/JSON).
   - Chụp ảnh màn hình giao diện và lưu kết quả kiểm thử vào `05_ket_qua/` / `07_bao_cao/`.
 - **Sản phẩm đầu ra:**
   - Bộ test trong `06_kiem_thu/` pass 100%, ghi chép nhật ký kiểm thử trong `09_nhat_ky/`.
 - **Tiêu chí nghiệm thu:**
-  - Không còn lỗi nghiêm trọng; sẵn sàng demo trực tiếp bất cứ lúc nào.
+  - Không còn lỗi nghiêm trọng; sẵn sàng demo offline trực tiếp bất cứ lúc nào.
 
 ---
 

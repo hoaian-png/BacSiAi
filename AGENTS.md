@@ -3,17 +3,16 @@
 Tài liệu này hướng dẫn AI Agent làm việc trong dự án `c:\BaoCao\DoAnBSAi` trên Antigravity IDE.
 
 ## 1. Bối cảnh & Mục tiêu
-- **Đề tài:** Chatbot trả lời câu hỏi bệnh bằng Học máy (ML) và LLM (Đồ án 2 — Giảng viên Đặng Mạnh Huy).
-- **Kiến trúc bắt buộc:** 3 bộ dữ liệu × 5 mô hình ML (train độc lập = 15 tổ hợp, Phương án A) + Gemini LLM + Ứng dụng demo Streamlit (3 Tab).
+- **Đề tài:** Chatbot trả lời câu hỏi bệnh bằng Học máy (ML) (Đồ án 2 — Giảng viên Đặng Mạnh Huy).
+- **Kiến trúc bắt buộc:** 3 bộ dữ liệu × 5 mô hình ML (train độc lập = 15 tổ hợp, Phương án A) + Ứng dụng demo Streamlit (3 Tab, chạy 100% offline, không dùng LLM API ngoài).
 
 ## 2. Nguyên tắc kỹ thuật bất di bất dịch
 1. **Không train lại khi mở App:** Ứng dụng Streamlit trong `01_ma_nguon/` chỉ được phép **nạp các file model/vectorizer đã train sẵn** từ `03_mo_hinh/`. Tuyệt đối không chạy huấn luyện trong luồng khởi động app.
 2. **Chống rò rỉ dữ liệu (Data Leakage):**
    - `TF-IDF` / `Scaler` / `Encoder` chỉ được `fit` trên tập `Train`, sau đó `transform` trên `Validation` và `Test`.
    - Bộ dữ liệu bảng (`Disease Prediction`) bắt buộc phải khử trùng lặp (`drop_duplicates`) **trước khi** chia tập `70/15/15`.
-3. **An toàn API & Fallback:**
-   - Không hardcode `GEMINI_API_KEY` trong code; luôn đọc từ biến môi trường (`.env`).
-   - Mọi lệnh gọi Gemini API phải có `try/except` và cơ chế **fallback** trả lời theo mẫu chuẩn từ kết quả ML nếu mất mạng hoặc lỗi API.
+3. **Vận hành 100% Offline (Không dùng Gemini/LLM API):**
+   - Không tích hợp hoặc gọi API LLM bên ngoài; mọi xử lý trích xuất/ánh xạ triệu chứng và sinh câu trả lời Chatbot phải chạy hoàn toàn cục bộ trên máy.
 4. **Quy chuẩn đặt tên trong `01_ma_nguon/`:**
    - Thư mục cấp 1 giữ đúng tên đánh số (`01_ma_nguon` đến `10_log`).
    - Các package/module Python bên trong `01_ma_nguon/` phải đặt tên chữ thường không dấu, không bắt đầu bằng số để `import` hoạt động chuẩn.
