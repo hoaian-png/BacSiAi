@@ -1,0 +1,30 @@
+{
+  "n_unique_queries": 8,
+  "n_query_dataset_pairs": 24,
+  "n_query_dataset_model_runs": 120,
+  "models_evaluated": [
+    "naive_bayes",
+    "logistic_regression",
+    "linear_svc",
+    "random_forest",
+    "xgboost"
+  ],
+  "n_models_evaluated": 5,
+  "label_type": "nhãn QA kỹ thuật nội bộ (chưa thẩm định lâm sàng)",
+  "extraction_prf": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 0,
+    "precision": 0.9167,
+    "recall": 1.0,
+    "f1": 0.9565
+  },
+  "status_accuracy": 1.0,
+  "flag_accuracy": 1.0,
+  "qa_classification": {
+    "n_unique_queries_with_qa_label": 1,
+    "n_query_dataset_model_runs_evaluated": 10,
+    "top1_accuracy": 1.0,
+    "top3_accuracy": 1.0
+  }
+}

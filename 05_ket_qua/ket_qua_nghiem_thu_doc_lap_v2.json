@@ -1,0 +1,560 @@
+{
+  "n_unique_queries": 10,
+  "n_query_dataset_pairs": 30,
+  "models_evaluated": [
+    "logistic_regression"
+  ],
+  "n_models_evaluated": 1,
+  "label_type": "nhãn QA kỹ thuật nội bộ (chưa thẩm định lâm sàng)",
+  "extraction_prf": {
+    "tp": 14,
+    "fp": 2,
+    "fn": 0,
+    "precision": 0.875,
+    "recall": 1.0,
+    "f1": 0.9333
+  },
+  "status_accuracy": 1.0,
+  "flag_accuracy": 1.0,
+  "ground_truth_classification": {
+    "n_unique_queries_with_qa_label": 2,
+    "n_query_dataset_pairs_evaluated": 4,
+    "model_evaluated": "logistic_regression",
+    "top1_accuracy": 0.75,
+    "top3_accuracy": 1.0
+  },
+  "cases": [
+    {
+      "id": "V2-01",
+      "extracted": [
+        "lower abdominal pain pelvic pain",
+        "frequent urination",
+        "frequent urination burning sensation when urinating"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "urinary tract infection",
+              "confidence": 54.54
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 14.62
+            },
+            {
+              "disease": "Typhoid",
+              "confidence": 5.98
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "urinary tract infection",
+              "confidence": 30.95
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 24.19
+            },
+            {
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 18.18
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "spontaneous abortion",
+              "confidence": 37.69
+            },
+            {
+              "disease": "cystitis",
+              "confidence": 31.9
+            },
+            {
+              "disease": "vulvodynia",
+              "confidence": 19.21
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2-02",
+      "extracted": [
+        "nausea",
+        "abdominal pain"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "Typhoid",
+              "confidence": 62.16
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 7.85
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 6.25
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "typhoid",
+              "confidence": 19.84
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 18.26
+            },
+            {
+              "disease": "jaundice",
+              "confidence": 17.94
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "hypoglycemia",
+              "confidence": 12.06
+            },
+            {
+              "disease": "concussion",
+              "confidence": 6.96
+            },
+            {
+              "disease": "liver disease",
+              "confidence": 5.43
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2-03",
+      "extracted": [
+        "sore throat throat irritation",
+        "dry cough"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "allergy",
+              "confidence": 50.01
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 21.65
+            },
+            {
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 17.1
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "allergy",
+              "confidence": 73.06
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 10.08
+            },
+            {
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 4.63
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "esophagitis",
+              "confidence": 26.52
+            },
+            {
+              "disease": "seasonal allergies (hay fever)",
+              "confidence": 12.57
+            },
+            {
+              "disease": "nose disorder",
+              "confidence": 10.62
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2-04",
+      "extracted": [
+        "skin rash",
+        "itching of skin"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "Psoriasis",
+              "confidence": 38.57
+            },
+            {
+              "disease": "Fungal infection",
+              "confidence": 36.43
+            },
+            {
+              "disease": "Chicken pox",
+              "confidence": 11.2
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "fungal infection",
+              "confidence": 44.44
+            },
+            {
+              "disease": "psoriasis",
+              "confidence": 31.29
+            },
+            {
+              "disease": "impetigo",
+              "confidence": 5.25
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "psoriasis",
+              "confidence": 28.61
+            },
+            {
+              "disease": "eczema",
+              "confidence": 22.94
+            },
+            {
+              "disease": "fungal infection of the hair",
+              "confidence": 19.29
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2-05",
+      "extracted": [
+        "dizziness"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "Hypertension",
+              "confidence": 76.41
+            },
+            {
+              "disease": "Cervical spondylosis",
+              "confidence": 5.39
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 4.97
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "hypertension",
+              "confidence": 68.72
+            },
+            {
+              "disease": "cervical spondylosis",
+              "confidence": 4.31
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 3.64
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "hypoglycemia",
+              "confidence": 14.75
+            },
+            {
+              "disease": "gastrointestinal hemorrhage",
+              "confidence": 13.63
+            },
+            {
+              "disease": "peripheral nerve disorder",
+              "confidence": 12.22
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2-06",
+      "extracted": [],
+      "datasets": {
+        "symptom2disease": {
+          "status": "rejected",
+          "reason": "general_info_query",
+          "top3": []
+        },
+        "symptom_to_diagnosis": {
+          "status": "rejected",
+          "reason": "general_info_query",
+          "top3": []
+        },
+        "disease_symptom_extensive": {
+          "status": "rejected",
+          "reason": "general_info_query",
+          "top3": []
+        }
+      }
+    },
+    {
+      "id": "V2-07",
+      "extracted": [
+        "weakness focal weakness",
+        "focal weakness facial drooping"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "Cervical spondylosis",
+              "confidence": 63.06
+            },
+            {
+              "disease": "Arthritis",
+              "confidence": 5.57
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 5.49
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "cervical spondylosis",
+              "confidence": 52.24
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 6.8
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 3.93
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "pneumonia",
+              "confidence": 22.57
+            },
+            {
+              "disease": "hypoglycemia",
+              "confidence": 12.96
+            },
+            {
+              "disease": "liver disease",
+              "confidence": 11.85
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2-08",
+      "extracted": [
+        "hoarse voice"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 26.51
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 18.95
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 6.89
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "allergy",
+              "confidence": 19.96
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 16.37
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 7.65
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "rejected",
+          "reason": "unsupported_zero_train_features",
+          "top3": []
+        }
+      }
+    },
+    {
+      "id": "V2-09",
+      "extracted": [
+        "heartburn burning chest pain",
+        "heartburn acid reflux sour taste"
+      ],
+      "datasets": {
+        "symptom2disease": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 72.49
+            },
+            {
+              "disease": "Migraine",
+              "confidence": 10.4
+            },
+            {
+              "disease": "Hypertension",
+              "confidence": 4.87
+            }
+          ]
+        },
+        "symptom_to_diagnosis": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 78.06
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 10.08
+            },
+            {
+              "disease": "migraine",
+              "confidence": 3.74
+            }
+          ]
+        },
+        "disease_symptom_extensive": {
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "liver disease",
+              "confidence": 20.62
+            },
+            {
+              "disease": "esophagitis",
+              "confidence": 14.86
+            },
+            {
+              "disease": "dental caries",
+              "confidence": 2.81
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "V2-10",
+      "extracted": [],
+      "datasets": {
+        "symptom2disease": {
+          "status": "rejected",
+          "reason": "past_resolved_only",
+          "top3": []
+        },
+        "symptom_to_diagnosis": {
+          "status": "rejected",
+          "reason": "past_resolved_only",
+          "top3": []
+        },
+        "disease_symptom_extensive": {
+          "status": "rejected",
+          "reason": "past_resolved_only",
+          "top3": []
+        }
+      }
+    }
+  ]
+}

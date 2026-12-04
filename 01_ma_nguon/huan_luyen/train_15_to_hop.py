@@ -578,6 +578,25 @@ def main() -> None:
 
         ds_model_dir = active_model_dir / ds_name
         ds_model_dir.mkdir(parents=True, exist_ok=True)
+        feature_scope_meta: Dict[str, Any] = {}
+        if ds_type == "tabular" and feat_cols:
+            col_sums = X_tr.sum(axis=0)
+            supported_cols = [c for idx, c in enumerate(feat_cols) if float(col_sums[idx]) > 0.0]
+            zero_train_cols = [c for idx, c in enumerate(feat_cols) if float(col_sums[idx]) == 0.0]
+            schema_hash = hashlib.sha256(json.dumps(feat_cols, ensure_ascii=False).encode("utf-8")).hexdigest()
+            feature_scope_meta = {
+                "dataset": ds_name,
+                "run_id": run_id,
+                "split_run_id": split_run_id,
+                "feature_schema_hash": schema_hash,
+                "n_total_features": len(feat_cols),
+                "n_supported_features": len(supported_cols),
+                "n_zero_train_features": len(zero_train_cols),
+                "supported_feature_cols": supported_cols,
+                "zero_train_feature_cols": zero_train_cols,
+            }
+            with open(ds_model_dir / "feature_scope_metadata.json", "w", encoding="utf-8") as f:
+                json.dump(feature_scope_meta, f, ensure_ascii=False, indent=2)
         val_probs_map: Dict[str, np.ndarray] = {}
         test_probs_map: Dict[str, np.ndarray] = {}
         reliability_map: Dict[str, List[Dict[str, Any]]] = {}
@@ -618,6 +637,9 @@ def main() -> None:
                 "model": clf,
                 "vectorizer": None,
                 "feature_cols": feat_cols,
+                "supported_feature_cols": feature_scope_meta.get("supported_feature_cols"),
+                "zero_train_feature_cols": feature_scope_meta.get("zero_train_feature_cols"),
+                "feature_schema_hash": feature_scope_meta.get("feature_schema_hash"),
                 "label_encoder": le,
                 "metrics": {k: v for k, v in m.items() if k not in ("y_pred", "reliability_bins")},
             }

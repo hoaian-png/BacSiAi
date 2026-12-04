@@ -13,6 +13,7 @@ import streamlit.components.v1 as components
 
 from ung_dung.bo_tra_loi_chatbot import (
     DISEASE_VI_MAP,
+    build_clarifying_questions,
     get_disease_description,
     get_disease_display_name,
 )
@@ -87,7 +88,9 @@ def render_structured_prediction_card(
     preds: List[Dict[str, Any]] = result.get("predictions", [])
     vi_matches: List[str] = result.get("vi_matches", [])
     tab_features: List[str] = result.get("matched_tabular_features", [])
+    unsupported: List[str] = result.get("unsupported_features", [])
     inference_ms = result.get("inference_ms", 0.0)
+    reason = result.get("reason", "")
 
     # 1. Triệu chứng nhận diện
     chips: List[str] = []
@@ -96,11 +99,58 @@ def render_structured_prediction_card(
     for feat in tab_features:
         chips.append(f'<span class="symptom-chip">Đặc trưng: {html.escape(feat)}</span>')
     if not chips:
-        chips.append('<span class="symptom-chip">Dùng trực tiếp văn bản mô tả đầu vào</span>')
+        chips.append('<span class="symptom-chip">Chưa trích xuất được đặc trưng khớp</span>')
     chips_html = "".join(chips)
 
+    alerts_html = ""
+    if result.get("red_flag_detected"):
+        alerts_html += (
+            '<div class="advice-note" style="border-left:4px solid #dc2626;background:#fef2f2;margin-bottom:8px;">'
+            '<strong>Cảnh báo dấu hiệu nguy hiểm:</strong> Mô tả có dấu hiệu cảnh báo cần được thăm khám cấp cứu hoặc đến cơ sở y tế ngay lập tức; '
+            'không nên tự theo dõi tại nhà hoặc chờ kết quả đối chiếu từ mô hình.'
+            '</div>'
+        )
+    if result.get("is_treatment_request"):
+        alerts_html += (
+            '<div class="advice-note" style="border-left:4px solid #d97706;background:#fffbeb;margin-bottom:8px;">'
+            '<strong>Giới hạn phạm vi điều trị / dùng thuốc:</strong> Bộ dữ liệu của hệ thống chỉ chứa thông tin triệu chứng và nhãn bệnh để đối chiếu tham khảo, '
+            '<strong>không kê đơn và không cung cấp thông tin thuốc, phác đồ điều trị hay liều dùng</strong>. Vui lòng hỏi bác sĩ hoặc dược sĩ.'
+            '</div>'
+        )
+
     # 2. Kết quả dự đoán
-    if result.get("no_feature_matched"):
+    if reason == "general_info_query":
+        top1_html = (
+            '<div class="explain-text">'
+            '<strong>Câu hỏi kiến thức y khoa chung:</strong> Câu hỏi này không mô tả triệu chứng bạn đang trực tiếp mắc phải. '
+            'Nếu bạn hoặc người thân đang có triệu chứng thực tế, hãy mô tả các triệu chứng hiện tại đang gặp.'
+            '</div>'
+        )
+    elif reason == "past_resolved_only":
+        past_list = result.get("past_resolved_symptoms", [])
+        past_str = html.escape(", ".join(past_list)) if past_list else "các triệu chứng trước đây"
+        top1_html = (
+            '<div class="explain-text">'
+            f'<strong>Triệu chứng đã hết / thuộc tiền sử:</strong> Hệ thống ghi nhận <code>{past_str}</code> đã hết hoặc thuộc tiền sử '
+            'và hiện chưa có triệu chứng đang diễn tiến để đối chiếu.'
+            '</div>'
+        )
+    elif reason == "folk_concept_needs_symptoms":
+        top1_html = (
+            '<div class="explain-text">'
+            '<strong>Cần mô tả triệu chứng thực tế:</strong> Các khái niệm dân gian như <em>nóng trong, gan yếu, trúng gió</em> '
+            'không phải là kết luận y khoa và không nằm trong nhãn bệnh của mô hình. Hãy mô tả triệu chứng cụ thể (sốt, đau đầu, phát ban, vàng da, đau bụng...).'
+            '</div>'
+        )
+    elif reason == "unsupported_zero_train_features":
+        top1_html = (
+            '<div class="explain-text">'
+            f'<strong>Triệu chứng ngoài dữ liệu huấn luyện:</strong> Đặc trưng <code>{html.escape(", ".join(unsupported))}</code> '
+            'có 0 mẫu dương tính trong tập huấn luyện của bộ dữ liệu này nên mô hình không có dữ liệu đối chiếu. '
+            'Hãy bổ sung thêm triệu chứng đi kèm hoặc chuyển sang bộ <strong>Symptom2Disease</strong> / <strong>Symptom to Diagnosis</strong>.'
+            '</div>'
+        )
+    elif result.get("no_feature_matched"):
         top1_html = (
             '<div class="explain-text">'
             '<strong>Chưa đủ dữ liệu triệu chứng khớp:</strong> Hệ thống chưa nhận diện được từ khóa triệu chứng phù hợp với bộ dữ liệu này. '
@@ -114,6 +164,13 @@ def render_structured_prediction_card(
         raw_conf = top1.get("confidence")
         low_info_warning = ""
         symptom_count = len(vi_matches) + len(tab_features)
+        if unsupported:
+            low_info_warning += (
+                '<div class="advice-note" style="margin-top:8px;">'
+                f'<strong>Lưu ý đặc trưng chưa có dữ liệu học:</strong> <code>{html.escape(", ".join(unsupported))}</code> '
+                'có 0 mẫu dương trong tập Train của bộ này nên <strong>đã được loại khỏi vector đầu vào</strong> trước khi dự đoán (không tham gia tính điểm).'
+                '</div>'
+            )
         if raw_conf is None:
             score_label = "Không hỗ trợ điểm xác suất"
             bar_width = 0.0
@@ -122,10 +179,11 @@ def render_structured_prediction_card(
             score_label = f"Điểm dự đoán của mô hình: {top1_score:.2f}%"
             bar_width = max(0.0, min(100.0, top1_score))
             if top1_score < 40.0 or symptom_count <= 1:
-                low_info_warning = (
+                questions = " ".join(build_clarifying_questions(result))
+                low_info_warning += (
                     '<div class="advice-note" style="margin-top:8px;">'
-                    '<strong>Cần bổ sung thêm triệu chứng:</strong> Thông tin hiện tại còn ít hoặc giao thoa nhiều bệnh '
-                    '(có thể thuộc bệnh khác ngoài phạm vi bộ dữ liệu). Hãy mô tả rõ hơn hoặc chọn thêm triệu chứng đi kèm bên dưới.'
+                    '<strong>Cần hỏi thêm để làm rõ:</strong> Thông tin hiện tại còn ít hoặc giao thoa nhiều bệnh '
+                    f'(có thể thuộc bệnh khác ngoài phạm vi bộ dữ liệu). {html.escape(questions)}'
                     '</div>'
                 )
         top1_html = (
@@ -141,6 +199,7 @@ def render_structured_prediction_card(
         )
     else:
         top1_html = '<div class="explain-text">Không có kết quả dự đoán phù hợp.</div>'
+    top1_html = alerts_html + top1_html
 
     others_html = ""
     if not result.get("no_feature_matched") and len(preds) > 1:

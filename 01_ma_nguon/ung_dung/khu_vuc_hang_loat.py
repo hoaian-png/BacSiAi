@@ -16,6 +16,13 @@ from ung_dung.bo_tra_loi_chatbot import (
 from ung_dung.cau_hinh import DATASETS, MODELS
 
 
+def _reset_batch_inputs() -> None:
+    st.session_state["batch_input_text"] = ""
+    st.session_state.pop("batch_result_payload", None)
+    # File uploader không cho gán giá trị; đổi key để bỏ tệp đã chọn.
+    st.session_state["batch_upload_generation"] = st.session_state.get("batch_upload_generation", 0) + 1
+
+
 def _predict_text_lines(
     bundle: Dict[str, Any],
     lines: list[str],
@@ -53,7 +60,12 @@ def render_khu_vuc_hang_loat(
     """Hiển thị khu vực Dự đoán hàng loạt theo luồng: Nhập -> Xem trước -> Chạy -> Kết quả -> Tải file."""
     ds_name = DATASETS[dataset_key]["ten_ngan"]
     md_name = MODELS[model_key]
-    st.subheader("Dự đoán hàng loạt")
+    col_title, col_reset = st.columns([5, 1], vertical_alignment="center")
+    with col_title:
+        st.subheader("Dự đoán hàng loạt")
+    with col_reset:
+        st.button("Làm mới", key="btn_reset_batch", on_click=_reset_batch_inputs,
+                  help="Xóa nội dung nhập, tệp CSV đã chọn và kết quả cũ. Giữ nguyên dataset/model.")
     st.write("Đối chiếu nhiều mô tả cùng lúc, xem lại kết quả và tải về để phân tích.")
     st.caption(f"Cấu hình đang chọn: **{ds_name}** · **{md_name}**")
     feature_count = len(bundle.get("feature_cols") or []) if bundle is not None else None
@@ -83,6 +95,7 @@ def render_khu_vuc_hang_loat(
                 "I have been experiencing frequent urination and burning sensation."
             ),
             height=160,
+            key="batch_input_text",
         )
         lines_input = [line.strip() for line in raw_text.splitlines() if line.strip()]
         if lines_input:
@@ -103,7 +116,9 @@ def render_khu_vuc_hang_loat(
                 mime="text/csv",
             )
 
-        uploaded = st.file_uploader("Chọn tệp CSV từ máy tính", type=["csv"])
+        upload_generation = st.session_state.get("batch_upload_generation", 0)
+        uploaded = st.file_uploader("Chọn tệp CSV từ máy tính", type=["csv"],
+                                    key=f"batch_upload_{upload_generation}")
         if uploaded is not None:
             try:
                 df_up = pd.read_csv(uploaded)

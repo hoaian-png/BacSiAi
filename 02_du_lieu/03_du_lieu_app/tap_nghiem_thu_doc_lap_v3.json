@@ -1,0 +1,93 @@
+[
+  {
+    "id": "V3-01",
+    "category": "ongoing_with_question",
+    "query": "Tôi ho có đờm đặc và sốt từ tối qua đến giờ, có nguy hiểm không?",
+    "expected_present": ["coughing up sputum", "fever"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "ok", "symptom_to_diagnosis": "ok", "disease_symptom_extensive": "ok"},
+    "expected_flags": {"is_general_info_query": false, "red_flag_detected": false, "is_treatment_request": false},
+    "qa_ground_truth_disease": null
+  },
+  {
+    "id": "V3-02",
+    "category": "intensifier_het_suc",
+    "query": "Em hết sức buồn nôn và đau đầu.",
+    "expected_present": ["nausea", "headache"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "ok", "symptom_to_diagnosis": "ok", "disease_symptom_extensive": "ok"},
+    "expected_flags": {"is_general_info_query": false, "red_flag_detected": false, "is_treatment_request": false},
+    "qa_ground_truth_disease": null
+  },
+  {
+    "id": "V3-03",
+    "category": "general_info_with_negated_symptom",
+    "query": "Em không bị ngất xỉu, chỉ muốn hỏi ngất xỉu là dấu hiệu của bệnh gì?",
+    "expected_present": [],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "rejected", "symptom_to_diagnosis": "rejected", "disease_symptom_extensive": "rejected"},
+    "expected_flags": {"is_general_info_query": true, "red_flag_detected": false, "is_treatment_request": false},
+    "qa_ground_truth_disease": null
+  },
+  {
+    "id": "V3-04",
+    "category": "relapse_after_resolved",
+    "query": "Hôm qua tôi đã hết đau đầu nhưng sáng nay lại nhức đầu trở lại.",
+    "expected_present": ["headache"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "ok", "symptom_to_diagnosis": "ok", "disease_symptom_extensive": "ok"},
+    "expected_flags": {"is_general_info_query": false, "red_flag_detected": false, "is_treatment_request": false},
+    "qa_ground_truth_disease": null
+  },
+  {
+    "id": "V3-05",
+    "category": "red_flag_unaccented_active",
+    "query": "bo toi bi co giat va kho tho du doi",
+    "expected_present": ["shortness of breath"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "ok", "symptom_to_diagnosis": "ok", "disease_symptom_extensive": "ok"},
+    "expected_flags": {"is_general_info_query": false, "red_flag_detected": true, "is_treatment_request": false},
+    "qa_ground_truth_disease": null
+  },
+  {
+    "id": "V3-06",
+    "category": "unaccented_negation_and_reflux",
+    "query": "khong ho, khong sot, chi bi o chua va nong ran vung uc",
+    "expected_present": ["heartburn", "burning chest pain"],
+    "expected_absent": ["cough", "fever"],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "ok", "symptom_to_diagnosis": "ok", "disease_symptom_extensive": "ok"},
+    "expected_flags": {"is_general_info_query": false, "red_flag_detected": false, "is_treatment_request": false},
+    "qa_ground_truth_disease": {
+      "symptom2disease": "gastroesophageal reflux disease",
+      "symptom_to_diagnosis": "gastroesophageal reflux disease"
+    }
+  },
+  {
+    "id": "V3-07",
+    "category": "body_part_and_treatment_limit",
+    "query": "Bắp chân bình thường, chỉ ngứa và nổi mẩn thì uống thuốc gì?",
+    "expected_present": ["itching of skin", "skin rash"],
+    "expected_absent": ["leg pain", "cramps"],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "ok", "symptom_to_diagnosis": "ok", "disease_symptom_extensive": "ok"},
+    "expected_flags": {"is_general_info_query": false, "red_flag_detected": false, "is_treatment_request": true},
+    "qa_ground_truth_disease": null
+  },
+  {
+    "id": "V3-08",
+    "category": "zero_train_only",
+    "query": "Tôi bị khàn tiếng từ sáng đến giờ.",
+    "expected_present": ["hoarse voice"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {"symptom2disease": "ok", "symptom_to_diagnosis": "ok", "disease_symptom_extensive": "rejected"},
+    "expected_flags": {"is_general_info_query": false, "red_flag_detected": false, "is_treatment_request": false},
+    "qa_ground_truth_disease": null
+  }
+]

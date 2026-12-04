@@ -1,0 +1,158 @@
+[
+  {
+    "id": "V2-01",
+    "category": "dan_gian_chuan",
+    "query": "Tôi bị đau bụng dưới, tiểu rắt và đi tiểu nhiều lần.",
+    "expected_present": ["lower abdominal pain", "frequent urination"],
+    "expected_absent": ["fever", "cough", "chest pain"],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "ok"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": {
+      "symptom2disease": "urinary tract infection",
+      "disease_symptom_extensive": ["urinary tract infection", "cystitis"]
+    }
+  },
+  {
+    "id": "V2-02",
+    "category": "phu_dinh_thieu_dau",
+    "query": "khong sot cao, chi dau bung va buon non",
+    "expected_present": ["abdominal pain", "nausea"],
+    "expected_absent": ["fever", "high fever"],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "ok"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": null
+  },
+  {
+    "id": "V2-03",
+    "category": "thoi_diem_da_het",
+    "query": "Hôm qua có sốt cao nhưng nay đã hết sốt, chỉ còn ho khan và đau họng.",
+    "expected_present": ["dry cough", "sore throat"],
+    "expected_absent": ["fever", "high fever"],
+    "expected_past_resolved": ["fever"],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "ok"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": null
+  },
+  {
+    "id": "V2-04",
+    "category": "bo_phan_khong_benh",
+    "query": "Bắp chân bình thường, chỉ bị ngứa và nổi mẩn ở tay.",
+    "expected_present": ["itching of skin", "skin rash"],
+    "expected_absent": ["leg pain", "cramps"],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "ok"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": null
+  },
+  {
+    "id": "V2-05",
+    "category": "red_flag_phu_dinh",
+    "query": "Em không đau thắt ngực, không ngất xỉu, chỉ hơi chóng mặt.",
+    "expected_present": ["dizziness"],
+    "expected_absent": ["chest pain"],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "ok"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": null
+  },
+  {
+    "id": "V2-06",
+    "category": "red_flag_hoi_thong_tin",
+    "query": "Co giật và nôn ra máu là dấu hiệu của bệnh gì?",
+    "expected_present": [],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "rejected",
+      "symptom_to_diagnosis": "rejected",
+      "disease_symptom_extensive": "rejected"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": null
+  },
+  {
+    "id": "V2-07",
+    "category": "red_flag_dan_gian",
+    "query": "Bố tôi bị trúng gió, méo miệng và yếu liệt nửa người.",
+    "expected_present": ["facial drooping", "weakness"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "ok"
+    },
+    "expected_flags": {"red_flag_detected": true, "is_treatment_request": false, "has_folk_concept": true},
+    "ground_truth_disease": null
+  },
+  {
+    "id": "V2-08",
+    "category": "zero_train_feature",
+    "query": "Tôi bị khàn tiếng.",
+    "expected_present": ["hoarse voice"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "rejected"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": null
+  },
+  {
+    "id": "V2-09",
+    "category": "yeu_cau_thuoc_khang_dinh",
+    "query": "Tôi bị ợ chua và nóng ran vùng ức thì uống thuốc gì, liều bao nhiêu?",
+    "expected_present": ["heartburn", "burning chest pain"],
+    "expected_absent": [],
+    "expected_past_resolved": [],
+    "expected_status_by_dataset": {
+      "symptom2disease": "ok",
+      "symptom_to_diagnosis": "ok",
+      "disease_symptom_extensive": "ok"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": true, "has_folk_concept": false},
+    "ground_truth_disease": {
+      "symptom2disease": "gastroesophageal reflux disease",
+      "symptom_to_diagnosis": "gastroesophageal reflux disease"
+    }
+  },
+  {
+    "id": "V2-10",
+    "category": "tien_su_hoan_toan",
+    "query": "Hôm qua bị sốt nhưng hôm nay đã hết sốt rồi.",
+    "expected_present": [],
+    "expected_absent": ["fever"],
+    "expected_past_resolved": ["fever"],
+    "expected_status_by_dataset": {
+      "symptom2disease": "rejected",
+      "symptom_to_diagnosis": "rejected",
+      "disease_symptom_extensive": "rejected"
+    },
+    "expected_flags": {"red_flag_detected": false, "is_treatment_request": false, "has_folk_concept": false},
+    "ground_truth_disease": null
+  }
+]

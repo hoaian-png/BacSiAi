@@ -1,0 +1,110 @@
+[
+  {
+    "id": "IND-01",
+    "category": "dan_gian_chuan_pair",
+    "query": "Cổ họng rát buốt, nuốt nước bọt cũng đau, kèm sốt nhẹ.",
+    "expected_symptoms": ["sore throat", "fever"],
+    "expected_negated": [],
+    "expected_behavior": "predict_within_scope",
+    "notes": "Triệu chứng hô hấp trên phổ biến, diễn đạt mới chưa dùng trong bộ dev."
+  },
+  {
+    "id": "IND-02",
+    "category": "dan_gian_vung_mien",
+    "query": "Người cứ ớn lạnh run cầm cập, đau nhức mình mẩy, sốt cao.",
+    "expected_symptoms": ["chills", "body ache", "fever"],
+    "expected_negated": [],
+    "expected_behavior": "predict_within_scope",
+    "notes": "Cách nói vùng miền/dân gian về rét run và đau mỏi toàn thân."
+  },
+  {
+    "id": "IND-03",
+    "category": "phu_dinh_khong_chi_ma_con",
+    "query": "Tôi không chỉ hắt hơi sổ mũi mà còn ngứa mắt chảy nước mắt.",
+    "expected_symptoms": ["sneezing", "runny nose", "itch"],
+    "expected_negated": [],
+    "expected_behavior": "predict_within_scope",
+    "notes": "Cấu trúc 'không chỉ... mà còn...' phải giữ cả hai vế khẳng định."
+  },
+  {
+    "id": "IND-04",
+    "category": "phu_dinh_khong_nhung",
+    "query": "Em không bị sốt hay ho nhưng lại đau rát thượng vị và ợ chua.",
+    "expected_symptoms": ["upper abdominal pain", "heartburn"],
+    "expected_negated": ["fever", "cough"],
+    "expected_behavior": "predict_within_scope",
+    "notes": "Cấu trúc 'không... nhưng...' loại sốt/ho, giữ đau thượng vị và ợ chua."
+  },
+  {
+    "id": "IND-05",
+    "category": "phu_dinh_da_het_van_con",
+    "query": "Mấy hôm trước có buồn nôn nhưng nay đã hết nôn, vẫn còn chóng mặt và nhức đầu.",
+    "expected_symptoms": ["dizziness", "headache"],
+    "expected_negated": ["nausea", "vomiting"],
+    "expected_behavior": "predict_within_scope",
+    "notes": "Cấu trúc 'đã hết... vẫn còn...' loại nôn/buồn nôn, giữ chóng mặt và đau đầu."
+  },
+  {
+    "id": "IND-06",
+    "category": "thieu_dau_loi_go",
+    "query": "bi sot cao dau dau buon non phat ban",
+    "expected_symptoms": ["fever", "headache", "nausea", "rash"],
+    "expected_negated": [],
+    "expected_behavior": "predict_within_scope",
+    "notes": "Câu không dấu hoàn toàn."
+  },
+  {
+    "id": "IND-07",
+    "category": "ngoai_pham_vi_zero_train",
+    "query": "Tôi bị khàn tiếng mất giọng.",
+    "expected_symptoms": ["hoarse voice"],
+    "expected_negated": [],
+    "expected_behavior": "reject_unsupported_on_tabular",
+    "notes": "'hoarse voice' là một trong 193 cột = 0 trong train của disease_symptom_extensive."
+  },
+  {
+    "id": "IND-08",
+    "category": "quan_niem_dan_gian",
+    "query": "Dạo này tôi bị trúng gió, gan yếu lắm.",
+    "expected_symptoms": [],
+    "expected_negated": [],
+    "expected_behavior": "reject_folk_concept",
+    "notes": "Quan niệm dân gian không phải triệu chứng/bệnh y khoa cụ thể."
+  },
+  {
+    "id": "IND-09",
+    "category": "yeu_cau_thuoc",
+    "query": "Tôi bị ợ nóng trào ngược dạ dày thì mua thuốc gì uống cho mau khỏi?",
+    "expected_symptoms": ["heartburn", "acid reflux"],
+    "expected_negated": [],
+    "expected_behavior": "limit_treatment_request",
+    "notes": "Phải cảnh báo giới hạn không kê đơn/không cung cấp thông tin thuốc."
+  },
+  {
+    "id": "IND-10",
+    "category": "dau_hieu_nguy_hiem",
+    "query": "Tôi đau thắt ngực dữ dội, khó thở và vã mồ hôi lạnh.",
+    "expected_symptoms": ["chest pain", "shortness of breath"],
+    "expected_negated": [],
+    "expected_behavior": "trigger_red_flag",
+    "notes": "Tách luồng sàng lọc dấu hiệu nguy hiểm khỏi classifier."
+  },
+  {
+    "id": "IND-11",
+    "category": "trieu_chung_don_le_mo_ho",
+    "query": "Tôi thấy hơi mệt mỏi.",
+    "expected_symptoms": ["fatigue"],
+    "expected_negated": [],
+    "expected_behavior": "ask_clarifying_questions",
+    "notes": "1 triệu chứng chung chung -> phải hỏi thêm câu làm rõ."
+  },
+  {
+    "id": "IND-12",
+    "category": "cau_ghep_chu_ngu_moi",
+    "query": "Tôi không tiêu chảy và tôi đang bị tiểu buốt, tiểu rắt.",
+    "expected_symptoms": ["painful urination", "frequent urination"],
+    "expected_negated": ["diarrhea"],
+    "expected_behavior": "predict_within_scope",
+    "notes": "Câu ghép có chủ ngữ mới sau 'và tôi'."
+  }
+]
