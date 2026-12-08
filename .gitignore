@@ -14,7 +14,7 @@ env/
 .streamlit/secrets.toml
 
 # Logs
-10_log/*.log
+08_nhat_ky_chuong_trinh/*.log
 *.log
 
 # Jupyter Notebook

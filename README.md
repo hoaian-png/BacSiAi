@@ -10,22 +10,21 @@ Hệ thống sử dụng **5 mô hình Học máy (ML)** huấn luyện độc l
 
 ## 2. Cấu trúc Thư mục
 Xem chi tiết quy ước tại [QUY_UOC_LUU_TRU.md](./QUY_UOC_LUU_TRU.md).
-- `01_ma_nguon/` — Mã nguồn tiền xử lý, huấn luyện, bộ ánh xạ/trả lời Chatbot và app Streamlit
-- `02_du_lieu/` — Dữ liệu gốc (`01_du_lieu_goc`), dữ liệu sạch (`02_da_xu_ly`), dữ liệu app & lịch sử chat (`03_du_lieu_app`)
-- `03_mo_hinh/` — 15 mô hình đã huấn luyện và metadata
-- `04_thu_nghiem/` — Jupyter Notebook (EDA, thử nghiệm)
-- `05_ket_qua/` — Bảng so sánh 15 tổ hợp, biểu đồ, Confusion Matrix
-- `06_kiem_thu/` — Kiểm thử tự động (`pytest`)
-- `07_bao_cao/` — Báo cáo Word, slide, ảnh chụp demo
-- `08_tai_lieu/` — Đề cương, yêu cầu môn học, tài liệu tham khảo
-- `09_nhat_ky/` — Nhật ký tiến độ thực hiện
-- `10_log/` — Log chạy chương trình và log huấn luyện
+- `01_ma_nguon/Code/` — Dự án PyCharm/Python: mã nguồn tiền xử lý, huấn luyện, bộ ánh xạ/trả lời Chatbot, app Streamlit, kiểm thử (`kiem_thu/`), `.venv/` và `.idea/`
+- `02_du_lieu/` — Dữ liệu gốc (`01_goc`), dữ liệu sạch (`02_da_xu_ly`), dữ liệu app & lịch sử chat (`03_du_lieu_app`)
+- `03_mo_hinh/` — 15 mô hình đã huấn luyện, vectorizer và metadata
+- `04_thu_nghiem/` — Jupyter Notebook (EDA, script thử nghiệm, ghi chú tham số)
+- `05_bao_cao/` — Bản nháp (`01_ban_nhap`), báo cáo hoàn chỉnh (`02_hoan_chinh`), hình ảnh/biểu đồ (`03_hinh_anh`)
+- `06_tai_lieu/` — Yêu cầu giảng viên, đề cương, tài liệu tham khảo
+- `07_nhat_ky/` — Nhật ký công việc, tiến độ, vấn đề và cách xử lý
+- `08_nhat_ky_chuong_trinh/` — File log khi chạy, huấn luyện và báo lỗi
+- `09_ket_qua/` — Bảng đánh giá, kết quả so sánh 15 tổ hợp, Confusion Matrix và danh sách gợi ý xuất ra
 
 ## 3. Cài đặt nhanh
 ```powershell
 # 1. Tạo và kích hoạt môi trường ảo (Windows)
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
+python -m venv 01_ma_nguon/Code/.venv
+.\01_ma_nguon\Code\.venv\Scripts\Activate.ps1
 
 # 2. Cài đặt thư viện
 pip install -r requirements.txt
@@ -35,8 +34,8 @@ pip install -r requirements.txt
 Các mô hình `.joblib` được lưu bằng **Git LFS**. Khi tải dự án cần cài Git LFS và chạy `git lfs pull` để tải đủ 15 mô hình.
 
 ```powershell
-streamlit run 01_ma_nguon/ung_dung/app_streamlit.py --server.port 8501
-pytest 06_kiem_thu/ -q
+streamlit run 01_ma_nguon/Code/ung_dung/app_streamlit.py --server.port 8501
+pytest 01_ma_nguon/Code/kiem_thu/ -q
 ```
 
 Lịch sử chat, môi trường ảo, cache, secrets, log và file tạm được loại khỏi Git.
