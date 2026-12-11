@@ -12,7 +12,11 @@ seaborn>=0.13.0
 
 # Demo App (Offline)
 streamlit>=1.38.0
+fastapi>=0.115.0
+uvicorn>=0.30.0
+python-multipart>=0.0.9
 
 # Dataset Download & Testing
 datasets>=3.0.0
 pytest>=8.3.0
+httpx>=0.27.0

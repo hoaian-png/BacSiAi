@@ -21,7 +21,7 @@ from ung_dung.bo_nap_tai_nguyen import (  # noqa: E402
     load_model_bundle,
 )
 from ung_dung.bo_tra_loi_chatbot import create_empty_dialogue_state  # noqa: E402
-from ung_dung.cau_hinh import DATASETS, MODELS, SHORT_MEDICAL_ADVICE  # noqa: E402
+from ung_dung.cau_hinh import DATASETS, MODELS  # noqa: E402
 from ung_dung.giao_dien import inject_custom_css, render_app_header  # noqa: E402
 from ung_dung.khu_vuc_hang_loat import render_khu_vuc_hang_loat  # noqa: E402
 from ung_dung.khu_vuc_thuc_nghiem import render_khu_vuc_thuc_nghiem  # noqa: E402
@@ -36,62 +36,50 @@ def _cached_load_bundle(dataset_key: str, model_key: str):
 def main() -> None:
     st.set_page_config(
         page_title="Bác Sĩ AI · Tra cứu triệu chứng",
+        page_icon=":material/medical_services:",
         layout="wide",
-        initial_sidebar_state="auto",
+        initial_sidebar_state="collapsed",
     )
 
     inject_custom_css()
-    render_app_header()
 
     if "chat_history" not in st.session_state:
         st.session_state.chat_history = load_chat_history()
     if "dialogue_state" not in st.session_state:
         st.session_state.dialogue_state = create_empty_dialogue_state()
 
-    # Khu vực phụ (Sidebar): Cấu hình mô hình & Thông tin kỹ thuật
-    with st.sidebar:
-        st.markdown('<div class="sidebar-brand">Không gian tra cứu</div><p class="sidebar-note">Chọn nguồn dữ liệu và mô hình để đối chiếu triệu chứng.</p>', unsafe_allow_html=True)
-        dataset_key = st.selectbox(
-            "Bộ dữ liệu",
-            options=list(DATASETS.keys()),
-            format_func=lambda k: DATASETS[k]["ten_ngan"],
-        )
-        st.caption(DATASETS[dataset_key]["mo_ta"])
+    available = list_available_models()
 
-        model_key = st.selectbox(
-            "Mô hình đối chiếu",
-            options=list(MODELS.keys()),
-            format_func=lambda k: MODELS[k],
+    # Thanh cấu hình ngang phía trên (nền ngọc nhạt, các control thẳng hàng đồng nhất)
+    header_placeholder = st.empty()
+    with st.container(key="top_config_bar"):
+        col_ds, col_md, col_ens = st.columns(
+            [1.45, 1.45, 1.05], vertical_alignment="bottom"
         )
-
-        use_ensemble = st.checkbox(
-            "Hội chẩn 3 mô hình mạnh nhất (LR + SVC + NB)",
-            value=False,
-            help="Kết hợp xác suất của Logistic Regression, LinearSVC và Naive Bayes để tăng độ ổn định khi tư vấn.",
-        )
-
-        available = list_available_models()
-        is_ready = model_key in available.get(dataset_key, [])
-        if is_ready:
-            st.markdown(
-                '<span class="status-badge-ok">Sẵn sàng dự đoán</span>',
-                unsafe_allow_html=True,
+        with col_ds:
+            dataset_key = st.selectbox(
+                "Bộ dữ liệu",
+                options=list(DATASETS.keys()),
+                format_func=lambda k: DATASETS[k]["ten_ngan"],
+                help="Chọn bộ dữ liệu huấn luyện dùng để đối chiếu triệu chứng.",
             )
-        else:
-            st.markdown(
-                '<span class="status-badge-warn">Chưa có tệp mô hình</span>',
-                unsafe_allow_html=True,
+        with col_md:
+            model_key = st.selectbox(
+                "Mô hình đối chiếu",
+                options=list(MODELS.keys()),
+                format_func=lambda k: MODELS[k],
+            )
+        with col_ens:
+            st.markdown('<div class="config-mode-label">Chế độ kết hợp</div>', unsafe_allow_html=True)
+            use_ensemble = st.checkbox(
+                "Hội chẩn 3 mô hình",
+                value=False,
+                help="Kết hợp xác suất của Logistic Regression, LinearSVC và Naive Bayes để tăng độ ổn định khi tư vấn.",
             )
 
-        st.divider()
-        with st.expander("Thông tin hệ thống", expanded=False):
-            st.markdown(
-                "- **Đồ án 2:** Chatbot trả lời câu hỏi bệnh bằng Học máy.\n"
-                "- **Vận hành:** Chạy hoàn toàn trên máy cục bộ, không gọi API bên ngoài.\n"
-                "- **Dữ liệu & Mô hình:** Đối chiếu độc lập 3 bộ dữ liệu và 5 thuật toán phân loại."
-            )
-
-        st.caption(SHORT_MEDICAL_ADVICE)
+    is_ready = model_key in available.get(dataset_key, [])
+    with header_placeholder:
+        render_app_header(is_ready=is_ready)
 
     try:
         with st.spinner("Đang nạp mô hình…"):
@@ -99,11 +87,6 @@ def main() -> None:
     except Exception:
         bundle = None
         st.error("Không thể nạp mô hình đã chọn. Hãy thử mô hình khác hoặc kiểm tra tệp mô hình.")
-
-    # Điều hướng 3 khu vực chức năng chính
-    tab_tu_van, tab_thuc_nghiem, tab_hang_loat = st.tabs(
-        ["Tra cứu triệu chứng", "Kết quả thực nghiệm", "Dự đoán hàng loạt"]
-    )
 
     ensemble_bundles = None
     ensemble_status_msg = None
@@ -113,6 +96,7 @@ def main() -> None:
     if use_ensemble:
         from ung_dung.cau_hinh import RESULT_DIR as _RES_DIR
         import json as _json
+
         _ens_file = _RES_DIR / "ket_qua_ensemble_doi_chung.json"
         ens_weights_map = None
         ens_run_id = None
@@ -149,17 +133,25 @@ def main() -> None:
                     if len(loaded) == 1:
                         only_mk = loaded[0][0]["model_key"]
                         effective_model_key = "ensemble_top3"
-                        ensemble_status_msg = f"Ensemble tối ưu theo Validation suy biến thành mô hình đơn: **{MODELS.get(only_mk, only_mk)}**"
+                        ensemble_status_msg = f"Ensemble tối ưu theo Validation: **{MODELS.get(only_mk, only_mk)}**"
                     else:
                         effective_model_key = "ensemble_top3"
                         active_names = ", ".join(f"{MODELS.get(b['model_key'], b['model_key'])} ({w:.2f})" for b, w in loaded)
-                        ensemble_status_msg = f"Đang chạy Ensemble theo trọng số Validation: {active_names}"
+                        ensemble_status_msg = f"Đang chạy Hội chẩn: {active_names}"
 
-    with st.sidebar:
-        if ensemble_error_msg:
-            st.error(ensemble_error_msg)
-        elif ensemble_status_msg:
-            st.info(ensemble_status_msg)
+    if ensemble_error_msg:
+        st.error(ensemble_error_msg)
+    elif ensemble_status_msg:
+        st.caption(ensemble_status_msg)
+
+    # Điều hướng 3 khu vực chức năng chính
+    tab_tu_van, tab_thuc_nghiem, tab_hang_loat = st.tabs(
+        [
+            ":material/clinical_notes: Tra cứu triệu chứng",
+            ":material/analytics: Kết quả thực nghiệm",
+            ":material/upload_file: Dự đoán hàng loạt",
+        ]
+    )
 
     with tab_tu_van:
         render_khu_vuc_tu_van(

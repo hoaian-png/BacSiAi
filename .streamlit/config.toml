@@ -1,7 +1,43 @@
 [theme]
 base = "light"
-primaryColor = "#1764C0"
-backgroundColor = "#F3F7FC"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#18324B"
-font = "sans serif"
+primaryColor = "#047857"
+backgroundColor = "#F4FAF7"
+secondaryBackgroundColor = "#EBF6F0"
+textColor = "#0B251E"
+linkColor = "#0F766E"
+linkUnderline = true
+borderColor = "#D2E6DC"
+showWidgetBorder = true
+showSidebarBorder = false
+
+font = "sans-serif"
+baseFontSize = 16
+baseFontWeight = 400
+headingFontSizes = ["2.1rem", "1.55rem", "1.25rem", "1.1rem", "1rem", "0.92rem"]
+headingFontWeights = [700, 650, 650, 600, 600, 600]
+metricValueFontSize = "2.1rem"
+metricValueFontWeight = 700
+baseRadius = "12px"
+buttonRadius = "10px"
+paddingTop = "3.4rem"
+paddingBottom = "2rem"
+
+dataframeHeaderBackgroundColor = "#E4F3EB"
+dataframeHeaderTextColor = "#0B251E"
+dataframeBorderColor = "#D2E6DC"
+
+chartCategoricalColors = ["#047857", "#0D9488", "#10B981", "#0F766E", "#0284C7", "#D97706"]
+chartSequentialColors = ["#ECFDF5", "#D1FAE5", "#A7F3D0", "#6EE7B7", "#34D399", "#10B981", "#059669", "#047857", "#065F46", "#064E3B"]
+
+greenColor = "#047857"
+greenBackgroundColor = "#ECFDF5"
+greenTextColor = "#065F46"
+blueColor = "#0F766E"
+blueBackgroundColor = "#F0FDFA"
+blueTextColor = "#115E59"
+yellowColor = "#B45309"
+yellowBackgroundColor = "#FFFBEB"
+yellowTextColor = "#78350F"
+redColor = "#DC2626"
+redBackgroundColor = "#FEF2F2"
+redTextColor = "#991B1B"

@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from typing import List
 
-import altair as alt
 import pandas as pd
 import streamlit as st
 
@@ -17,11 +16,11 @@ from ung_dung.cau_hinh import ALL_MODELS_DISPLAY, DATASETS, MODELS
 
 
 def _highlight_best_rows(df_display: pd.DataFrame, is_best_flags: List[bool]) -> pd.DataFrame:
-    """Tô nền xanh nhạt tiết chế cho các dòng đạt Macro F1 cao nhất theo từng bộ dữ liệu."""
+    """Tô nền xanh ngọc nhạt cho các dòng đạt Macro F1 cao nhất theo từng bộ dữ liệu."""
     styles = pd.DataFrame("", index=df_display.index, columns=df_display.columns)
     for idx, is_best in enumerate(is_best_flags):
         if is_best:
-            styles.iloc[idx, :] = "background-color: #EAF3FF; color: #1764C0; font-weight: 600;"
+            styles.iloc[idx, :] = "background-color: #D1FAE5; color: #065F46; font-weight: 600;"
     return styles
 
 
@@ -31,7 +30,7 @@ def render_khu_vuc_thuc_nghiem(default_dataset: str, default_model: str) -> None
     st.caption(
         "Chỉ số đánh giá chính là **Macro F1 (Test)** nhằm phản ánh công bằng trên tất cả nhóm bệnh."
     )
-    with st.expander("Cách đọc các chỉ số"):
+    with st.expander("Cách đọc các chỉ số", icon=":material/info:"):
         st.write("**Macro F1:** trung bình F1 của từng nhóm bệnh, mỗi nhóm có trọng số bằng nhau. "
                  "**Accuracy:** tỷ lệ mẫu dự đoán đúng. Cả hai nằm trong khoảng 0–1, càng cao càng tốt.")
         st.caption("Điểm trên tập test phản ánh kết quả thực nghiệm, không phải độ chính xác chẩn đoán trong thực tế.")
@@ -71,7 +70,11 @@ def render_khu_vuc_thuc_nghiem(default_dataset: str, default_model: str) -> None
                     best = rows["test_macro_f1"].max()
                     winners = rows[rows["test_macro_f1"] >= best - 1e-9]
                     with col:
-                        st.metric(DATASETS.get(ds, {}).get("ten_ngan", ds), f"{best:.4f}")
+                        st.metric(
+                            DATASETS.get(ds, {}).get("ten_ngan", ds),
+                            f"{best:.4f}",
+                            border=True,
+                        )
                         st.caption("Macro F1 cao nhất · " + ", ".join(winners["model"].map(lambda m: ALL_MODELS_DISPLAY.get(m, m))))
 
             # Tính giá trị Macro F1 (Test) cao nhất trên từng bộ dữ liệu (xử lý đồng hạng)
@@ -106,9 +109,14 @@ def render_khu_vuc_thuc_nghiem(default_dataset: str, default_model: str) -> None
                 lambda _: _highlight_best_rows(df_view, is_best_series.tolist()),
                 axis=None,
             )
-            st.dataframe(styled, width="stretch", hide_index=True)
+            st.dataframe(
+                styled,
+                width="stretch",
+                hide_index=True,
+                alt="Bảng kết quả đánh giá các mô hình trên 3 bộ dữ liệu",
+            )
 
-        # Biểu đồ so sánh & Confusion Matrix
+        # Biểu đồ so sánh (ECharts tương tác mượt) & Confusion Matrix
         st.divider()
         st.markdown("**So sánh Macro F1 trên tập test**")
         if not df_filtered.empty:
@@ -116,20 +124,41 @@ def render_khu_vuc_thuc_nghiem(default_dataset: str, default_model: str) -> None
                 dataset_name=df_filtered["dataset"].map(lambda k: DATASETS.get(k, {}).get("ten_ngan", k)),
                 model_name=df_filtered["model"].map(lambda k: ALL_MODELS_DISPLAY.get(k, k)),
             )
-            chart = alt.Chart(chart_df).mark_bar(cornerRadiusEnd=2).encode(
-                x=alt.X("test_macro_f1:Q", title="Macro F1 (Test)", scale=alt.Scale(domain=[0, 1])),
-                y=alt.Y("model_name:N", title=None, axis=alt.Axis(labelLimit=150)),
-                yOffset="dataset_name:N",
-                color=alt.Color("dataset_name:N", title="Bộ dữ liệu",
-                                scale=alt.Scale(range=["#1764C0", "#007F8B", "#6875AC"]),
-                                legend=alt.Legend(orient="bottom", labelLimit=250)),
-                tooltip=[alt.Tooltip("model_name:N", title="Mô hình"),
-                         alt.Tooltip("dataset_name:N", title="Bộ dữ liệu"),
-                         alt.Tooltip("test_macro_f1:Q", title="Macro F1", format=".4f")],
-            ).properties(height=350)
-            st.altair_chart(chart, width="stretch")
+            wide_df = (
+                chart_df.pivot(index="model_name", columns="dataset_name", values="test_macro_f1")
+                .reset_index()
+            )
+            dataset_cols = [c for c in wide_df.columns if c != "model_name"]
+            st.echarts_chart(
+                {
+                    "legend": {"bottom": 0},
+                    "tooltip": {"trigger": "axis", "axisPointer": {"type": "shadow"}},
+                    "grid": {"left": "3%", "right": "4%", "top": "6%", "bottom": "20%", "containLabel": True},
+                    "dataset": {"source": wide_df},
+                    "xAxis": {
+                        "type": "value",
+                        "min": 0,
+                        "max": 1,
+                        "name": "Macro F1 (Test)",
+                        "nameLocation": "middle",
+                        "nameGap": 28,
+                    },
+                    "yAxis": {"type": "category"},
+                    "series": [
+                        {
+                            "type": "bar",
+                            "name": ds_col,
+                            "encode": {"x": ds_col, "y": "model_name"},
+                            "barMaxWidth": 22,
+                        }
+                        for ds_col in dataset_cols
+                    ],
+                },
+                height=390,
+                alt="Biểu đồ so sánh Macro F1 trên tập test giữa các mô hình và bộ dữ liệu",
+            )
 
-        with st.expander("Xem ma trận nhầm lẫn", expanded=False):
+        with st.expander("Xem ma trận nhầm lẫn", icon=":material/grid_on:", expanded=False):
             st.markdown("**Ma trận nhầm lẫn (Confusion Matrix)**")
             cm_ds = st.selectbox(
                 "Bộ dữ liệu xem ma trận:",
@@ -147,7 +176,11 @@ def render_khu_vuc_thuc_nghiem(default_dataset: str, default_model: str) -> None
             )
             cm_path = get_confusion_matrix_path(cm_ds, cm_md)
             if cm_path is not None:
-                st.image(str(cm_path), width="stretch")
+                st.image(
+                    str(cm_path),
+                    width="stretch",
+                    alt=f"Ma trận nhầm lẫn của {MODELS[cm_md]} trên {DATASETS[cm_ds]['ten_ngan']}",
+                )
             else:
                 st.info(
                     f"Chưa có ảnh Confusion Matrix cho tổ hợp `{DATASETS[cm_ds]['ten_ngan']} · {MODELS[cm_md]}`."
@@ -183,7 +216,12 @@ def render_khu_vuc_thuc_nghiem(default_dataset: str, default_model: str) -> None
                 "Trùng chính xác giữa tập": df_stats["leakage_overlap_rows"],
             }
         )
-        st.dataframe(df_stats_view, width="stretch", hide_index=True)
+        st.dataframe(
+            df_stats_view,
+            width="stretch",
+            hide_index=True,
+            alt="Bảng thống kê kích thước dữ liệu sau làm sạch và chia tập Train Validation Test",
+        )
 
     # Bổ sung đối chứng Ensemble & Độ tin cậy (Calibration) từ 09_ket_qua/
     from ung_dung.cau_hinh import RESULT_DIR
@@ -194,10 +232,20 @@ def render_khu_vuc_thuc_nghiem(default_dataset: str, default_model: str) -> None
         st.subheader("Đối chứng Ensemble Soft Voting (Trọng số chọn theo Validation)")
         with open(ens_path, "r", encoding="utf-8") as f:
             ens_data = json.load(f)
-        st.dataframe(pd.DataFrame(ens_data), width="stretch", hide_index=True)
+        st.dataframe(
+            pd.DataFrame(ens_data),
+            width="stretch",
+            hide_index=True,
+            alt="Bảng đối chứng kết quả Ensemble Soft Voting theo từng bộ dữ liệu",
+        )
 
     rel_cols = st.columns(3)
     for idx, ds_k in enumerate(DATASETS.keys()):
         rel_p = RESULT_DIR / f"reliability_{ds_k}.png"
         if rel_p.exists():
-            rel_cols[idx].image(str(rel_p), caption=f"Reliability: {DATASETS[ds_k]['ten_ngan']}", width="stretch")
+            rel_cols[idx].image(
+                str(rel_p),
+                caption=f"Reliability: {DATASETS[ds_k]['ten_ngan']}",
+                width="stretch",
+                alt=f"Biểu đồ hiệu chuẩn xác suất của bộ dữ liệu {DATASETS[ds_k]['ten_ngan']}",
+            )

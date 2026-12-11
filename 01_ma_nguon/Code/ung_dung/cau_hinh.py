@@ -28,11 +28,11 @@ DATASETS = {
         "mo_ta": "Mô tả triệu chứng lâm sàng dạng câu ngắn (HuggingFace).",
     },
     "disease_symptom_extensive": {
-        "ten_hien_thi": "Disease Symptom Extensive (Bảng · 50 bệnh · 52.1k mẫu)",
+        "ten_hien_thi": "Disease Symptom Extensive (Bảng · 50 bệnh · 52,8k mẫu)",
         "ten_ngan": "Disease Symptom Extensive",
         "loai": "tabular",
         "nhom": "nhom_tabular",
-        "mo_ta": "377 cột triệu chứng nhị phân 0/1 (52.177 mẫu sạch sau khử trùng lặp).",
+        "mo_ta": "377 cột triệu chứng nhị phân 0/1 (52.750 mẫu sạch sau khử trùng lặp).",
     },
 }
 

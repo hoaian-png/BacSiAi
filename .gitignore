@@ -36,6 +36,7 @@ htmlcov/
 
 # Local chat history and temporary files
 02_du_lieu/03_du_lieu_app/lich_su_chat*.json
+03_mo_hinh/nlp_offline/
 *.tmp
 *.temp
 *.bak

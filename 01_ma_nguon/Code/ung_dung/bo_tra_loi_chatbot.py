@@ -1,8 +1,10 @@
 """
 Bộ xử lý Chatbot 100% Offline:
-- Ánh xạ triệu chứng Việt -> Anh (từ điển mở rộng gồm từ địa phương & lỗi gõ phổ biến)
-- Dự đoán Top-k bệnh từ mô hình ML đã train sẵn
-- Hiển thị 100% tiếng Việt kèm mô tả ngắn bệnh lý (Template) không gọi LLM API ngoài
+- Parser mệnh đề đầy đủ (khẳng định, phủ định, tiền sử đã hết, chưa chắc chắn, đổi chủ thể người bệnh)
+- Cầu nối Việt -> Anh kết hợp Từ điển chuẩn + Dịch máy Offline (VietAI/envit5-translation)
+- Semantic Symptom Matching (all-MiniLM-L6-v2) cho bộ Tabular 377 cột
+- Ngưỡng từ chối OOD & cảnh báo độ tin cậy thấp hiệu chỉnh từ tập Validation
+- Hiển thị 100% tiếng Việt phủ đủ 71/71 bệnh của cả 3 bộ dữ liệu
 """
 
 from __future__ import annotations
@@ -18,292 +20,36 @@ import numpy as np
 import pandas as pd
 
 from ung_dung.cau_hinh import MODEL_DIR
+from ung_dung.nlp_offline import (
+    has_vietnamese_diacritics,
+    semantic_match_tabular_features,
+    translate_vi_to_en_offline,
+)
+from ung_dung.tu_dien_benh_hoc import (  # noqa: F401
+    DISEASE_DESC_VI,
+    DISEASE_VI_MAP,
+    EN_SYMPTOM_ANCHORS,
+    FOLK_CONCEPTS,
+    QUICK_SYMPTOMS_VI,
+    RED_FLAG_PATTERNS,
+    TREATMENT_PATTERNS,
+    VI_NORMALIZATION_MAP,
+    VI_TO_EN_SYMPTOMS,
+)
 
-VI_NORMALIZATION_MAP: Dict[str, str] = {
-    "nữa đầu": "nửa đầu",
-    "mắc ói": "buồn nôn",
-    "buồn ói": "buồn nôn",
-    "ói mửa": "nôn",
-    "ói": "nôn",
-    "tiểu gắt": "tiểu rắt",
-    "đau bao tử": "đau dạ dày",
-    "xây xẩm": "chóng mặt",
-    "choáng váng": "chóng mặt",
-    "nóng sốt": "sốt",
-    "van sot": "vẫn sốt",
-    "con sot": "còn sốt",
-    "bi sot": "bị sốt",
-    "van ho": "vẫn ho",
-    "con ho": "còn ho",
-    "bi ho": "bị ho",
-    "van non": "vẫn nôn",
-    "bi non": "bị nôn",
-    "bi ngua": "bị ngứa",
-    "lạnh run": "ớn lạnh",
-    "rét run": "ớn lạnh",
-    "nhức mình": "đau cơ",
-    "mình mẩy": "cơ thể",
-    "kiểm nó bu": "kiến bu",
-    "kiến nó bu": "kiến bu",
-    "nước tiểu bị kiến": "kiến bu",
-    "đi đái": "đi tiểu",
-    "tiểu đêm": "đi tiểu nhiều",
-    "nhìu": "nhiều",
-    "khác nước": "khát nước",
-    "sụt kí": "sụt cân",
-    "sụt kg": "sụt cân",
-    "giảm cân": "sụt cân",
-    "đi tướt": "tiêu chảy",
-    "tháo dạ": "tiêu chảy",
-    "đi ngoài toàn nước": "tiêu chảy",
-    "vọp bẻ": "chuột rút",
+_SCOPE_META_CACHE: Dict[str, set[str]] = {}
+
+_SUBJECT_LABELS_VI: Dict[str, str] = {
+    "self": "bản thân bạn",
+    "child": "con bạn",
+    "parent": "bố/mẹ hoặc người lớn tuổi",
+    "spouse": "vợ/chồng bạn",
+    "other_person": "người thân khác",
 }
 
-VI_TO_EN_SYMPTOMS: Dict[str, str] = {
-    "đau nửa đầu": "throbbing headache",
-    "nhức nửa đầu": "throbbing headache",
-    "đầu đau như búa bổ": "severe throbbing headache",
-    "đau đầu dữ dội": "severe headache",
-    "giật theo nhịp": "throbbing headache",
-    "sốt cao": "high fever",
-    "sốt nhẹ": "mild fever",
-    "sốt": "fever",
-    "đau đầu": "headache",
-    "nhức đầu": "headache",
-    "đau hốc mắt": "pain behind the eyes",
-    "phát ban": "skin rash",
-    "nổi mẩn": "skin rash",
-    "nổi mề đay": "skin rash itching",
-    "nước ăn chân": "foot skin peeling itching",
-    "bong tróc": "skin peeling scaliness",
-    "ngứa": "itching of skin",
-    "ho sù sụ": "cough coughing",
-    "ho khan": "dry cough",
-    "ho có đờm": "coughing up sputum phlegm",
-    "khạc đờm": "coughing up sputum phlegm",
-    "đờm đặc": "coughing up sputum phlegm",
-    "ho": "cough coughing",
-    "khó thở": "shortness of breath breathlessness",
-    "thở khò khè": "wheezing",
-    "tức ngực": "chest pain tightness",
-    "đau thắt ngực": "chest pain",
-    "đau ngực": "chest pain",
-    "buồn nôn": "nausea",
-    "nôn": "vomiting",
-    "tiêu chảy": "diarrhea diarrhoea",
-    "táo bón": "constipation",
-    "đau bụng dưới": "lower abdominal pain pelvic pain",
-    "đau dạ dày": "stomach pain upper abdominal pain",
-    "đau quặn bụng": "sharp abdominal pain cramps and spasms",
-    "đau rát thượng vị": "upper abdominal pain burning",
-    "đau bụng": "abdominal pain",
-    "đau thượng vị": "upper abdominal pain burning",
-    "bụng sôi": "passage of gases bloating",
-    "sôi bụng": "passage of gases bloating",
-    "đánh rắm": "passage of gases flatulence",
-    "xì hơi": "passage of gases flatulence",
-    "đầy bụng": "indigestion bloating",
-    "khó tiêu": "indigestion",
-    "chóng mặt": "dizziness",
-    "mệt mỏi": "fatigue",
-    "suy nhược": "weakness",
-    "đau khớp": "joint pain",
-    "sưng khớp": "joint swelling",
-    "đau cơ": "muscle pain",
-    "đau lưng": "back pain lower back pain",
-    "đau cổ": "neck pain",
-    "đau bắp chân": "leg pain",
-    "bắp chân bị đau": "leg pain",
-    "nhức bắp chân": "leg pain",
-    "bắp chân bị vọp bẻ": "leg cramps or spasms cramps and spasms",
-    "bắp chân bị chuột rút": "leg cramps or spasms cramps and spasms",
-    "vọp bẻ bắp chân": "leg cramps or spasms cramps and spasms",
-    "chuột rút bắp chân": "leg cramps or spasms cramps and spasms",
-    "méo miệng": "focal weakness facial drooping",
-    "yếu liệt nửa người": "weakness focal weakness",
-    "yếu nửa người": "weakness focal weakness",
-    "nhức mỏi": "body ache muscle pain",
-    "sụt cân": "weight loss",
-    "đi tiểu nhiều": "frequent urination",
-    "kiến bu": "sugar in urine sweet urine",
-    "nước tiểu có đường": "sugar in urine sweet urine",
-    "kiến bò": "paresthesia tingling",
-    "châm chích": "paresthesia tingling",
-    "tê bì": "paresthesia numbness",
-    "đi tiểu": "urination",
-    "ăn rất nhiều": "excessive hunger",
-    "ăn nhiều": "excessive hunger",
-    "mau đói": "excessive hunger",
-    "nhanh đói": "excessive hunger",
-    "tiểu buốt": "painful urination burning sensation when urinating",
-    "tiểu rắt": "frequent urination burning sensation when urinating",
-    "tiểu ra máu": "blood in urine",
-    "vàng da": "yellowish skin jaundice",
-    "vàng mắt": "yellowing of eyes",
-    "hắt hơi": "continuous sneezing",
-    "sổ mũi": "runny nose nasal discharge",
-    "nghẹt mũi": "nasal congestion",
-    "cổ họng rát": "sore throat throat irritation",
-    "rát họng": "sore throat throat irritation",
-    "nuốt đau": "sore throat throat irritation",
-    "đau họng": "sore throat throat irritation",
-    "khàn tiếng": "hoarse voice",
-    "ớn lạnh": "chills shivering",
-    "đổ mồ hôi": "sweating",
-    "ợ nước chua": "acid reflux sour taste",
-    "ợ chua": "heartburn acid reflux sour taste",
-    "nóng ran vùng ức": "heartburn burning chest pain",
-    "ợ nóng": "heartburn acid reflux",
-    "trào ngược": "acid reflux regurgitation",
-    "khát nước": "excessive thirst",
-    "mờ mắt": "blurred vision",
-    "đỏ mắt": "redness of eyes",
-    "ngứa mắt": "itchiness of eye",
-    "đau tai": "ear pain",
-    "đau răng": "toothache",
-    "chảy máu chân răng": "bleeding gums",
-    "lo âu": "anxiety and nervousness",
-    "căng thẳng": "nervousness",
-    "trầm cảm": "depression",
-    "mất ngủ": "insomnia",
-    "tim đập nhanh": "palpitations",
-    "tê tay chân": "paresthesia tingling numbness",
-    "phù chân": "leg swelling",
-    "chuột rút": "cramps and spasms",
-}
-
-QUICK_SYMPTOMS_VI: List[str] = [
-    "sốt cao",
-    "ớn lạnh",
-    "đổ mồ hôi",
-    "đau đầu",
-    "đau nửa đầu",
-    "đau hốc mắt",
-    "buồn nôn",
-    "nôn",
-    "phát ban",
-    "ngứa",
-    "ho khan",
-    "ho có đờm",
-    "khó thở",
-    "tức ngực",
-    "đau họng",
-    "hắt hơi",
-    "sổ mũi",
-    "đau bụng",
-    "tiêu chảy",
-    "ợ nóng",
-    "đau khớp",
-    "đau cơ",
-    "mệt mỏi",
-    "chóng mặt",
-    "tiểu buốt",
-    "vàng da",
-]
-
-DISEASE_VI_MAP: Dict[str, str] = {
-    "dengue": "Sốt xuất huyết",
-    "malaria": "Sốt rét",
-    "typhoid": "Thương hàn",
-    "common cold": "Cảm lạnh thông thường",
-    "pneumonia": "Viêm phổi",
-    "bronchial asthma": "Hen phế quản",
-    "asthma": "Hen suyễn",
-    "migraine": "Đau nửa đầu",
-    "hypertension": "Tăng huyết áp",
-    "diabetes": "Tiểu đường",
-    "gerd": "Trào ngược dạ dày thực quản",
-    "gastroesophageal reflux disease": "Trào ngược dạ dày thực quản",
-    "peptic ulcer disease": "Viêm loét dạ dày tá tràng",
-    "esophagitis": "Viêm thực quản",
-    "urinary tract infection": "Nhiễm trùng đường tiết niệu",
-    "cystitis": "Viêm bàng quang",
-    "pyelonephritis": "Viêm bể thận",
-    "arthritis": "Viêm khớp",
-    "arthritis of the hip": "Viêm khớp háng",
-    "gout": "Bệnh Gút",
-    "bursitis": "Viêm bao hoạt dịch",
-    "psoriasis": "Vẩy nến",
-    "eczema": "Viêm da cơ địa (Chàm)",
-    "fungal infection": "Nhiễm nấm da",
-    "fungal infection of the hair": "Nấm tóc / da đầu",
-    "impetigo": "Chốc lở (nhiễm trùng da)",
-    "allergy": "Dị ứng",
-    "drug reaction": "Phản ứng / Dị ứng thuốc",
-    "chicken pox": "Thủy đậu",
-    "jaundice": "Vàng da (rối loạn gan mật)",
-    "liver disease": "Bệnh lý gan",
-    "tuberculosis": "Lao phổi",
-    "acne": "Mụn trứng cá",
-    "varicose veins": "Giãn tĩnh mạch",
-    "dimorphic hemorrhoids": "Bệnh trĩ hỗn hợp",
-    "cervical spondylosis": "Thoái hóa đốt sống cổ",
-    "spondylosis": "Thoái hóa cột sống",
-    "spinal stenosis": "Hẹp ống sống",
-    "gastroenteritis": "Viêm dạ dày ruột",
-    "infectious gastroenteritis": "Viêm dạ dày ruột nhiễm trùng",
-    "noninfectious gastroenteritis": "Viêm dạ dày ruột không nhiễm trùng",
-    "acute bronchitis": "Viêm phế quản cấp",
-    "acute bronchiolitis": "Viêm tiểu phế quản cấp",
-    "acute sinusitis": "Viêm xoang cấp",
-    "strep throat": "Viêm họng liên cầu khuẩn",
-    "conjunctivitis": "Viêm kết mạc (Đau mắt đỏ)",
-    "conjunctivitis due to allergy": "Viêm kết mạc dị ứng",
-    "stye": "Chắp / Lẹo mắt",
-    "anxiety": "Rối loạn lo âu",
-    "panic disorder": "Rối loạn hoảng sợ",
-    "hypoglycemia": "Hạ đường huyết",
-    "cholecystitis": "Viêm túi mật",
-    "acute pancreatitis": "Viêm tụy cấp",
-    "diverticulitis": "Viêm túi thừa",
-    "gastrointestinal hemorrhage": "Xuất huyết tiêu hóa",
-    "dental caries": "Sâu răng",
-    "gum disease": "Viêm nướu / Nha chu",
-    "carpal tunnel syndrome": "Hội chứng ống cổ tay",
-    "sprain or strain": "Bong gân / Căng cơ",
-    "obstructive sleep apnea (osa)": "Ngưng thở khi ngủ",
-    "benign prostatic hyperplasia (bph)": "Phì đại tuyến tiền liệt lành tính",
-    "vaginitis": "Viêm âm đạo",
-    "vaginal cyst": "Nang âm đạo",
-    "vulvodynia": "Đau âm hộ mạn tính",
-    "concussion": "Chấn động não",
-    "actinic keratosis": "Dày sừng ánh sáng (da liễu)",
-    "complex regional pain syndrome": "Hội chứng đau vùng phức tạp",
-    "injury to the arm": "Chấn thương vùng tay",
-    "injury to the leg": "Chấn thương vùng chân",
-    "injury to the trunk": "Chấn thương vùng thân mình",
-    "marijuana abuse": "Lạm dụng cần sa",
-    "nose disorder": "Rối loạn vùng mũi",
-    "peripheral nerve disorder": "Rối loạn thần kinh ngoại biên",
-    "problem during pregnancy": "Vấn đề trong thai kỳ",
-    "spontaneous abortion": "Sảy thai tự nhiên",
-}
-
-DISEASE_DESC_VI: Dict[str, str] = {
-    "malaria": "Bệnh truyền nhiễm do ký sinh trùng lây qua muỗi, thường gây sốt cao, ớn lạnh, đau đầu và buồn nôn. Nên khám chuyên khoa Truyền nhiễm / Nội tổng quát.",
-    "dengue": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
-    "migraine": "Chứng đau nửa đầu nguyên phát, thường đau theo nhịp mạch kèm buồn nôn hoặc nhạy cảm ánh sáng/âm thanh. Nên khám chuyên khoa Thần kinh.",
-    "typhoid": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
-    "chicken pox": "Bệnh truyền nhiễm do virus Varicella-Zoster, đặc trưng bởi sốt nhẹ và nổi mụn nước toàn thân. Cần cách ly và khám Da liễu / Nội tổng quát.",
-    "common cold": "Nhiễm virus đường hô hấp trên mức độ nhẹ với hắt hơi, sổ mũi, đau họng. Nghỉ ngơi, uống đủ nước và theo dõi thêm.",
-    "pneumonia": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
-    "bronchial asthma": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
-    "asthma": "Bệnh đường hô hấp gây co thắt phế quản, thở khò khè và khó thở. Nên khám chuyên khoa Hô hấp.",
-    "hypertension": "Tình trạng huyết áp tăng cao kéo dài, có thể gây đau đầu, chóng mặt. Cần đo huyết áp định kỳ và khám Tim mạch.",
-    "diabetes": "Rối loạn chuyển hóa đường huyết mạn tính gây khát nước nhiều, tiểu nhiều, mệt mỏi. Nên xét nghiệm đường huyết tại chuyên khoa Nội tiết.",
-    "gastroesophageal reflux disease": "Trào ngược dịch vị dạ dày lên thực quản gây ợ nóng, đau rát thượng vị, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
-    "gerd": "Trào ngược dịch vị dạ dày lên thực quản gây ợ nóng, khó tiêu. Nên khám chuyên khoa Tiêu hóa.",
-    "peptic ulcer disease": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
-    "urinary tract infection": "Nhiễm khuẩn đường tiết niệu gây tiểu buốt, tiểu rắt, đau vùng bụng dưới. Cần uống đủ nước và khám Tiết niệu.",
-    "allergy": "Phản ứng quá mẫn của hệ miễn dịch gây ngứa, nổi mẩn, hắt hơi hoặc chảy nước mũi. Nên tránh dị nguyên và khám Dị ứng / Da liễu.",
-    "drug reaction": "Phản ứng bất lợi với thuốc (nổi ban, ngứa, khó chịu). Cần ngưng thuốc nghi ngờ và hỏi ý kiến bác sĩ ngay.",
-    "arthritis": "Tình trạng viêm tại một hoặc nhiều khớp gây đau, sưng và cứng khớp. Nên khám chuyên khoa Cơ xương khớp.",
-    "cervical spondylosis": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
-    "psoriasis": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
-    "fungal infection": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
-    "impetigo": "Nhiễm trùng da nông do vi khuẩn gây mụn nước/vẩy tiết màu vàng. Cần giữ vệ sinh và khám Da liễu.",
-    "jaundice": "Dấu hiệu vàng da/mắt liên quan đến tăng bilirubin máu, thường gặp trong bệnh lý gan mật. Cần khám chuyên khoa Gan mật sớm.",
-}
+_RELATIONAL_CLAUSE_RE = re.compile(
+    r"(?:sau (?:con )?ho|sau an|sau khi an|khi nam|khi dung|dung day|buoi sang|buoi toi)"
+)
 
 
 def get_disease_display_name(disease_en: str) -> str:
@@ -322,30 +68,6 @@ def normalize_vietnamese_text(text: str) -> str:
     for wrong, std in sorted(VI_NORMALIZATION_MAP.items(), key=lambda x: -len(x[0])):
         lowered = re.sub(rf"(?<!\w){re.escape(wrong)}(?!\w)", std, lowered)
     return lowered
-
-
-# Danh sách từ khóa triệu chứng tiếng Anh cơ bản để gating câu không có triệu chứng (VD: "hello")
-EN_SYMPTOM_ANCHORS = (
-    "fever", "headache", "cough", "coughing", "pain", "ache", "rash", "itching", "itch",
-    "nausea", "vomiting", "diarrhoea", "diarrhea", "chills", "sweating", "fatigue", "weakness",
-    "dizziness", "breathlessness", "shortness of breath", "wheezing", "sneezing", "congestion",
-    "urination", "jaundice", "swelling", "constipation", "heartburn", "acidity", "blurred vision",
-    "insomnia", "palpitations", "cramps", "numbness", "tingling", "bleeding", "thirst", "loss",
-    "paresthesia", "flatulence", "bloating", "sputum", "phlegm", "peeling", "regurgitation",
-)
-
-FOLK_CONCEPTS = ("nóng trong", "gan yếu", "trúng gió", "phong hàn", "âm hư", "hư nhiệt")
-TREATMENT_PATTERNS = (
-    "uống thuốc gì", "thuốc gì", "liều bao nhiêu", "liều lượng", "kê đơn", "mua thuốc",
-    "chữa như thế nào", "điều trị thế nào", "what medicine", "dosage", "prescription",
-)
-RED_FLAG_PATTERNS = (
-    "đau ngực dữ dội", "đau thắt ngực", "ngất xỉu", "bất tỉnh", "nôn ra máu", "khó thở dữ dội",
-    "yếu liệt nửa người", "méo miệng", "liệt mặt", "co giật", "tiểu ra máu", "sốt cao liên tục kèm co giật",
-    "vã mồ hôi lạnh",
-)
-
-_SCOPE_META_CACHE: Dict[str, set[str]] = {}
 
 
 def _compute_feature_schema_hash(feature_cols: List[str]) -> str:
@@ -402,6 +124,25 @@ def _strip_vi_accents(text: str) -> str:
     return "".join(ch for ch in nfd if unicodedata.category(ch) != "Mn")
 
 
+def _detect_patient_subject(text: str) -> str | None:
+    """Nhận diện đối tượng người bệnh được mô tả để tránh gộp nhầm triệu chứng giữa 2 người."""
+    if not text or not text.strip():
+        return None
+    fold = _strip_vi_accents(text.lower())
+    # Kiểm tra người thân trước (vì "con tôi", "bố tôi" có chứa chữ "tôi")
+    if re.search(r"(?<!\w)(?:con toi|con minh|con em|con trai|con gai|be nha|chau nha|be con)(?!\w)", fold):
+        return "child"
+    if re.search(r"(?<!\w)(?:bo toi|ba toi|cha toi|me toi|ma toi|ong toi|ong ngoai|ba ngoai|ong noi|ba noi)(?!\w)", fold):
+        return "parent"
+    if re.search(r"(?<!\w)(?:vo toi|chong toi|nha toi)(?!\w)", fold):
+        return "spouse"
+    if re.search(r"(?<!\w)(?:nguoi nha|ban toi|anh toi|chi toi|em toi|benh nhan)(?!\w)", fold):
+        return "other_person"
+    if re.search(r"(?<!\w)(?:toi|em|minh|ban than|i)\s+(?:bi|co|thay|dang|gap|het\s+suc|dau|nhuc|sot|ho|met|chong|buon|non|ngua|noi|o|tieu|kho\s+tho|te|sung|vang|have|has|had|am|feel)\b", fold):
+        return "self"
+    return None
+
+
 def _extract_symptom_ids_from_raw(raw_text: str) -> List[str]:
     """Trích xuất symptom ID từ đoạn văn bản đã được tách riêng (không gọi lại strip_negated_clauses)."""
     if not raw_text.strip():
@@ -436,8 +177,9 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
     - current_text: triệu chứng hiện tại đang khẳng định
     - past_resolved_text / past_resolved_symptoms: triệu chứng tiền sử hoặc đã hết
     - negated_text: mệnh đề phủ định
+    - uncertain_text / uncertain_symptoms: mệnh đề chưa rõ / không chắc chắn
+    - subject_role: đối tượng người bệnh (self, child, parent, spouse, other_person)
     - is_general_info_query: câu hỏi kiến thức chung, không mô tả người dùng đang mắc
-    Hỗ trợ đồng nhất tiếng Việt có dấu, thiếu dấu và trộn hai kiểu.
     """
     raw = text.strip()
     lowered = raw.lower()
@@ -455,23 +197,26 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
     )
     has_active_subject = bool(active_subject_pattern.search(folded_full))
 
-    # 1. Bảo toàn ngoại lệ khẳng định "không chỉ ... mà còn" (có dấu & thiếu dấu) / "not only ... but also"
+    # 1. Bảo toàn ngoại lệ khẳng định "không chỉ ... mà còn" / "not only ... but also"
     cleaned = lowered
     cleaned = re.sub(r"(?<!\w)(?:không chỉ|không những|khong chi|khong nhung)\b", " ", cleaned)
     cleaned = re.sub(r"(?<!\w)(?:mà còn|ma con)\b", " , ", cleaned)
     cleaned = re.sub(r"\bnot only\b", " ", cleaned)
     cleaned = re.sub(r"\bbut also\b", " , ", cleaned)
 
-    # 2. Tách mệnh đề tại dấu câu, liên từ đối lập, chuyển tiếp thời gian/chủ thể/đuôi hỏi (có dấu & thiếu dấu)
+    # 2. Tách mệnh đề tại dấu câu, liên từ đối lập, chuyển tiếp thời gian/chủ thể/đuôi hỏi
     clauses = re.split(
         r"[.;!?]+|\b(?:but|however|yet|nhưng|nhung|mà|ma|song|tuy nhiên|tuy nhien)\b"
         r"|,\s*(?=(?:chỉ|chi|chỉ còn|chi con|vẫn còn|van con|còn|con|vẫn|van|nay|hôm nay|hom nay|hiện tại|hien tai|có nguy hiểm|co nguy hiem|chỉ muốn hỏi|chi muon hoi)\b)"
         r"|(?<=\bchỉ)\s+(?=[a-zà-ỹ])|(?<=\bchi)\s+(?=[a-z])"
         r"|(?<!\w)(?:chỉ còn|chi con|nhưng còn|nhung con|nhưng vẫn|nhung van)(?!\w)"
-        r"|(?<!\w)(?:và|va|and)\s+(?=(?:tôi|toi|em|anh|chị|chi|mình|minh|bệnh nhân|benh nhan|người nhà|nguoi nha|i)\s+(?:bị|bi|có|co|thấy|thay|đang|dang|gặp|gap|have|has|had|am|feel)\b)",
+        r"|(?<!\w)(?:và|va|and)\s+(?=(?:tôi|toi|em|anh|chị|chi|mình|minh|bệnh nhân|benh nhan|người nhà|nguoi nha|con tôi|con toi|bố tôi|bo toi|mẹ tôi|me toi|i)\s+(?:bị|bi|có|co|thấy|thay|đang|dang|gặp|gap|have|has|had|am|feel)\b)",
         cleaned,
     )
 
+    uncertain_cue = re.compile(
+        r"(?<!\w)(?:chua ro|khong ro|chua chac(?: chan)?|khong chac(?: chan)?|chua biet|khong biet|chua de y|khong de y|chua nho|khong nho|not sure|unsure|uncertain)(?!\w)"
+    )
     neg_cue = re.compile(
         r"(?<!\w)(?:khong con|khong bi|khong|ko|chu chua|chua\s+(?:bi|co|thay|tung|oi|non|sot|ho|dau|chong\s+mat|tieu|tieu\s+chay)|chang|ngung|no|not|without|never|denies)(?!\w)"
     )
@@ -487,9 +232,13 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         r"|co nhung nguyen nhan nao|nguyen nhan nao|khi nao can (?:di )?cap cuu)"
     )
 
-    # Giữ nguyên danh sách phủ định; tách tại dấu phẩy khi đổi từ đã hết sang đang còn,
-    # sau cấu trúc đối lập cục bộ ("chứ chưa ..."), hoặc khi vế sau mở ngữ cảnh/triệu chứng mới ("đứng dậy thì ...").
+    # Giữ danh sách phủ định; tách tại dấu phẩy khi đổi mốc thời gian, sau "chứ chưa",
+    # khi vế sau mở ngữ cảnh mới ("mỗi khi đứng dậy", "đứng dậy thì..."), hoặc sau cụm "chưa <động từ>" đơn lẻ.
     new_context_cue = re.compile(r"^\s*(?:dung day|khi dung|nam xuong|sau an|luc |sang |chieu |toi )")
+    situational_context_cue = re.compile(
+        r"\b(?:moi khi|khi dung|khi nam|khi an|khi nuot|sau an|sau khi|vao buoi|buoi sang|buoi toi|buoi chieu|ban dem|ban ngay)\b"
+    )
+
     scoped_clauses: List[str] = []
     for clause in clauses:
         parts = clause.split(",")
@@ -497,20 +246,37 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         for part in parts[1:]:
             pending_fold = _strip_vi_accents(pending)
             part_fold = _strip_vi_accents(part)
+            part_has_sym = bool(_extract_symptom_ids_from_raw(part))
+
             split_for_timeline = (
                 resolved_cue.search(pending_fold)
                 and not neg_cue.search(pending_fold)
                 and not ongoing_cue.search(pending_fold)
                 and ongoing_cue.search(part_fold)
-                and _extract_symptom_ids_from_raw(part)
+                and part_has_sym
             )
             split_after_local_contrast = bool(
-                re.search(r"\bchu\s+chua\b", pending_fold) and _extract_symptom_ids_from_raw(part)
+                re.search(r"\bchu\s+chua\b", pending_fold) and part_has_sym
             )
             split_for_new_context = bool(
-                new_context_cue.search(part_fold) and _extract_symptom_ids_from_raw(part)
+                (new_context_cue.search(part_fold) or situational_context_cue.search(part_fold))
+                and part_has_sym
             )
-            if split_for_timeline or split_after_local_contrast or split_for_new_context:
+            split_after_single_chua = bool(
+                re.match(r"^\s*(?:chu\s+)?chua\s+[a-z]+\s*$", pending_fold)
+                and not re.search(r"\b(?:hay|hoac|or)\b", part_fold)
+                and part_has_sym
+            )
+            split_for_uncertain = bool(
+                uncertain_cue.search(pending_fold) or uncertain_cue.search(part_fold)
+            )
+            if (
+                split_for_timeline
+                or split_after_local_contrast
+                or split_for_new_context
+                or split_after_single_chua
+                or split_for_uncertain
+            ):
                 scoped_clauses.append(pending)
                 pending = part
             else:
@@ -520,6 +286,7 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
     current_clauses: List[str] = []
     past_resolved_clauses: List[str] = []
     negated_clauses: List[str] = []
+    uncertain_clauses: List[str] = []
     question_clauses: List[str] = []
 
     for clause in scoped_clauses:
@@ -528,7 +295,7 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
             continue
         c_fold = _strip_vi_accents(c_raw)
 
-        # Đuôi hỏi không làm mất mô tả của người bệnh, kể cả khi không có dấu phẩy.
+        # Đuôi hỏi không làm mất mô tả của người bệnh
         question_match = question_clause_cue.search(c_fold)
         if question_match:
             prefix = c_raw[: question_match.start()].strip(" ,")
@@ -538,6 +305,15 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
             c_raw = prefix
             c_fold = _strip_vi_accents(c_raw)
 
+        # Kiểm tra câu chưa chắc chắn TRƯỚC neg_cue ("chưa rõ...", "không chắc...")
+        m_unc = uncertain_cue.search(c_fold)
+        if m_unc:
+            prefix = c_raw[: m_unc.start()].strip(" ,")
+            if prefix and _extract_symptom_ids_from_raw(prefix):
+                current_clauses.append(prefix)
+            uncertain_clauses.append(c_raw[m_unc.start() :].strip(" ,"))
+            continue
+
         m_neg = neg_cue.search(c_fold)
         if m_neg:
             prefix = c_raw[: m_neg.start()].strip(" ,")
@@ -546,7 +322,6 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
             negated_clauses.append(c_raw[m_neg.start() :].strip(" ,"))
             continue
 
-        # Nếu mệnh đề có dấu hiệu đang tiếp diễn ("vẫn", "từ ... đến giờ", "liên tục", "chưa hết", "trở lại") -> giữ ở hiện tại
         if ongoing_cue.search(c_fold):
             current_clauses.append(c_raw)
             continue
@@ -555,7 +330,6 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         if m_res:
             tail = c_raw[m_res.start() :].strip(" ,")
             prefix = c_raw[: m_res.start()].strip(" ,")
-            # Nếu tín hiệu "hết/đã hết/hết rồi" nằm sau triệu chứng ("Chóng mặt hết rồi."), toàn bộ mệnh đề thuộc past_resolved.
             if prefix and not _extract_symptom_ids_from_raw(tail):
                 past_resolved_clauses.append(c_raw)
             else:
@@ -571,21 +345,28 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
     current_text = re.sub(r"\s+", " ", ", ".join(current_clauses)).strip(" ,")
     past_resolved_text = re.sub(r"\s+", " ", ", ".join(past_resolved_clauses)).strip(" ,")
     negated_text = re.sub(r"\s+", " ", ", ".join(negated_clauses)).strip(" ,")
+    uncertain_text = re.sub(r"\s+", " ", ", ".join(uncertain_clauses)).strip(" ,")
 
-    # Chỉ coi là câu hỏi thông tin chung khi không có triệu chứng khẳng định hiện tại của người bệnh
     is_general_info = bool(
         (general_info_pattern.search(folded_full) or question_clauses)
         and not current_text
         and not past_resolved_text
+        and not uncertain_text
     )
-    # Trường hợp câu dạng "Đau ngực có những nguyên nhân nào?" (chưa tách được ở trên nếu không có dấu phẩy và câu hỏi nằm cuối)
-    if not is_general_info and general_info_pattern.search(folded_full) and not has_active_subject and not past_resolved_text:
+    if (
+        not is_general_info
+        and general_info_pattern.search(folded_full)
+        and not has_active_subject
+        and not past_resolved_text
+        and not uncertain_text
+    ):
         is_general_info = True
         current_text = ""
 
     past_ids = _extract_symptom_ids_from_raw(past_resolved_text)
     current_ids = set(_extract_symptom_ids_from_raw(current_text))
     past_resolved_symptoms = [s for s in past_ids if s not in current_ids]
+    uncertain_symptoms = _extract_symptom_ids_from_raw(uncertain_text)
 
     return {
         "raw_text": raw,
@@ -593,6 +374,9 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         "past_resolved_text": past_resolved_text,
         "past_resolved_symptoms": past_resolved_symptoms,
         "negated_text": negated_text,
+        "uncertain_text": uncertain_text,
+        "uncertain_symptoms": uncertain_symptoms,
+        "subject_role": _detect_patient_subject(raw),
         "is_general_info_query": is_general_info,
     }
 
@@ -620,12 +404,12 @@ def detect_query_flags(text: str, parsed: Dict[str, Any] | None = None) -> Dict[
 
 
 def strip_negated_clauses(text: str) -> str:
-    """Trả về phần văn bản mô tả triệu chứng hiện tại đang khẳng định (loại phủ định và tiền sử đã hết)."""
+    """Trả về phần văn bản mô tả triệu chứng hiện tại đang khẳng định (loại phủ định, tiền sử và chưa chắc)."""
     return parse_symptom_clauses(text)["current_text"]
 
 
 def map_vietnamese_to_english(text: str) -> Tuple[str, List[str]]:
-    """Ánh xạ cụm từ triệu chứng tiếng Việt sang tiếng Anh theo ranh giới từ (word boundary)."""
+    """Ánh xạ cụm từ triệu chứng tiếng Việt sang tiếng Anh theo ranh giới từ (không rò rỉ nhãn bệnh)."""
     positive_only = strip_negated_clauses(text)
     normalized = normalize_vietnamese_text(positive_only)
     matched_pairs: List[str] = []
@@ -638,7 +422,6 @@ def map_vietnamese_to_english(text: str) -> Tuple[str, List[str]]:
             extracted_en.append(en_term)
             normalized = re.sub(pattern, " ", normalized)
 
-    # Fallback cho cụm đa từ tiếng Việt thiếu dấu (không áp dụng cho từ đơn ngắn để tránh nhiễu)
     if normalized.strip():
         unaccented_norm = _strip_vi_accents(normalized)
         for vi_term, en_term in sorted(VI_TO_EN_SYMPTOMS.items(), key=lambda x: -len(x[0])):
@@ -657,14 +440,92 @@ def map_vietnamese_to_english(text: str) -> Tuple[str, List[str]]:
     return positive_only, matched_pairs
 
 
-def text_to_tabular_vector(text: str, feature_cols: List[str]) -> Tuple[np.ndarray, List[str]]:
-    """Chuyển văn bản triệu chứng sang vector nhị phân 0/1 khớp với các cột của bộ Tabular."""
+def _strip_question_tail_for_nmt(text: str) -> str:
+    """Loại bỏ đuôi câu hỏi tự vấn (VD: 'Tôi có thể đang bị bệnh gì?') trước khi dịch NMT để giảm nhiễu."""
+    cleaned = re.sub(
+        r"(?:[,.;!?]+\s*|\s+)(?:tôi|em|mình|anh|chị|bệnh nhân)?\s*(?:có thể )?(?:đang )?(?:bị |mắc )?(?:bệnh gì|là bệnh gì|phải làm sao|có sao không|có nguy hiểm không)\??\s*$",
+        "",
+        text.strip(),
+        flags=re.IGNORECASE,
+    )
+    return cleaned.strip(" ,.") or text.strip()
+
+
+def _sanitize_nmt_no_disease_leak(nmt_en: str, positive_vi: str) -> str:
+    """Loại bỏ từ khóa lệch nghĩa hoặc tên bệnh bị lộ từ NMT làm nhiễu mô hình TF-IDF."""
+    if not nmt_en:
+        return ""
+    vi_fold = _strip_vi_accents(positive_vi.lower())
+    out = nmt_en
+    # envit5 hay dịch nhầm "sợ ánh sáng" thành "light - headedness"
+    if "so anh sang" in vi_fold:
+        out = re.sub(r"\blight\s*-?\s*headedness\b", "visual disturbance", out, flags=re.IGNORECASE)
+    # Lớp drug reaction trong Symptom2Disease chứa từ "migraines", tránh lộ từ khóa này khi không có ngữ cảnh thuốc
+    has_drug_ctx = bool(re.search(r"\b(?:thuoc|uong thuoc|phan ung thuoc|di ung thuoc|drug|medication)\b", vi_fold))
+    if "migraine" in out.lower() and not has_drug_ctx:
+        replacement = "throbbing headache visual disturbance blurred vision" if "nua dau" in vi_fold else "severe headache"
+        out = re.sub(r"\bmigraines?\b", replacement, out, flags=re.IGNORECASE)
+    return out
+
+
+def prepare_english_model_input(user_input: str, positive_only: str) -> Dict[str, Any]:
+    """
+    Chuẩn bị văn bản đầu vào tiếng Anh cho mô hình ML:
+    - Kết hợp từ điển VI_TO_EN_SYMPTOMS (ưu tiên cao) + Dịch máy offline envit5-translation (khi có dấu tiếng Việt).
+    - Với tiếng Việt không dấu, không gọi envit5 mà tái tạo câu mẫu tiếng Anh chuẩn từ các cụm từ khóa đã trích xuất.
+    """
+    mapped_text, vi_matches = map_vietnamese_to_english(user_input)
+    nmt_en: str | None = None
+
+    clean_for_nmt = _strip_question_tail_for_nmt(positive_only) if positive_only else ""
+    if clean_for_nmt and has_vietnamese_diacritics(clean_for_nmt):
+        raw_nmt = translate_vi_to_en_offline(clean_for_nmt)
+        if raw_nmt:
+            nmt_en = _sanitize_nmt_no_disease_leak(raw_nmt, clean_for_nmt)
+
+    dict_en_terms = [pair.split("→", 1)[1].strip() for pair in vi_matches]
+    if nmt_en:
+        extra_terms = [t for t in dict_en_terms if t.lower() not in nmt_en.lower()]
+        model_text = f"{nmt_en} {' '.join(extra_terms)}".strip() if extra_terms else nmt_en
+    elif dict_en_terms and not has_english_symptom_anchor(positive_only):
+        # Câu không dấu hoặc từ điển thuần -> ghép câu mẫu tiếng Anh gần văn phong tập train
+        model_text = f"I have been experiencing {', '.join(dict_en_terms)}."
+    else:
+        model_text = mapped_text
+
+    return {
+        "mapped_text": mapped_text,
+        "vi_matches": vi_matches,
+        "nmt_english_text": nmt_en,
+        "model_text": model_text,
+    }
+
+
+def has_english_symptom_anchor(text: str) -> bool:
+    norm = re.sub(r"[^a-z0-9\s]", " ", text.lower())
+    return any(re.search(rf"\b{re.escape(anchor)}\b", norm) for anchor in EN_SYMPTOM_ANCHORS)
+
+
+def text_to_tabular_vector(text: str, feature_cols: List[str], nmt_en_text: str | None = None) -> Tuple[np.ndarray, List[str]]:
+    """
+    Chuyển văn bản triệu chứng sang vector nhị phân 0/1 khớp với các cột của bộ Tabular:
+    - Kết hợp khớp ranh giới từ chuẩn từ từ điển/câu tiếng Anh + Semantic Matching (all-MiniLM-L6-v2, ngưỡng 0.72).
+    """
+    positive_only = strip_negated_clauses(text)
     mapped_text, _ = map_vietnamese_to_english(text)
-    norm_text = re.sub(r"[^a-z0-9\s]", " ", mapped_text.lower())
+    if nmt_en_text is None and positive_only and has_vietnamese_diacritics(positive_only):
+        nmt_en_text = translate_vi_to_en_offline(positive_only)
+        if nmt_en_text:
+            nmt_en_text = _sanitize_nmt_no_disease_leak(nmt_en_text, positive_only)
+
+    combined_source = f"{mapped_text} {nmt_en_text or ''}".strip()
+    norm_text = re.sub(r"[^a-z0-9\s]", " ", combined_source.lower())
     for inflected, base in (("coughing", "cough"), ("headaches", "headache"), ("fevers", "fever"), ("rashes", "rash")):
         norm_text = re.sub(rf"\b{inflected}\b", f"{inflected} {base}", norm_text)
+
     vec = np.zeros((1, len(feature_cols)), dtype=np.float32)
     matched_cols: List[str] = []
+    matched_set = set()
 
     for i, col in enumerate(feature_cols):
         col_clean = col.replace("_", " ").strip().lower()
@@ -674,13 +535,20 @@ def text_to_tabular_vector(text: str, feature_cols: List[str]) -> Tuple[np.ndarr
         ):
             vec[0, i] = 1.0
             matched_cols.append(col)
+            matched_set.add(col)
+
+    # Bổ sung Semantic Symptom Matching từ câu dịch tiếng Anh (hoặc câu gốc tiếng Anh)
+    sem_source = nmt_en_text or (positive_only if has_english_symptom_anchor(positive_only) else "")
+    if sem_source:
+        sem_hits = semantic_match_tabular_features(sem_source, feature_cols, threshold=0.72)
+        col_index_map = {c: idx for idx, c in enumerate(feature_cols)}
+        for col in sem_hits:
+            if col not in matched_set and col in col_index_map:
+                vec[0, col_index_map[col]] = 1.0
+                matched_cols.append(col)
+                matched_set.add(col)
 
     return vec, matched_cols
-
-
-def has_english_symptom_anchor(text: str) -> bool:
-    norm = re.sub(r"[^a-z0-9\s]", " ", text.lower())
-    return any(re.search(rf"\b{re.escape(anchor)}\b", norm) for anchor in EN_SYMPTOM_ANCHORS)
 
 
 def extract_canonical_symptom_ids(text: str) -> List[str]:
@@ -707,9 +575,12 @@ def _rejected_result(
     flags: Dict[str, bool] | None = None,
     unsupported_features: List[str] | None = None,
     past_resolved_symptoms: List[str] | None = None,
+    uncertain_symptoms: List[str] | None = None,
+    nmt_english_text: str | None = None,
+    extra: Dict[str, Any] | None = None,
 ) -> Dict[str, Any]:
     fl = flags or {}
-    return {
+    payload: Dict[str, Any] = {
         "status": "rejected",
         "reason": reason,
         "predictions": [],
@@ -717,16 +588,23 @@ def _rejected_result(
         "matched_tabular_features": [],
         "unsupported_features": unsupported_features or [],
         "past_resolved_symptoms": past_resolved_symptoms or [],
+        "uncertain_symptoms": uncertain_symptoms or [],
+        "nmt_english_text": nmt_english_text,
         "no_feature_matched": True,
         "empty_input": reason == "empty_input",
         "is_treatment_request": fl.get("is_treatment_request", False),
         "red_flag_detected": fl.get("red_flag_detected", False),
         "has_folk_concept": fl.get("has_folk_concept", False),
         "is_general_info_query": fl.get("is_general_info_query", False),
+        "low_confidence_warning": False,
+        "confidence_level": "none",
         "degraded_to_single_model": False,
         "active_models": [],
         "inference_ms": round((time.perf_counter() - start_time) * 1000.0, 2),
     }
+    if extra:
+        payload.update(extra)
+    return payload
 
 
 def _zero_unsupported_tabular_columns(
@@ -742,6 +620,61 @@ def _zero_unsupported_tabular_columns(
     return X_clean
 
 
+_GENERIC_FILLER_TOKENS = {
+    "currently", "experiencing", "experience", "symptom", "symptoms", "having", "have", "has", "had",
+    "feel", "feeling", "felt", "lately", "recently", "like", "information", "received", "able", "unable",
+    "days", "day", "today", "yesterday", "morning", "evening", "night", "time", "times", "lot", "really",
+}
+
+
+def _has_meaningful_tfidf_signal(tfidf, text: str) -> bool:
+    """Kiểm tra văn bản có chứa ít nhất 1 từ/cụm từ mang nghĩa triệu chứng nằm trong vocabulary TF-IDF (không tính từ khung câu)."""
+    vec = tfidf.transform([text])
+    if vec.nnz == 0:
+        return False
+    inv_vocab = getattr(tfidf, "_bacsiai_inv_vocab", None)
+    if inv_vocab is None:
+        inv_vocab = {idx: term for term, idx in tfidf.vocabulary_.items()}
+        setattr(tfidf, "_bacsiai_inv_vocab", inv_vocab)
+    matched_terms = [inv_vocab.get(int(idx), "") for idx in vec.indices]
+    for term in matched_terms:
+        parts = term.split()
+        if any(p not in _GENERIC_FILLER_TOKENS for p in parts):
+            return True
+    return False
+
+
+def _evaluate_confidence_gating(probs: np.ndarray, ds_type: str) -> Dict[str, Any]:
+    """
+    Ngưỡng OOD và cảnh báo độ tin cậy hiệu chỉnh từ phân bố tập Validation:
+    - Hard OOD reject chỉ kích hoạt khi xác suất sát mức đoán ngẫu nhiên đều (<= 1.5 / n_classes) và margin < 0.015.
+    - Soft low-confidence warning cảnh báo khi dưới mức bách phân vị thứ 5 (p05) của tập Validation.
+    """
+    sorted_p = np.sort(probs)[::-1]
+    p1 = float(sorted_p[0])
+    p2 = float(sorted_p[1]) if len(sorted_p) > 1 else 0.0
+    margin = p1 - p2
+    n_cls = max(2, len(probs))
+    uniform_floor = 1.5 / float(n_cls)
+
+    if ds_type == "tabular":
+        hard_reject = p1 <= uniform_floor and margin < 0.015
+        low_warn = p1 < 0.45 or margin < 0.10
+        conf_level = "low" if low_warn else ("medium" if p1 < 0.70 else "high")
+    else:
+        hard_reject = p1 <= uniform_floor and margin < 0.015
+        low_warn = p1 < 0.35 or margin < 0.08
+        conf_level = "low" if low_warn else ("medium" if p1 < 0.55 else "high")
+
+    return {
+        "hard_reject": hard_reject,
+        "low_confidence_warning": low_warn,
+        "confidence_level": conf_level,
+        "top1_prob": round(p1, 4),
+        "top1_margin": round(margin, 4),
+    }
+
+
 def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Dict[str, Any]:
     """Dự đoán Top-k bệnh từ bundle model đã train sẵn với hợp đồng từ chối và sàng lọc an toàn."""
     t0 = time.perf_counter()
@@ -752,6 +685,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
     flags = detect_query_flags(user_input, parsed=parsed)
     positive_only = parsed["current_text"]
     past_resolved = parsed["past_resolved_symptoms"]
+    uncertain_syms = parsed.get("uncertain_symptoms", [])
 
     if flags["is_general_info_query"]:
         return _rejected_result(
@@ -759,49 +693,125 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             t0,
             flags=flags,
             past_resolved_symptoms=past_resolved,
+            uncertain_symptoms=uncertain_syms,
         )
 
     if not positive_only:
-        reason = "past_resolved_only" if past_resolved else "all_negated"
-        return _rejected_result(reason, t0, flags=flags, past_resolved_symptoms=past_resolved)
+        if uncertain_syms:
+            reason = "uncertain_only"
+        elif past_resolved:
+            reason = "past_resolved_only"
+        else:
+            reason = "all_negated"
+        return _rejected_result(
+            reason,
+            t0,
+            flags=flags,
+            past_resolved_symptoms=past_resolved,
+            uncertain_symptoms=uncertain_syms,
+        )
 
     ds_type = bundle["dataset_type"]
     model = bundle["model"]
     le = bundle["label_encoder"]
 
-    mapped_text, vi_matches = map_vietnamese_to_english(user_input)
+    prep = prepare_english_model_input(user_input, positive_only)
+    vi_matches = prep["vi_matches"]
+    nmt_en = prep["nmt_english_text"]
+    model_text = prep["model_text"]
+
     matched_features: List[str] = []
     unsupported_features: List[str] = []
 
-    if flags["has_folk_concept"] and not vi_matches and not has_english_symptom_anchor(positive_only):
+    has_signal = bool(vi_matches) or has_english_symptom_anchor(positive_only) or (
+        bool(nmt_en) and has_english_symptom_anchor(nmt_en)
+    )
+
+    if flags["has_folk_concept"] and not has_signal:
         return _rejected_result(
             "folk_concept_needs_symptoms",
             t0,
             vi_matches,
             flags=flags,
             past_resolved_symptoms=past_resolved,
+            uncertain_symptoms=uncertain_syms,
+            nmt_english_text=nmt_en,
         )
 
     if ds_type == "text":
-        if not vi_matches and not has_english_symptom_anchor(positive_only):
-            return _rejected_result("no_symptom_detected", t0, vi_matches, flags=flags, past_resolved_symptoms=past_resolved)
+        if not has_signal:
+            return _rejected_result(
+                "no_symptom_detected",
+                t0,
+                vi_matches,
+                flags=flags,
+                past_resolved_symptoms=past_resolved,
+                uncertain_symptoms=uncertain_syms,
+                nmt_english_text=nmt_en,
+            )
 
-        X = [mapped_text] if bundle.get("uses_raw_text_pipeline") else bundle["vectorizer"].transform([mapped_text])
+        X = [model_text] if bundle.get("uses_raw_text_pipeline") else bundle["vectorizer"].transform([model_text])
         if bundle.get("uses_raw_text_pipeline"):
             tfidf = model.named_steps["tfidf"] if hasattr(model, "named_steps") else model.calibrated_classifiers_[0].estimator.named_steps["tfidf"]
             if tfidf.transform(X).nnz == 0:
-                return _rejected_result("no_symptom_detected", t0, vi_matches, flags=flags, past_resolved_symptoms=past_resolved)
+                return _rejected_result(
+                    "no_symptom_detected",
+                    t0,
+                    vi_matches,
+                    flags=flags,
+                    past_resolved_symptoms=past_resolved,
+                    uncertain_symptoms=uncertain_syms,
+                    nmt_english_text=nmt_en,
+                )
+            if not _has_meaningful_tfidf_signal(tfidf, model_text):
+                return _rejected_result(
+                    "out_of_scope_low_confidence",
+                    t0,
+                    vi_matches,
+                    flags=flags,
+                    past_resolved_symptoms=past_resolved,
+                    uncertain_symptoms=uncertain_syms,
+                    nmt_english_text=nmt_en,
+                    extra={"no_feature_matched": False},
+                )
         elif X.nnz == 0:
-            return _rejected_result("no_symptom_detected", t0, vi_matches, flags=flags, past_resolved_symptoms=past_resolved)
+            return _rejected_result(
+                "no_symptom_detected",
+                t0,
+                vi_matches,
+                flags=flags,
+                past_resolved_symptoms=past_resolved,
+                uncertain_symptoms=uncertain_syms,
+                nmt_english_text=nmt_en,
+            )
+        elif bundle.get("vectorizer") is not None and not _has_meaningful_tfidf_signal(bundle["vectorizer"], model_text):
+            return _rejected_result(
+                "out_of_scope_low_confidence",
+                t0,
+                vi_matches,
+                flags=flags,
+                past_resolved_symptoms=past_resolved,
+                uncertain_symptoms=uncertain_syms,
+                nmt_english_text=nmt_en,
+                extra={"no_feature_matched": False},
+            )
     else:
         feat_cols = bundle["feature_cols"]
         supported_set = get_tabular_supported_features(bundle)
-        X_raw, all_matched = text_to_tabular_vector(user_input, feat_cols)
+        X_raw, all_matched = text_to_tabular_vector(user_input, feat_cols, nmt_en_text=nmt_en)
         unsupported_features = [c for c in all_matched if c not in supported_set]
         matched_features = [c for c in all_matched if c in supported_set]
 
         if len(all_matched) == 0:
-            return _rejected_result("no_symptom_detected", t0, vi_matches, flags=flags, past_resolved_symptoms=past_resolved)
+            return _rejected_result(
+                "no_symptom_detected",
+                t0,
+                vi_matches,
+                flags=flags,
+                past_resolved_symptoms=past_resolved,
+                uncertain_symptoms=uncertain_syms,
+                nmt_english_text=nmt_en,
+            )
         if len(matched_features) == 0 and unsupported_features:
             return _rejected_result(
                 "unsupported_zero_train_features",
@@ -810,11 +820,34 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
                 flags=flags,
                 unsupported_features=unsupported_features,
                 past_resolved_symptoms=past_resolved,
+                uncertain_symptoms=uncertain_syms,
+                nmt_english_text=nmt_en,
             )
         X = _zero_unsupported_tabular_columns(X_raw, feat_cols, supported_set)
 
+    low_conf_warn = False
+    conf_level = "high"
     if hasattr(model, "predict_proba"):
         probs = model.predict_proba(X)[0]
+        gating = _evaluate_confidence_gating(probs, ds_type)
+        if gating["hard_reject"]:
+            return _rejected_result(
+                "out_of_scope_low_confidence",
+                t0,
+                vi_matches,
+                flags=flags,
+                unsupported_features=unsupported_features,
+                past_resolved_symptoms=past_resolved,
+                uncertain_symptoms=uncertain_syms,
+                nmt_english_text=nmt_en,
+                extra={
+                    "no_feature_matched": False,
+                    "top1_prob": gating["top1_prob"],
+                    "top1_margin": gating["top1_margin"],
+                },
+            )
+        low_conf_warn = gating["low_confidence_warning"]
+        conf_level = gating["confidence_level"]
         top_idx = np.argsort(probs)[::-1][:top_k]
         predictions = [
             {
@@ -828,22 +861,27 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
         predictions = [
             {"disease": str(le.inverse_transform([pred_idx])[0]), "confidence": None}
         ]
+        conf_level = "unknown"
 
     return {
         "status": "ok",
         "reason": "ok",
         "query_text": user_input,
+        "nmt_english_text": nmt_en,
         "predictions": predictions,
         "vi_matches": vi_matches,
         "matched_tabular_features": matched_features,
         "unsupported_features": unsupported_features,
         "past_resolved_symptoms": past_resolved,
+        "uncertain_symptoms": uncertain_syms,
         "no_feature_matched": False,
         "empty_input": False,
         "is_treatment_request": flags["is_treatment_request"],
         "red_flag_detected": flags["red_flag_detected"],
         "has_folk_concept": flags["has_folk_concept"],
         "is_general_info_query": flags["is_general_info_query"],
+        "low_confidence_warning": low_conf_warn,
+        "confidence_level": conf_level,
         "degraded_to_single_model": False,
         "active_models": [bundle.get("model_key", "unknown")],
         "inference_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -885,23 +923,27 @@ def predict_ensemble_top_k(
         single_res["active_models"] = [active[0][0].get("model_key", "unknown")]
         return single_res
 
-    # Dùng chung gating của predict_top_k trên mô hình đầu tiên
     gate_res = predict_top_k(active[0][0], user_input, top_k=top_k)
-    if gate_res["status"] == "rejected":
+    if gate_res["status"] == "rejected" and gate_res["reason"] != "out_of_scope_low_confidence":
         gate_res["active_models"] = [b.get("model_key", "unknown") for b, _ in active]
         return gate_res
 
-    mapped_text, vi_matches = map_vietnamese_to_english(user_input)
+    positive_only = strip_negated_clauses(user_input)
+    prep = prepare_english_model_input(user_input, positive_only)
+    vi_matches = prep["vi_matches"]
+    nmt_en = prep["nmt_english_text"]
+    model_text = prep["model_text"]
+
     ds_type = ref["dataset_type"]
     le = ref["label_encoder"]
     matched_features: List[str] = []
 
     if ds_type == "text":
-        X_raw = [mapped_text]
+        X_raw = [model_text]
     else:
         feat_cols = ref["feature_cols"]
         supported_set = get_tabular_supported_features(ref)
-        X_tab_raw, all_matched = text_to_tabular_vector(user_input, feat_cols)
+        X_tab_raw, all_matched = text_to_tabular_vector(user_input, feat_cols, nmt_en_text=nmt_en)
         matched_features = [c for c in all_matched if c in supported_set]
         X_tab = _zero_unsupported_tabular_columns(X_tab_raw, feat_cols, supported_set)
 
@@ -912,6 +954,28 @@ def predict_ensemble_top_k(
             raise ValueError(f"Mô hình {b.get('model_key')} không hỗ trợ predict_proba cho Ensemble.")
         X_in = (X_raw if b.get("uses_raw_text_pipeline") else b["vectorizer"].transform(X_raw)) if ds_type == "text" else X_tab
         total_probs += m.predict_proba(X_in)[0] * w
+
+    gating = _evaluate_confidence_gating(total_probs, ds_type)
+    if gating["hard_reject"]:
+        return _rejected_result(
+            "out_of_scope_low_confidence",
+            t0,
+            vi_matches,
+            flags={
+                "is_treatment_request": gate_res.get("is_treatment_request", False),
+                "red_flag_detected": gate_res.get("red_flag_detected", False),
+                "has_folk_concept": gate_res.get("has_folk_concept", False),
+                "is_general_info_query": gate_res.get("is_general_info_query", False),
+            },
+            unsupported_features=gate_res.get("unsupported_features", []),
+            past_resolved_symptoms=gate_res.get("past_resolved_symptoms", []),
+            uncertain_symptoms=gate_res.get("uncertain_symptoms", []),
+            nmt_english_text=nmt_en,
+            extra={
+                "no_feature_matched": False,
+                "active_models": [b.get("model_key", "unknown") for b, _ in active],
+            },
+        )
 
     top_idx = np.argsort(total_probs)[::-1][:top_k]
     predictions = [
@@ -925,17 +989,21 @@ def predict_ensemble_top_k(
         "status": "ok",
         "reason": "ok",
         "query_text": user_input,
+        "nmt_english_text": nmt_en,
         "predictions": predictions,
         "vi_matches": vi_matches,
         "matched_tabular_features": matched_features,
         "unsupported_features": gate_res.get("unsupported_features", []),
         "past_resolved_symptoms": gate_res.get("past_resolved_symptoms", []),
+        "uncertain_symptoms": gate_res.get("uncertain_symptoms", []),
         "no_feature_matched": False,
         "empty_input": False,
         "is_treatment_request": gate_res.get("is_treatment_request", False),
         "red_flag_detected": gate_res.get("red_flag_detected", False),
         "has_folk_concept": gate_res.get("has_folk_concept", False),
         "is_general_info_query": gate_res.get("is_general_info_query", False),
+        "low_confidence_warning": gating["low_confidence_warning"],
+        "confidence_level": gating["confidence_level"],
         "degraded_to_single_model": False,
         "active_models": [b.get("model_key", "unknown") for b, _ in active],
         "inference_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -1025,7 +1093,7 @@ def predict_batch_dataframe(
     return out
 
 
-def build_clarifying_question_specs(result: Dict[str, Any]) -> List[Dict[str, Any]]:
+def build_clarifying_question_specs(result: Dict[str, Any], state: Dict[str, Any] | None = None) -> List[Dict[str, Any]]:
     """Tạo danh sách câu hỏi làm rõ kèm metadata loại câu hỏi và slot cập nhật cho hội thoại nhiều lượt."""
     if result.get("status", "ok") != "ok" or result.get("red_flag_detected") or result.get("is_general_info_query"):
         return []
@@ -1036,11 +1104,18 @@ def build_clarifying_question_specs(result: Dict[str, Any]) -> List[Dict[str, An
         _extract_symptom_ids_from_raw(parsed["current_text"]) if query else
         list(result.get("vi_matches", [])) + list(result.get("matched_tabular_features", []))
     ).lower()
-    # Câu trả lời phủ định/đã hết cũng là thông tin đã biết, không hỏi lại như chưa có.
+
+    uncertain_state_text = " ".join((state or {}).get("uncertain_clauses", []))
+    uncertain_ids = " ".join(
+        list(result.get("uncertain_symptoms", []))
+        + _extract_symptom_ids_from_raw(parsed.get("uncertain_text", ""))
+        + _extract_symptom_ids_from_raw(uncertain_state_text)
+    )
     known = " ".join([
         current,
         " ".join(_extract_symptom_ids_from_raw(parsed.get("negated_text", ""))),
         " ".join(result.get("past_resolved_symptoms", parsed.get("past_resolved_symptoms", []))),
+        uncertain_ids,
     ]).lower()
     current_raw = _strip_vi_accents(parsed.get("current_text", ""))
     negated_raw = _strip_vi_accents(parsed.get("negated_text", ""))
@@ -1052,76 +1127,80 @@ def build_clarifying_question_specs(result: Dict[str, Any]) -> List[Dict[str, An
     coughing = has(current, r"cough|coughing")
     if coughing:
         if not has(known, r"dry cough|phlegm|sputum"):
-            specs.append({"text": "Bạn ho khan hay ho có đờm?", "kind": "choice"})
+            specs.append({"text": "Bạn ho khan hay ho có đờm?", "kind": "choice", "slot_id": "cough_type"})
         else:
             accompanying = [
-                (label, pos_c, neg_c)
-                for pattern, label, pos_c, neg_c in [
-                    (r"shortness of breath|breathlessness|difficulty breathing", "khó thở", "khó thở", "không khó thở"),
-                    (r"chest pain|chest tightness", "tức ngực", "tức ngực", "không tức ngực"),
+                (label, pos_c, neg_c, slot_id)
+                for pattern, label, pos_c, neg_c, slot_id in [
+                    (r"shortness of breath|breathlessness|difficulty breathing", "khó thở", "khó thở", "không khó thở", "shortness_of_breath"),
+                    (r"chest pain|chest tightness", "tức ngực", "tức ngực", "không tức ngực", "chest_pain"),
                 ]
                 if not has(known, pattern)
             ]
             if len(accompanying) == 1:
-                label, pos_c, neg_c = accompanying[0]
+                label, pos_c, neg_c, slot_id = accompanying[0]
                 specs.append({
                     "text": f"Khi ho, bạn có {label} không?",
                     "kind": "yes_no",
                     "yes_clause": pos_c,
                     "no_clause": neg_c,
+                    "slot_id": slot_id,
                 })
             elif len(accompanying) > 1:
                 labels = " hoặc ".join(item[0] for item in accompanying)
-                specs.append({"text": f"Khi ho, bạn có {labels} không?", "kind": "multi_yes_no"})
+                specs.append({"text": f"Khi ho, bạn có {labels} không?", "kind": "multi_yes_no", "slot_id": "cough_accompany"})
 
     if has(current, r"nausea"):
         if not has(known, r"vomiting"):
-            specs.append({"text": "Bạn chỉ buồn nôn hay đã nôn thành lần?", "kind": "choice"})
+            specs.append({"text": "Bạn chỉ buồn nôn hay đã nôn thành lần?", "kind": "choice", "slot_id": "nausea_vomiting"})
         elif coughing and not re.search(r"sau (?:con )?ho", current_raw) and not re.search(r"khong sau (?:con )?ho", negated_raw):
             specs.append({
                 "text": "Buồn nôn có xuất hiện ngay sau cơn ho không?",
                 "kind": "yes_no",
                 "yes_clause": "buồn nôn sau cơn ho",
                 "no_clause": "buồn nôn không sau cơn ho",
+                "slot_id": "nausea_after_cough",
             })
     elif has(current, r"vomiting") and not re.search(r"\d+\s*lan", current_raw):
-        specs.append({"text": "Bạn đã nôn bao nhiêu lần?", "kind": "open_detail"})
+        specs.append({"text": "Bạn đã nôn bao nhiêu lần?", "kind": "open_detail", "slot_id": "vomit_count"})
 
     if has(current, r"dizziness") and not re.search(r"quay cuong|xoay tron|dung day|dung len|xay xam|toi sam", current_raw):
-        specs.append({"text": "Bạn chóng mặt kiểu quay cuồng hay xây xẩm khi đứng dậy?", "kind": "choice"})
+        specs.append({"text": "Bạn chóng mặt kiểu quay cuồng hay xây xẩm khi đứng dậy?", "kind": "choice", "slot_id": "dizziness_type"})
 
     if has(current, r"(?:abdominal|stomach|pelvic) pain"):
         if not has(current, r"(?:upper|lower) abdominal pain|pelvic pain") and not re.search(r"thuong vi|bung duoi|quanh ron", current_raw):
-            specs.append({"text": "Bạn đau bụng ở vị trí nào: thượng vị, quanh rốn hay bụng dưới?", "kind": "choice"})
+            specs.append({"text": "Bạn đau bụng ở vị trí nào: thượng vị, quanh rốn hay bụng dưới?", "kind": "choice", "slot_id": "abdomen_loc"})
         else:
             accompanying = [
-                (label, pos_c, neg_c, kind)
-                for pattern, label, pos_c, neg_c, kind in [
-                    (r"diarrhea|diarrhoea", "tiêu chảy", "tiêu chảy", "không tiêu chảy", "yes_no"),
-                    (r"nausea|vomiting", "buồn nôn hoặc nôn", None, None, "multi_yes_no"),
+                (label, pos_c, neg_c, kind, slot_id)
+                for pattern, label, pos_c, neg_c, kind, slot_id in [
+                    (r"diarrhea|diarrhoea", "tiêu chảy", "tiêu chảy", "không tiêu chảy", "yes_no", "diarrhea"),
+                    (r"nausea|vomiting", "buồn nôn hoặc nôn", None, None, "multi_yes_no", "nausea_or_vomit"),
                 ]
                 if not has(known, pattern)
             ]
             if len(accompanying) == 1:
-                label, pos_c, neg_c, kind = accompanying[0]
+                label, pos_c, neg_c, kind, slot_id = accompanying[0]
                 if kind == "yes_no":
                     specs.append({
                         "text": f"Ngoài đau bụng, bạn có {label} không?",
                         "kind": "yes_no",
                         "yes_clause": pos_c,
                         "no_clause": neg_c,
+                        "slot_id": slot_id,
                     })
                 else:
                     specs.append({
                         "text": f"Ngoài đau bụng, bạn có {label} không?",
                         "kind": "multi_yes_no",
+                        "slot_id": slot_id,
                     })
             elif len(accompanying) > 1:
                 labels = " hoặc ".join(item[0] for item in accompanying)
-                specs.append({"text": f"Ngoài đau bụng, bạn có {labels} không?", "kind": "multi_yes_no"})
+                specs.append({"text": f"Ngoài đau bụng, bạn có {labels} không?", "kind": "multi_yes_no", "slot_id": "abdomen_accompany"})
 
     if has(current, r"heartburn|acid reflux|regurgitation") and not re.search(r"sau an|sau khi an|khi nam|nam xuong", current_raw):
-        specs.append({"text": "Ợ chua hoặc nóng rát có xuất hiện sau ăn hay khi nằm xuống không?", "kind": "choice"})
+        specs.append({"text": "Ợ chua hoặc nóng rát có xuất hiện sau ăn hay khi nằm xuống không?", "kind": "choice", "slot_id": "reflux_timing"})
 
     if has(current, r"urination|urinating|urine"):
         if not has(known, r"blood in urine"):
@@ -1130,21 +1209,22 @@ def build_clarifying_question_specs(result: Dict[str, Any]) -> List[Dict[str, An
                 "kind": "yes_no",
                 "yes_clause": "tiểu ra máu",
                 "no_clause": "không tiểu ra máu",
+                "slot_id": "blood_in_urine",
             })
         elif not re.search(r"mau|mui|duc", current_raw):
-            specs.append({"text": "Nước tiểu có đục, đổi màu hoặc mùi khác thường không?", "kind": "multi_yes_no"})
+            specs.append({"text": "Nước tiểu có đục, đổi màu hoặc mùi khác thường không?", "kind": "multi_yes_no", "slot_id": "urine_color"})
 
     if has(current, r"itching|skin rash|skin peeling|scaliness"):
         if not re.search(r"ke chan|da dau|tay|chan|lung|mat|toan than", current_raw):
-            specs.append({"text": "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?", "kind": "open_detail"})
+            specs.append({"text": "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?", "kind": "open_detail", "slot_id": "rash_loc"})
         elif not has(known, r"peeling|scaliness") and not re.search(r"mun nuoc|ri dich|dong vay", current_raw):
-            specs.append({"text": "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?", "kind": "multi_yes_no"})
+            specs.append({"text": "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?", "kind": "multi_yes_no", "slot_id": "rash_detail"})
 
     if has(current, r"headache") and not re.search(r"nua dau|mot ben|hai ben|vung tran|sau gay", current_raw):
-        specs.append({"text": "Bạn đau đầu ở một bên, hai bên hay vị trí nào cụ thể?", "kind": "choice"})
+        specs.append({"text": "Bạn đau đầu ở một bên, hai bên hay vị trí nào cụ thể?", "kind": "choice", "slot_id": "headache_loc"})
 
     if has(current, r"fever") and not re.search(r"\d+(?:[.,]\d+)?\s*(?:do|°c|°)\b", current_raw):
-        specs.append({"text": "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?", "kind": "open_detail"})
+        specs.append({"text": "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?", "kind": "open_detail", "slot_id": "fever_temp"})
 
     duration_known = bool(re.search(
         r"(?:\d+|mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi)\s*(?:ngay|hom|gio|phut|tuan|thang|nam)\b"
@@ -1152,13 +1232,13 @@ def build_clarifying_question_specs(result: Dict[str, Any]) -> List[Dict[str, An
         current_raw,
     ))
     if current and not duration_known:
-        specs.append({"text": "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?", "kind": "duration"})
+        specs.append({"text": "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?", "kind": "duration", "slot_id": "duration"})
     return specs[:3]
 
 
-def build_clarifying_questions(result: Dict[str, Any]) -> List[str]:
+def build_clarifying_questions(result: Dict[str, Any], state: Dict[str, Any] | None = None) -> List[str]:
     """Hỏi tối đa 3 chi tiết còn thiếu từ triệu chứng, không suy ngược từ nhãn bệnh."""
-    return [spec["text"] for spec in build_clarifying_question_specs(result)]
+    return [spec["text"] for spec in build_clarifying_question_specs(result, state=state)]
 
 
 def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: str) -> str:
@@ -1186,6 +1266,18 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
             "- Trạng thái hội thoại cũ đã được xóa. Hãy mô tả các triệu chứng hiện tại bạn đang gặp."
         )
 
+    if reason == "subject_switch_confirmation":
+        cur_sub = _SUBJECT_LABELS_VI.get(result.get("current_subject_role") or "self", "ca hiện tại")
+        new_sub = _SUBJECT_LABELS_VI.get(result.get("incoming_subject_role") or "other_person", "người bệnh khác")
+        return "\n".join(
+            prefix_lines
+            + [
+                f"### Phát hiện chuyển đổi người bệnh (`{dataset_key}` | `{model_key}`)",
+                f"- Hệ thống đang theo dõi triệu chứng của **{cur_sub}**, nhưng tin nhắn mới nhắc tới **{new_sub}**.",
+                "- Để không trộn lẫn triệu chứng của hai người khác nhau, hệ thống tạm giữ nguyên ca cũ. Hãy bấm nút **Ca mới** (hoặc gõ `ca mới`) rồi nhập lại triệu chứng của người bệnh mới.",
+            ]
+        )
+
     if reason == "ambiguous_reply":
         pending = result.get("pending_questions", [])
         lines = prefix_lines + [
@@ -1196,6 +1288,18 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
             lines.append("- **Vui lòng nêu rõ ý bạn muốn trả lời trong các câu sau:**")
             lines.extend(f"  {i}. {q}" for i, q in enumerate(pending, start=1))
         return "\n".join(lines)
+
+    if reason == "uncertain_only":
+        unc_list = result.get("uncertain_symptoms", [])
+        unc_str = ", ".join(unc_list) if unc_list else "các triệu chứng vừa nêu"
+        return "\n".join(
+            prefix_lines
+            + [
+                f"### Thông tin triệu chứng chưa chắc chắn (`{dataset_key}` | `{model_key}`)",
+                f"- Bạn cho biết chưa rõ / chưa chắc chắn về `{unc_str}` nên hệ thống không tự khẳng định hay phủ định.",
+                "- Hãy bổ sung các triệu chứng bạn đang cảm nhận rõ ràng để mô hình đối chiếu.",
+            ]
+        )
 
     if reason == "general_info_query":
         lines = prefix_lines + [
@@ -1231,6 +1335,14 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
         ]
         return "\n".join(lines)
 
+    if reason == "out_of_scope_low_confidence":
+        lines = prefix_lines + [
+            f"### Độ tin cậy quá thấp / Có thể ngoài phạm vi bệnh (`{dataset_key}` | `{model_key}`)",
+            "- Hệ thống ghi nhận mô tả triệu chứng nhưng **phân bố xác suất giữa các bệnh quá dàn trải (sát ngưỡng ngẫu nhiên)**, chưa đủ cơ sở gợi ý bệnh trong danh mục của bộ dữ liệu này.",
+            "- **Gợi ý:** Hãy bổ sung thêm triệu chứng cụ thể hơn (vị trí đau, thời gian, triệu chứng đi kèm), thử chuyển bộ dữ liệu khác, hoặc đi khám trực tiếp tại cơ sở y tế.",
+        ]
+        return "\n".join(lines)
+
     if result.get("no_feature_matched"):
         lines = prefix_lines + [
             f"### Chưa đủ thông tin triệu chứng (`{dataset_key}` | `{model_key}`)",
@@ -1250,6 +1362,10 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
         f"- **Dự đoán khả năng cao nhất (trong phạm vi bộ dữ liệu):** **{disease_display}** ({conf_str})",
         f"- **Thông tin bệnh lý:** {get_disease_description(top1['disease'])}",
     ]
+    if result.get("low_confidence_warning"):
+        lines.append(
+            "- **Lưu ý độ tin cậy thấp:** Mức độ khớp giữa các triệu chứng hiện tại và nhãn bệnh còn thấp hoặc khá cân bằng giữa nhiều khả năng (có thể do thiếu triệu chứng đặc hiệu hoặc bệnh nằm ngoài danh mục dữ liệu)."
+        )
     if len(preds) > 1:
         others = ", ".join(
             f"{get_disease_display_name(p['disease'])} ({p['confidence']}%)"
@@ -1259,12 +1375,16 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
         )
         lines.append(f"- **Các khả năng liên quan khác:** {others}")
 
+    if result.get("nmt_english_text"):
+        lines.append(f"- **Câu tiếng Anh chuyển đổi (NMT Offline):** `{result['nmt_english_text']}`")
     if result["vi_matches"]:
-        lines.append(f"- **Triệu chứng đã nhận diện:** {', '.join(result['vi_matches'])}")
+        lines.append(f"- **Triệu chứng đã nhận diện (Từ điển):** {', '.join(result['vi_matches'])}")
     if result["matched_tabular_features"]:
         lines.append(f"- **Đặc trưng triệu chứng khớp:** `{', '.join(result['matched_tabular_features'])}`")
     if result.get("past_resolved_symptoms"):
         lines.append(f"- **Triệu chứng đã hết / tiền sử (không dùng để dự đoán hiện tại):** `{', '.join(result['past_resolved_symptoms'])}`")
+    if result.get("uncertain_symptoms"):
+        lines.append(f"- **Triệu chứng chưa chắc chắn (chưa dùng để khẳng định hay phủ định):** `{', '.join(result['uncertain_symptoms'])}`")
     if unsupported:
         lines.append(
             f"- **Lưu ý đặc trưng chưa có dữ liệu học:** `{', '.join(unsupported)}` có 0 mẫu dương trong tập Train của bộ `{dataset_key}` nên **đã được loại khỏi vector đầu vào** trước khi dự đoán (không tham gia tính điểm)."
@@ -1287,9 +1407,11 @@ def create_empty_dialogue_state() -> Dict[str, Any]:
     """Khởi tạo trạng thái hội thoại nhiều lượt rỗng (100% offline)."""
     return {
         "active": False,
+        "subject_role": None,
         "current_clauses": [],
         "negated_clauses": [],
         "past_resolved_clauses": [],
+        "uncertain_clauses": [],
         "duration_text": "",
         "pending_questions": [],
         "pending_question_specs": [],
@@ -1300,6 +1422,17 @@ def create_empty_dialogue_state() -> Dict[str, Any]:
     }
 
 
+def _clean_subject_prefix(clause: str) -> str:
+    """Loại bỏ tiền tố xưng hô đầu mệnh đề (VD: 'Tôi bị sốt cao' -> 'sốt cao') để hiển thị gọn và tránh lặp."""
+    cleaned = re.sub(
+        r"^(?:tôi|em|mình|anh|chị)\s+(?:đang\s+)?(?:bị|cảm thấy|thấy|có biểu hiện|gặp)\s+",
+        "",
+        clause.strip(),
+        flags=re.IGNORECASE,
+    )
+    return cleaned.strip(" ,.")
+
+
 def _split_atomic_clauses(text: str) -> List[str]:
     if not text or not text.strip():
         return []
@@ -1307,7 +1440,8 @@ def _split_atomic_clauses(text: str) -> List[str]:
         r"\s*,\s*|\s+(?:và|va|and|kèm theo|kem theo|kèm|kem|cùng với|cung voi|cùng|cung|với|voi)\s+",
         text.strip(),
     )
-    return [p.strip(" ,.") for p in parts if p.strip(" ,.")]
+    cleaned = [_clean_subject_prefix(p) for p in parts]
+    return [p for p in cleaned if p]
 
 
 def _merge_unique_clauses(existing: List[str], incoming: List[str]) -> List[str]:
@@ -1324,14 +1458,30 @@ def _merge_unique_clauses(existing: List[str], incoming: List[str]) -> List[str]
     return merged
 
 
-def _remove_symptoms_from_clauses(clauses: List[str], target_ids: set[str]) -> List[str]:
-    """Loại bỏ đúng triệu chứng trong target_ids khỏi danh sách mệnh đề mà không xóa các triệu chứng khác."""
+def _remove_symptoms_from_clauses(
+    clauses: List[str],
+    target_ids: set[str],
+    preserve_relational: bool = False,
+    incoming_fold: str = "",
+) -> List[str]:
+    """
+    Loại bỏ đúng triệu chứng trong target_ids khỏi danh sách mệnh đề mà không xóa các triệu chứng khác.
+    Khi preserve_relational=True, bảo toàn các mệnh đề chi tiết quan hệ đã trả lời (VD: 'buồn nôn không sau cơn ho')
+    trừ khi lượt mới thực sự nhắc lại cùng chi tiết quan hệ đó.
+    """
     if not target_ids:
         return list(clauses)
     kept: List[str] = []
     for cl in clauses:
         sub_parts = _split_atomic_clauses(cl)
         for sub in sub_parts:
+            sub_fold = _strip_vi_accents(sub.lower())
+            if preserve_relational and _RELATIONAL_CLAUSE_RE.search(sub_fold):
+                # Chỉ xóa chi tiết quan hệ cũ nếu câu mới có đề cập trực tiếp tới quan hệ đó
+                rel_match = _RELATIONAL_CLAUSE_RE.search(sub_fold)
+                if rel_match and rel_match.group(0) not in incoming_fold:
+                    kept.append(sub)
+                    continue
             sub_ids = set(_extract_symptom_ids_from_raw(sub))
             if not (sub_ids & target_ids):
                 kept.append(sub)
@@ -1355,6 +1505,8 @@ def _compose_state_query(state: Dict[str, Any]) -> str:
         segments.append(", ".join(state["negated_clauses"]))
     if state.get("past_resolved_clauses"):
         segments.append(", ".join(state["past_resolved_clauses"]))
+    if state.get("uncertain_clauses"):
+        segments.append(", ".join(state["uncertain_clauses"]))
     return ". ".join(segments).strip()
 
 
@@ -1403,16 +1555,20 @@ def process_conversation_turn(
     """
     Xử lý một lượt hội thoại có trạng thái:
     - Nhận diện lệnh bắt đầu ca mới / reset trạng thái.
+    - Ngăn trộn triệu chứng khi đổi sang người bệnh khác giữa chừng.
     - Tách câu hỏi kiến thức chung (không dự đoán từ ca cũ, không làm mất ca cũ).
+    - Xử lý câu trả lời chưa chắc chắn ("chưa rõ", "không chắc") không tự khẳng định hay phủ định.
     - Gắn câu trả lời Có/Không vào 1 câu hỏi yes_no đang chờ; từ chối mơ hồ nếu là câu hỏi lựa chọn/nhiều ý.
-    - Hỗ trợ cập nhật hai chiều (khẳng định <-> phủ định <-> đã hết) và giữ các triệu chứng không liên quan.
+    - Hỗ trợ cập nhật hai chiều và giữ nguyên chi tiết quan hệ đã trả lời.
     """
     t0 = time.perf_counter()
     new_state = {
         "active": bool(state.get("active")),
+        "subject_role": state.get("subject_role"),
         "current_clauses": list(state.get("current_clauses", [])),
         "negated_clauses": list(state.get("negated_clauses", [])),
         "past_resolved_clauses": list(state.get("past_resolved_clauses", [])),
+        "uncertain_clauses": list(state.get("uncertain_clauses", [])),
         "duration_text": str(state.get("duration_text", "")),
         "pending_questions": list(state.get("pending_questions", [])),
         "pending_question_specs": list(state.get("pending_question_specs", [])),
@@ -1443,17 +1599,34 @@ def process_conversation_turn(
     if not new_state["active"]:
         res = _run_prediction_on_query(raw, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
         if res["status"] == "ok":
-            specs = build_clarifying_question_specs(res)
             new_state["active"] = True
+            new_state["subject_role"] = parsed_turn.get("subject_role") or "self"
             new_state["current_clauses"] = _split_atomic_clauses(parsed_turn["current_text"])
             new_state["negated_clauses"] = _split_atomic_clauses(parsed_turn["negated_text"])
             new_state["past_resolved_clauses"] = _split_atomic_clauses(parsed_turn["past_resolved_text"])
+            new_state["uncertain_clauses"] = _split_atomic_clauses(parsed_turn["uncertain_text"])
+            specs = build_clarifying_question_specs(res, state=new_state)
             new_state["pending_question_specs"] = specs
             new_state["pending_questions"] = [s["text"] for s in specs]
             new_state["dataset_key"] = dataset_key
             new_state["model_key"] = model_key
             new_state["turn_count"] += 1
         return new_state, res
+
+    # 2b. Kiểm tra chuyển đổi người bệnh giữa chừng (VD: đang theo dõi "Tôi", lượt sau nhập "Con tôi bị...")
+    incoming_subject = parsed_turn.get("subject_role")
+    active_subject = new_state.get("subject_role") or "self"
+    if incoming_subject and incoming_subject != active_subject:
+        return new_state, _rejected_result(
+            "subject_switch_confirmation",
+            t0,
+            flags=flags_turn,
+            extra={
+                "current_subject_role": active_subject,
+                "incoming_subject_role": incoming_subject,
+                "query_text": _compose_state_query(new_state),
+            },
+        )
 
     # 3. Đang trong hội thoại: kiểm tra câu trả lời ngắn Có/Không (có hoặc không có từ lễ phép)/Mơ hồ
     short_ans = _normalize_short_yes_no(fold)
@@ -1478,7 +1651,7 @@ def process_conversation_turn(
                 )
             composed = _compose_state_query(new_state)
             res = _run_prediction_on_query(composed, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
-            new_specs = build_clarifying_question_specs(res)
+            new_specs = build_clarifying_question_specs(res, state=new_state)
             new_state["pending_question_specs"] = new_specs
             new_state["pending_questions"] = [s["text"] for s in new_specs]
             new_state["dataset_key"] = dataset_key
@@ -1491,13 +1664,21 @@ def process_conversation_turn(
         res["query_text"] = _compose_state_query(new_state)
         return new_state, res
 
-    # 4. Kiểm tra đính chính & cập nhật hai chiều (khẳng định <-> phủ định <-> đã hết)
-    is_correction = bool(
-        re.search(r"(?:noi nham|nham roi|sua lai|bo\s+.+\s+di|thuc ra\s+khong|khong phai\s+bi)", fold)
-    )
+    # 4. Kiểm tra đính chính, chưa chắc chắn & cập nhật hai chiều
     turn_cur_ids = set(_extract_symptom_ids_from_raw(parsed_turn["current_text"]))
     turn_neg_ids = set(_extract_symptom_ids_from_raw(parsed_turn["negated_text"]))
     turn_past_ids = set(_extract_symptom_ids_from_raw(parsed_turn["past_resolved_text"]))
+    turn_unc_ids = set(_extract_symptom_ids_from_raw(parsed_turn["uncertain_text"]))
+
+    # 4.0. Mệnh đề chưa chắc chắn -> ghi vào uncertain_clauses (không khẳng định, không phủ định)
+    if parsed_turn["uncertain_text"]:
+        new_state["uncertain_clauses"] = _merge_unique_clauses(
+            new_state["uncertain_clauses"],
+            _split_atomic_clauses(parsed_turn["uncertain_text"]),
+        )
+        if turn_unc_ids:
+            new_state["current_clauses"] = _remove_symptoms_from_clauses(new_state["current_clauses"], turn_unc_ids)
+            new_state["negated_clauses"] = _remove_symptoms_from_clauses(new_state["negated_clauses"], turn_unc_ids)
 
     # 4a. Triệu chứng đã hết -> loại khỏi current & negated, đưa vào past_resolved
     if turn_past_ids:
@@ -1521,21 +1702,28 @@ def process_conversation_turn(
             _split_atomic_clauses(parsed_turn["negated_text"]),
         )
 
-    # 4c. Thời gian hoặc triệu chứng khẳng định mới (đính chính phủ định -> khẳng định)
+    # 4c. Thời gian hoặc triệu chứng khẳng định mới (gỡ phủ định trực tiếp, NHƯNG bảo toàn chi tiết quan hệ đã trả lời)
     duration_match = re.search(
         r"(?:\d+|mot|hai|ba|bon|nam|sau|bay|tam|chin|muoi)\s*(?:ngay|hom|gio|phut|tuan|thang|nam)\b"
         r"|tu\s+(?:hom qua|toi qua|sang nay|sang|toi|trua)\b",
         fold,
     )
-    if duration_match and not turn_cur_ids and not turn_neg_ids and not turn_past_ids:
+    if duration_match and not turn_cur_ids and not turn_neg_ids and not turn_past_ids and not turn_unc_ids:
         new_state["duration_text"] = raw.strip(" .")
         new_state["known_details"] = _merge_unique_clauses(new_state["known_details"], [raw.strip(" .")])
     elif parsed_turn["current_text"]:
-        # Gỡ phủ định/tiền sử cũ nếu lượt mới khẳng định lại cùng triệu chứng
         if turn_cur_ids:
-            new_state["negated_clauses"] = _remove_symptoms_from_clauses(new_state["negated_clauses"], turn_cur_ids)
+            new_state["negated_clauses"] = _remove_symptoms_from_clauses(
+                new_state["negated_clauses"],
+                turn_cur_ids,
+                preserve_relational=True,
+                incoming_fold=fold,
+            )
             new_state["past_resolved_clauses"] = _remove_symptoms_from_clauses(
                 new_state["past_resolved_clauses"], turn_cur_ids
+            )
+            new_state["uncertain_clauses"] = _remove_symptoms_from_clauses(
+                new_state["uncertain_clauses"], turn_cur_ids
             )
         cleaned_cur_clauses = [
             re.sub(
@@ -1564,7 +1752,7 @@ def process_conversation_turn(
         return new_state, _rejected_result(reason, t0, past_resolved_symptoms=past_syms)
 
     res = _run_prediction_on_query(composed, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
-    new_specs = build_clarifying_question_specs(res)
+    new_specs = build_clarifying_question_specs(res, state=new_state)
     new_state["pending_question_specs"] = new_specs
     new_state["pending_questions"] = [s["text"] for s in new_specs]
     new_state["dataset_key"] = dataset_key

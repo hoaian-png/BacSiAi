@@ -1,0 +1,31 @@
+﻿text,benh_tham_chieu_vn,expected_en,scope
+"Tôi hiện đang có các triệu chứng như đau khớp dữ dội ở ngón chân cái, sưng tấy và nóng đỏ. Tôi có thể đang bị bệnh gì?",Bệnh Gout,gout,in_scope
+"Tôi đang bị sốt, mệt mỏi và nổi mẩn ngứa màu đỏ trên da. Tôi có thể đang bị bệnh gì?",Bệnh Thủy Đậu,chicken pox,in_scope
+Tôi hiện đang có các triệu chứng như búi trĩ sa ra ngoài hậu môn khi đi tiêu và sưng đau. Tôi có thể đang bị bệnh gì?,Bệnh Trĩ,dimorphic hemorrhoids,in_scope
+Tôi hiện đang có các triệu chứng như đau bụng trên và lan ra sau lưng. Tôi có thể đang bị bệnh gì?,Bệnh Viêm Tụy Cấp,acute pancreatitis,in_scope
+"Tôi hiện đang có các triệu chứng như ho khan, khó thở, đặc biệt là vào ban đêm hoặc khi thời tiết thay đổi. Tôi có thể đang bị bệnh gì?",Hen Suyễn,bronchial asthma,in_scope
+"Tôi hiện đang cảm thấy tim đập nhanh, đổ mồ hôi, lo lắng và run rẩy. Tôi có thể đang bị bệnh gì?",Hạ Đường Huyết,hypoglycemia,in_scope
+Tôi hiện đang có các triệu chứng như mụn đầu trắng và mụn đầu đen trên mặt. Tôi có thể đang bị bệnh gì?,Mụn Trứng Cá,acne,in_scope
+"Tôi hiện đang có các triệu chứng như ngủ ngày quá nhiều, ngáy to và thường xuyên thức giấc giữa đêm. Tôi có thể đang bị bệnh gì?",Ngưng Thở Khi Ngủ,obstructive sleep apnea (osa),in_scope
+Tôi hiện đang có các triệu chứng như nóng rát khi đi tiểu và tăng tần suất đi tiểu mà không tiểu được nhiều. Tôi có thể đang bị bệnh gì?,Nhiễm Khuẩn Đường Tiết Niệu,urinary tract infection,in_scope
+Tôi hay cảm thấy lo lắng và sợ hãi quá mức. Tôi có thể đang bị bệnh gì?,Rối Loạn Lo Âu,anxiety,in_scope
+Tôi hiện đang có các triệu chứng như phù chân và bụng to. Tôi có thể đang bị bệnh gì?,Suy Giãn Tĩnh Mạch Chi Dưới,varicose veins,in_scope
+"Tôi hiện đang có các triệu chứng như sốt, ớn lạnh, đau đầu và đau bụng. Tôi có thể đang bị bệnh gì?",Sốt Rét,malaria,in_scope
+"Tôi hiện đang có các triệu chứng như sốt cao, đau đầu, đau nhức cơ thể và mệt mỏi. Tôi có thể đang bị bệnh gì?",Sốt Xuất Huyết,dengue,in_scope
+"Tôi hiện đang có các triệu ợ nóng, ợ chua, ợ hơi. Tôi có thể đang bị bệnh gì?",Trào Ngược Dạ Dày Thực Quản,gastroesophageal reflux disease,in_scope
+Tôi hay đau nhức không rõ nguyên nhân. Tôi có thể đang bị bệnh gì?,Trầm Cảm,depression,in_scope
+"Tôi hiện đang có các triệu chứng như khó đi đại tiện, phân cứng và đau rát hậu môn. Tôi có thể đang bị bệnh gì?",Táo Bón,chronic constipation,in_scope
+"Tôi hiện đang có các triệu chứng như nhức đầu, mỏi gáy, chóng mặt. Tôi có thể đang bị bệnh gì?",Tăng Huyết Áp,hypertension,in_scope
+Tôi hiện đang có các triệu chứng như đau và khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?,Viêm Bàng Quang,cystitis,in_scope
+Tôi hiện đang có các triệu chứng như ngứa râm ran hay ngứa dữ dội. Tôi có thể đang bị bệnh gì?,Viêm Da Cơ Địa,eczema,in_scope
+"Tôi hiện đang có các triệu chứng như đau khớp, cứng khớp và sưng khớp. Tôi có thể đang bị bệnh gì?",Viêm Khớp,arthritis,in_scope
+"Tôi hiện đang có các triệu chứng như viêm, loét dạ dày tá tràng. Tôi có thể đang bị bệnh gì?",Viêm Loét Dạ Dày Tá Tràng,peptic ulcer disease,in_scope
+"Tôi hiện đang có các triệu chứng như hắt hơi, ngứa mũi và chảy nước mũi, đặc biệt là vào mùa xuân. Tôi có thể đang bị bệnh gì?",Viêm Mũi Dị Ứng Thời Tiết,seasonal allergies (hay fever),in_scope
+"Tôi hiện đang có các triệu chứng như hắt hơi, sổ mũi, nghẹt mũi, ngứa mũi. Tôi có thể đang bị bệnh gì?",Viêm Mũi Dị Ứng,allergy,in_scope
+"Tôi hiện đang có các triệu chứng như ho, đau ngực, sốt và mệt mỏi. Tôi có thể đang bị bệnh gì?",Viêm Phổi,pneumonia,in_scope
+"Tôi hiện đang bị đau tai, sốt và chảy dịch tai. Tôi có thể đang bị bệnh gì?",Viêm Tai Giữa,otitis media,in_scope
+"Tôi hiện đang có các triệu chứng như hay quên thông tin vừa tiếp nhận, khó tập trung và định hướng thời gian. Tôi có thể đang bị bệnh gì?",Alzheimer,,out_of_scope
+"Tôi hiện đang có các triệu chứng như sốt, mệt mỏi, chán ăn và đau họng. Tôi có thể đang bị bệnh gì?",Bệnh Quai Bị,,out_of_scope
+Tôi hay nheo mắt khi nhìn xa và cảm thấy mỏi mắt khi tập trung nhìn một chỗ lâu. Tôi có thể đang bị bệnh gì?,Cận Thị,,out_of_scope
+"Tôi hiện đang có các triệu chứng như đau bụng dưới, đau khi đi tiểu và đi tiểu thường xuyên. Tôi có thể đang bị bệnh gì?",Sỏi Bàng Quang,,out_of_scope
+"Tôi hiện đang có các triệu chứng như mặt bị méo, cười khó khăn và tê một bên tay. Tôi có thể đang bị bệnh gì?",Đột Quỵ,,out_of_scope

@@ -9,7 +9,6 @@ import html
 from typing import Any, Dict, List
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 from ung_dung.bo_tra_loi_chatbot import (
     DISEASE_VI_MAP,
@@ -28,36 +27,51 @@ def inject_custom_css() -> None:
     st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
 
 
-def render_app_header() -> None:
-    """Hiển thị phần đầu trang gọn, không chiếm nhiều diện tích."""
+def render_app_header(is_ready: bool = True) -> None:
+    """Hiển thị phần đầu trang thanh thoát không khung lồng nhau."""
+    status_cls = "status-pill-ready" if is_ready else "status-pill-warn"
+    status_label = "Sẵn sàng dự đoán" if is_ready else "Chưa có mô hình"
     st.markdown(
-        """
-        <header class="app-header">
+        f"""
+        <header class="app-masthead">
           <div class="brand-lockup">
             <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none">
-              <path d="M16 7v18M7 16h18" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+              <path d="M16 7v18M7 16h18" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/>
             </svg></span>
-            <div><div class="brand-name">Bác Sĩ AI <span class="brand-tag">NGHIÊN CỨU ML</span></div>
-            <p class="app-subtitle">Tra cứu triệu chứng · Đối chiếu bằng dữ liệu</p></div>
+            <div>
+              <div class="brand-name-row">
+                <span class="brand-name">Bác Sĩ AI</span>
+                <span class="brand-tag">OFFLINE ML · 71 BỆNH</span>
+              </div>
+              <p class="app-subtitle">Hệ thống đối chiếu triệu chứng y khoa bằng Học máy cục bộ</p>
+            </div>
           </div>
-          <span class="local-status">Xử lý trên máy của bạn</span>
+          <div class="masthead-pills">
+            <span class="status-pill status-pill-muted">Xử lý nội bộ trên máy</span>
+            <span class="status-pill {status_cls}">{status_label}</span>
+          </div>
         </header>
         """,
         unsafe_allow_html=True,
     )
 
 
-def render_empty_consultation() -> None:
-    """Lời mở đầu ngắn, đặt nhiệm vụ chính trước thông tin kỹ thuật."""
+def render_chat_welcome() -> None:
+    """Màn hình chào AI-Native trung tâm khi chưa có lịch sử hội thoại."""
     st.markdown(
-        """<section class="consult-intro">
-        <p class="eyebrow">BẮT ĐẦU TỪ TRIỆU CHỨNG</p>
-        <h1>Bạn đang cảm thấy thế nào?</h1>
-        <p>Mô tả điều bạn đang gặp để đối chiếu với các nhóm bệnh trong dữ liệu.
-        Bạn có thể viết bằng tiếng Việt hoặc tiếng Anh.</p>
-        <div class="intro-guide"><span>01 &nbsp; Mô tả triệu chứng</span>
-        <span>02 &nbsp; Xem kết quả đối chiếu</span><span>03 &nbsp; Tham khảo khi đi khám</span></div>
-        </section>""", unsafe_allow_html=True,
+        """
+        <section class="chat-welcome-stage">
+          <div class="welcome-emblem" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <path d="M16 5l9 3.6v6.8c0 5.8-3.8 10.7-9 12.6-5.2-1.9-9-6.8-9-12.6V8.6L16 5z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+              <path d="M16 11.5v8M12 15.5h8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h2>Bạn đang gặp triệu chứng gì?</h2>
+          <p>Mô tả tự nhiên bằng tiếng Việt hoặc tiếng Anh ở ô bên dưới để đối chiếu ngay với các nhóm bệnh trong dữ liệu.</p>
+        </section>
+        """,
+        unsafe_allow_html=True,
     )
 
 
@@ -89,15 +103,22 @@ def render_structured_prediction_card(
     vi_matches: List[str] = result.get("vi_matches", [])
     tab_features: List[str] = result.get("matched_tabular_features", [])
     unsupported: List[str] = result.get("unsupported_features", [])
+    nmt_en: str = result.get("nmt_english_text") or ""
     inference_ms = result.get("inference_ms", 0.0)
     reason = result.get("reason", "")
 
     # 1. Triệu chứng nhận diện
     chips: List[str] = []
+    if nmt_en:
+        chips.append(
+            f'<span class="symptom-chip symptom-chip-nmt">Dịch NMT (EN): {html.escape(nmt_en)}</span>'
+        )
     for item in vi_matches:
         chips.append(f'<span class="symptom-chip">{html.escape(item)}</span>')
     for feat in tab_features:
-        chips.append(f'<span class="symptom-chip">Đặc trưng: {html.escape(feat)}</span>')
+        chips.append(
+            f'<span class="symptom-chip symptom-chip-feat">Đặc trưng: {html.escape(feat)}</span>'
+        )
     if not chips:
         chips.append('<span class="symptom-chip">Chưa trích xuất được đặc trưng khớp</span>')
     chips_html = "".join(chips)
@@ -105,14 +126,14 @@ def render_structured_prediction_card(
     alerts_html = ""
     if result.get("red_flag_detected"):
         alerts_html += (
-            '<div class="advice-note" style="border-left:4px solid #dc2626;background:#fef2f2;margin-bottom:8px;">'
+            '<div class="advice-callout advice-callout-danger">'
             '<strong>Cảnh báo dấu hiệu nguy hiểm:</strong> Mô tả có dấu hiệu cảnh báo cần được thăm khám cấp cứu hoặc đến cơ sở y tế ngay lập tức; '
             'không nên tự theo dõi tại nhà hoặc chờ kết quả đối chiếu từ mô hình.'
             '</div>'
         )
     if result.get("is_treatment_request"):
         alerts_html += (
-            '<div class="advice-note" style="border-left:4px solid #d97706;background:#fffbeb;margin-bottom:8px;">'
+            '<div class="advice-callout advice-callout-warn">'
             '<strong>Giới hạn phạm vi điều trị / dùng thuốc:</strong> Bộ dữ liệu của hệ thống chỉ chứa thông tin triệu chứng và nhãn bệnh để đối chiếu tham khảo, '
             '<strong>không kê đơn và không cung cấp thông tin thuốc, phác đồ điều trị hay liều dùng</strong>. Vui lòng hỏi bác sĩ hoặc dược sĩ.'
             '</div>'
@@ -150,6 +171,27 @@ def render_structured_prediction_card(
             'Hãy bổ sung thêm triệu chứng đi kèm hoặc chuyển sang bộ <strong>Symptom2Disease</strong> / <strong>Symptom to Diagnosis</strong>.'
             '</div>'
         )
+    elif reason == "out_of_scope_low_confidence":
+        top1_html = (
+            '<div class="explain-text">'
+            '<strong>Độ tin cậy quá thấp / Có thể ngoài phạm vi bệnh:</strong> Mô hình ghi nhận mô tả nhưng phân bố xác suất giữa các bệnh quá dàn trải '
+            '(sát ngưỡng đoán ngẫu nhiên), chưa đủ cơ sở gợi ý bệnh trong danh mục dữ liệu này. Hãy mô tả thêm triệu chứng hoặc thăm khám bác sĩ.'
+            '</div>'
+        )
+    elif reason == "subject_switch_confirmation":
+        top1_html = (
+            '<div class="explain-text">'
+            '<strong>Phát hiện chuyển đổi người bệnh:</strong> Bạn đang theo dõi triệu chứng của một người khác trong ca hiện tại. '
+            'Để không trộn lẫn triệu chứng, hãy bấm nút <strong>Ca mới</strong> trước khi nhập triệu chứng cho người bệnh mới.'
+            '</div>'
+        )
+    elif reason == "uncertain_only":
+        top1_html = (
+            '<div class="explain-text">'
+            '<strong>Thông tin triệu chứng chưa chắc chắn:</strong> Bạn cho biết chưa rõ hoặc chưa chắc chắn về triệu chứng vừa nêu '
+            'nên hệ thống không tự khẳng định hay phủ định. Hãy bổ sung các triệu chứng bạn đang cảm nhận rõ ràng.'
+            '</div>'
+        )
     elif result.get("no_feature_matched"):
         top1_html = (
             '<div class="explain-text">'
@@ -165,9 +207,16 @@ def render_structured_prediction_card(
         low_info_warning = ""
         if unsupported:
             low_info_warning += (
-                '<div class="advice-note" style="margin-top:8px;">'
+                '<div class="advice-callout advice-callout-info">'
                 f'<strong>Lưu ý đặc trưng chưa có dữ liệu học:</strong> <code>{html.escape(", ".join(unsupported))}</code> '
                 'có 0 mẫu dương trong tập Train của bộ này nên <strong>đã được loại khỏi vector đầu vào</strong> trước khi dự đoán (không tham gia tính điểm).'
+                '</div>'
+            )
+        if result.get("low_confidence_warning"):
+            low_info_warning += (
+                '<div class="advice-callout advice-callout-warn">'
+                '<strong>Lưu ý độ tin cậy thấp:</strong> Mức độ khớp với danh mục bệnh hiện còn thấp hoặc khá cân bằng giữa nhiều khả năng '
+                '(có thể thiếu triệu chứng đặc hiệu hoặc bệnh nằm ngoài phạm vi bộ dữ liệu này).'
                 '</div>'
             )
         if raw_conf is None:
@@ -175,13 +224,13 @@ def render_structured_prediction_card(
             bar_width = 0.0
         else:
             top1_score = float(raw_conf)
-            score_label = f"Điểm dự đoán của mô hình: {top1_score:.2f}%"
+            score_label = f"Điểm dự đoán: {top1_score:.2f}%"
             bar_width = max(0.0, min(100.0, top1_score))
         questions = build_clarifying_questions(result)
         if questions:
             question_items = "".join(f"<li>{html.escape(question)}</li>" for question in questions)
             low_info_warning += (
-                '<div class="advice-note" style="margin-top:8px;">'
+                '<div class="advice-callout advice-callout-info">'
                 '<strong>Cần hỏi thêm để làm rõ:</strong> Bạn bổ sung giúp những thông tin còn thiếu.'
                 f'<ol>{question_items}</ol></div>'
             )
@@ -192,7 +241,7 @@ def render_structured_prediction_card(
             f'    <span class="top1-score">{html.escape(score_label)}</span>'
             f'  </div>'
             f'  <div class="progress-track"><div class="progress-fill" style="width:{bar_width:.1f}%;"></div></div>'
-            f'  <div class="explain-text" style="margin-top:8px;">{html.escape(top1_desc)}</div>'
+            f'  <div class="top1-desc">{html.escape(top1_desc)}</div>'
             f'  {low_info_warning}'
             f'</div>'
         )
@@ -207,23 +256,21 @@ def render_structured_prediction_card(
             name = get_disease_display_name(p["disease"])
             score = float(p.get("confidence", 0.0))
             other_items.append(
-                f'<span class="other-pred-item">{html.escape(name)} · {score:.2f}%</span>'
+                f'<div class="other-pred-item"><span>{html.escape(name)}</span><span class="other-pred-score">{score:.2f}%</span></div>'
             )
         others_html = (
-            '<div class="result-section-label">Các kết quả đối chiếu khác</div>'
+            '<div class="result-section-label">Các khả năng liên quan khác</div>'
             f'<div class="other-preds">{"".join(other_items)}</div>'
         )
 
     # 3. Thông tin giải thích
     ds_name = DATASETS.get(dataset_key, {}).get("ten_ngan", dataset_key)
     md_name = "Hội chẩn 3 mô hình (LR + SVC + NB)" if model_key == "ensemble_top3" else MODELS.get(model_key, model_key)
+    meta_badge = f"{ds_name} · {md_name} · {float(inference_ms):.0f} ms"
     explain_html = (
-        f'<div class="explain-text">'
-        f'Bộ dữ liệu <strong>{html.escape(ds_name)}</strong> · '
-        f'Mô hình <strong>{html.escape(md_name)}</strong> · '
-        f'Thời gian xử lý {float(inference_ms):.2f} ms. '
-        f'Điểm dự đoán của mô hình chỉ phản ánh mức độ khớp trong phạm vi bộ dữ liệu, không phải xác suất mắc bệnh thực tế.'
-        f'</div>'
+        '<div class="explain-text">'
+        'Điểm dự đoán chỉ phản ánh mức độ khớp với mẫu học máy trong bộ dữ liệu, không phải xác suất mắc bệnh lâm sàng.'
+        '</div>'
     )
 
     # 4. Khuyến cáo ngắn
@@ -232,10 +279,10 @@ def render_structured_prediction_card(
 
     card_html = "".join([
         '<div class="result-card">',
-        '<div class="result-kicker">KẾT QUẢ ĐỐI CHIẾU</div>',
+        f'<div class="result-header-row"><span class="result-kicker">Kết quả đối chiếu</span><span class="result-meta-pill">{html.escape(meta_badge)}</span></div>',
         '<div class="result-section-label">Triệu chứng nhận diện</div>',
         f'<div class="symptom-chips">{chips_html}</div>',
-        '<div class="result-section-label">Kết quả đối chiếu từ mô hình</div>',
+        '<div class="result-section-label">Kết quả nổi bật từ mô hình</div>',
         top1_html,
         others_html,
         explain_html,
@@ -256,18 +303,17 @@ def render_plain_assistant_message(content: str, timestamp: str = "") -> None:
 
 def focus_chat_input(trigger_id: int = 0) -> None:
     """Tự động cuộn tới tin nhắn cuối cùng và đưa con trỏ vào ô nhập chat khi đang ở tab Tư vấn."""
-    components.html(
+    st.html(
         f"""
         <!-- focus-trigger-{trigger_id} -->
         <script>
         (function() {{
-            const doc = window.parent.document;
             setTimeout(function() {{
-                const anchor = doc.getElementById("chat-end-anchor");
+                const anchor = document.getElementById("chat-end-anchor");
                 if (anchor && anchor.offsetParent !== null) {{
                     anchor.scrollIntoView({{ block: "end", behavior: "auto" }});
                 }}
-                const input = doc.querySelector('[data-testid="stChatInput"] textarea');
+                const input = document.querySelector('[data-testid="stChatInput"] textarea');
                 if (input && input.offsetParent !== null) {{
                     input.focus({{ preventScroll: false }});
                 }}
@@ -275,5 +321,6 @@ def focus_chat_input(trigger_id: int = 0) -> None:
         }})();
         </script>
         """,
-        height=0,
+        width="content",
+        unsafe_allow_javascript=True,
     )

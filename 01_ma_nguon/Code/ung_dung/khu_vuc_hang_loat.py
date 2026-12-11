@@ -60,12 +60,18 @@ def render_khu_vuc_hang_loat(
     """Hiển thị khu vực Dự đoán hàng loạt theo luồng: Nhập -> Xem trước -> Chạy -> Kết quả -> Tải file."""
     ds_name = DATASETS[dataset_key]["ten_ngan"]
     md_name = MODELS[model_key]
-    col_title, col_reset = st.columns([5, 1], vertical_alignment="center")
+    col_title, col_reset = st.columns([4.8, 1.2], vertical_alignment="center")
     with col_title:
         st.subheader("Dự đoán hàng loạt")
     with col_reset:
-        st.button("Làm mới", key="btn_reset_batch", on_click=_reset_batch_inputs,
-                  help="Xóa nội dung nhập, tệp CSV đã chọn và kết quả cũ. Giữ nguyên dataset/model.")
+        st.button(
+            "Làm mới",
+            key="btn_reset_batch",
+            icon=":material/refresh:",
+            width="stretch",
+            on_click=_reset_batch_inputs,
+            help="Xóa nội dung nhập, tệp CSV đã chọn và kết quả cũ. Giữ nguyên dataset/model.",
+        )
     st.write("Đối chiếu nhiều mô tả cùng lúc, xem lại kết quả và tải về để phân tích.")
     st.caption(f"Cấu hình đang chọn: **{ds_name}** · **{md_name}**")
     feature_count = len(bundle.get("feature_cols") or []) if bundle is not None else None
@@ -114,6 +120,7 @@ def render_khu_vuc_hang_loat(
                 data=sample_df.to_csv(index=False).encode("utf-8"),
                 file_name=f"mau_{dataset_key}.csv",
                 mime="text/csv",
+                icon=":material/download:",
             )
 
         upload_generation = st.session_state.get("batch_upload_generation", 0)
@@ -135,7 +142,12 @@ def render_khu_vuc_hang_loat(
     elif df_preview is not None:
         st.markdown("**2. Xem trước dữ liệu đầu vào**")
         st.caption(f"{len(df_preview):,} dòng đầu vào · Hiển thị tối đa 10 dòng đầu tiên.")
-        st.dataframe(df_preview.head(10), width="stretch", hide_index=True)
+        st.dataframe(
+            df_preview.head(10),
+            width="stretch",
+            hide_index=True,
+            alt="Bảng xem trước tối đa 10 dòng dữ liệu đầu vào",
+        )
 
     # Bước 3: Chạy dự đoán
     if bundle is None:
@@ -144,7 +156,12 @@ def render_khu_vuc_hang_loat(
         )
     else:
         can_run = df_preview is not None and input_error is None
-        if st.button("Chạy dự đoán", type="primary", disabled=not can_run):
+        if st.button(
+            "Chạy dự đoán",
+            type="primary",
+            icon=":material/play_arrow:",
+            disabled=not can_run,
+        ):
             try:
                 with st.spinner("Đang xử lý các dòng dữ liệu…"):
                     if input_mode == "Dán nhiều dòng":
@@ -186,7 +203,12 @@ def render_khu_vuc_hang_loat(
                 f"Đã xử lý {len(res_df)} dòng bằng **{res_ds_name} · {res_md_name}**."
             )
 
-        st.dataframe(res_df, width="stretch", hide_index=True)
+        st.dataframe(
+            res_df,
+            width="stretch",
+            hide_index=True,
+            alt="Bảng kết quả dự đoán hàng loạt cho các mô tả triệu chứng",
+        )
 
         col_csv, col_json = st.columns(2)
         with col_csv:
@@ -195,6 +217,7 @@ def render_khu_vuc_hang_loat(
                 data=res_df.to_csv(index=False).encode("utf-8-sig"),
                 file_name=f"ket_qua_{res_ds}_{res_md}.csv",
                 mime="text/csv",
+                icon=":material/download:",
                 width="stretch",
             )
         with col_json:
@@ -203,5 +226,6 @@ def render_khu_vuc_hang_loat(
                 data=res_df.to_json(orient="records", force_ascii=False, indent=2).encode("utf-8"),
                 file_name=f"ket_qua_{res_ds}_{res_md}.json",
                 mime="application/json",
+                icon=":material/download:",
                 width="stretch",
             )

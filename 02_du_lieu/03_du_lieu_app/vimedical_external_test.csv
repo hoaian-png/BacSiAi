@@ -1,0 +1,681 @@
+﻿id,Disease,Question,expected_en,scope
+VM-0001,Bệnh Gout,"Tôi hiện đang có các triệu chứng như đau khớp dữ dội ở ngón chân cái, sưng tấy và nóng đỏ. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0002,Bệnh Gout,"Tôi đang cảm thấy đau âm ỉ ở khớp cổ tay kéo dài vài tuần nay, kèm theo cứng khớp và khó cử động. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0003,Bệnh Gout,"Tôi hay bị đau khớp đột ngột vào ban đêm, đặc biệt là ở khớp gối và khuỷu tay. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0004,Bệnh Gout,Tôi đang có nồng độ acid uric trong máu cao nhưng chưa có triệu chứng gì. Tôi có thể đang bị bệnh gì?,gout,in_scope
+VM-0005,Bệnh Gout,"Tôi bị đau nhức khớp ngón chân cái, sưng to và đỏ, cảm giác nóng rát. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0006,Bệnh Gout,"Tôi đang gặp tình trạng đau khớp vai, hạn chế vận động, đau tăng khi cử động. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0007,Bệnh Gout,"Tôi thấy khớp mắt cá chân sưng, đau, đi lại khó khăn. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0008,Bệnh Gout,"Tôi hay bị đau khớp gối về đêm, kèm theo cứng khớp vào buổi sáng. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0009,Bệnh Gout,"Tôi có các triệu chứng như sưng, nóng, đỏ, đau ở khớp khuỷu tay, cơn đau kéo dài vài ngày. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0010,Bệnh Gout,"Tôi cảm thấy đau nhức ở khớp háng, đi lại khó khăn. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0011,Bệnh Gout,"Tôi bị đau khớp ngón chân cái, kèm theo sốt nhẹ. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0012,Bệnh Gout,"Tôi đang gặp tình trạng sưng đau khớp cổ tay, kèm theo mệt mỏi và chán ăn. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0013,Bệnh Gout,"Tôi thấy khớp gối sưng to, nóng đỏ, đau nhức, không thể co duỗi bình thường. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0014,Bệnh Gout,"Tôi bị đau khớp khuỷu tay dữ dội, cơn đau kéo dài hơn 12 tiếng. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0015,Bệnh Gout,"Tôi có các triệu chứng như đau khớp mắt cá chân, sưng tấy, da vùng khớp đỏ và nóng. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0016,Bệnh Gout,"Tôi đang gặp tình trạng đau nhức khớp háng, khó khăn khi vận động, đặc biệt là khi leo cầu thang. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0017,Bệnh Gout,"Tôi bị đau khớp ngón chân cái, kèm theo cứng khớp vào buổi sáng. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0018,Bệnh Gout,"Tôi đang cảm thấy đau nhức khớp vai, hạn chế vận động, đau tăng khi đưa tay lên cao. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0019,Bệnh Gout,"Tôi thấy khớp gối sưng, đau, đi lại khó khăn, kèm theo sốt nhẹ. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0020,Bệnh Gout,"Tôi hay bị đau khớp khuỷu tay về đêm, kèm theo cứng khớp vào buổi sáng. Tôi có thể đang bị bệnh gì?",gout,in_scope
+VM-0021,Bệnh Thủy Đậu,"Tôi đang bị sốt, mệt mỏi và nổi mẩn ngứa màu đỏ trên da. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0022,Bệnh Thủy Đậu,"Tôi bị đau đầu, chán ăn, nôn ói và nổi hạch sau tai. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0023,Bệnh Thủy Đậu,"Tôi có các mụn nước nhỏ chứa dịch trên da, mọc nhiều ở vùng đầu và thân mình. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0024,Bệnh Thủy Đậu,"Tôi bị ngứa ngáy khắp người và các mụn nước vỡ ra, rỉ dịch. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0025,Bệnh Thủy Đậu,Các mụn nước trên da tôi đóng vảy và để lại sẹo thâm. Tôi có thể đang bị bệnh gì?,chicken pox,in_scope
+VM-0026,Bệnh Thủy Đậu,"Tôi bị đau họng, khó nuốt và nổi ban đỏ trong miệng. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0027,Bệnh Thủy Đậu,"Tôi bị sưng mắt, chảy nước mắt và nổi mụn nước ở mí mắt. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0028,Bệnh Thủy Đậu,"Tôi bị đau nhức xương khớp, mệt mỏi và khó chịu trong người. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0029,Bệnh Thủy Đậu,"Tôi bị ho, sổ mũi và nổi ban đỏ trên da. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0030,Bệnh Thủy Đậu,"Tôi bị sốt cao, co giật và mê sảng. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0031,Bệnh Thủy Đậu,"Tôi bị viêm phổi, khó thở và đau ngực. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0032,Bệnh Thủy Đậu,"Tôi bị viêm não, đau đầu dữ dội và nôn mửa. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0033,Bệnh Thủy Đậu,"Tôi bị viêm màng não, cứng cổ và sốt cao. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0034,Bệnh Thủy Đậu,"Tôi bị nhiễm trùng da, mụn nước có mủ và sưng tấy. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0035,Bệnh Thủy Đậu,"Tôi bị nhiễm trùng huyết, sốt cao và tụt huyết áp. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0036,Bệnh Thủy Đậu,"Tôi bị viêm gan, vàng da và mệt mỏi. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0037,Bệnh Thủy Đậu,"Tôi bị viêm khớp, sưng đau khớp và khó vận động. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0038,Bệnh Thủy Đậu,"Tôi bị xuất huyết dưới da, dễ bị bầm tím. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0039,Bệnh Thủy Đậu,"Tôi bị viêm tai giữa, đau tai và chảy dịch tai. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0040,Bệnh Thủy Đậu,"Tôi bị viêm tinh hoàn, sưng đau tinh hoàn. Tôi có thể đang bị bệnh gì?",chicken pox,in_scope
+VM-0041,Bệnh Trĩ,Tôi hiện đang có các triệu chứng như búi trĩ sa ra ngoài hậu môn khi đi tiêu và sưng đau. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0042,Bệnh Trĩ,Tôi đang cảm thấy ngứa ngáy và khó chịu ở hậu môn. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0043,Bệnh Trĩ,Tôi hay bị chảy máu khi đi đại tiện và thấy búi trĩ sa ra ngoài. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0044,Bệnh Trĩ,"Tôi hiện đang có các triệu chứng như đau rát, ngứa ngáy và chảy máu ở hậu môn. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0045,Bệnh Trĩ,Tôi đang cảm thấy khó chịu khi đi vệ sinh và thấy búi trĩ sa ra ngoài. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0046,Bệnh Trĩ,"Tôi hay bị chảy máu, đau rát và ngứa ngáy ở hậu môn. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0047,Bệnh Trĩ,"Tôi hiện đang có các triệu chứng như búi trĩ sa ra ngoài, chảy máu và đau rát. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0048,Bệnh Trĩ,Tôi đang cảm thấy khó chịu khi đi vệ sinh và bị chảy máu. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0049,Bệnh Trĩ,"Tôi hay bị ngứa ngáy, đau rát và thấy búi trĩ sa ra ngoài. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0050,Bệnh Trĩ,"Tôi hiện đang có các triệu chứng như chảy máu, đau rát và khó chịu khi đi vệ sinh. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0051,Bệnh Trĩ,Tôi đang cảm thấy búi trĩ sa ra ngoài và bị ngứa ngáy. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0052,Bệnh Trĩ,"Tôi hay bị chảy máu, đau rát và khó chịu khi đi vệ sinh. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0053,Bệnh Trĩ,"Tôi hiện đang có các triệu chứng như ngứa ngáy, búi trĩ sa ra ngoài và chảy máu. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0054,Bệnh Trĩ,Tôi đang cảm thấy khó chịu khi đi vệ sinh và bị đau rát. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0055,Bệnh Trĩ,"Tôi hay bị chảy máu, ngứa ngáy và búi trĩ sa ra ngoài. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0056,Bệnh Trĩ,"Tôi hiện đang có các triệu chứng như đau rát, khó chịu khi đi vệ sinh và chảy máu. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0057,Bệnh Trĩ,Tôi đang cảm thấy búi trĩ sa ra ngoài và bị đau rát. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0058,Bệnh Trĩ,"Tôi hay bị chảy máu, ngứa ngáy và khó chịu khi đi vệ sinh. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0059,Bệnh Trĩ,"Tôi hiện đang có các triệu chứng như ngứa ngáy, búi trĩ sa ra ngoài và đau rát. Tôi có thể đang bị bệnh gì?",dimorphic hemorrhoids,in_scope
+VM-0060,Bệnh Trĩ,Tôi đang cảm thấy khó chịu khi đi vệ sinh và bị chảy máu. Tôi có thể đang bị bệnh gì?,dimorphic hemorrhoids,in_scope
+VM-0061,Bệnh Viêm Tụy Cấp,Tôi hiện đang có các triệu chứng như đau bụng trên và lan ra sau lưng. Tôi có thể đang bị bệnh gì?,acute pancreatitis,in_scope
+VM-0062,Bệnh Viêm Tụy Cấp,"Tôi đang cảm thấy buồn nôn, nôn mửa và chướng bụng. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0063,Bệnh Viêm Tụy Cấp,"Tôi hay bị sốt, mạch nhanh và ăn uống kém. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0064,Bệnh Viêm Tụy Cấp,Tôi đang bị đau bụng dữ dội và lan lên vai. Tôi có thể đang bị bệnh gì?,acute pancreatitis,in_scope
+VM-0065,Bệnh Viêm Tụy Cấp,Tôi cảm thấy đau bụng quặn từng cơn và buồn nôn. Tôi có thể đang bị bệnh gì?,acute pancreatitis,in_scope
+VM-0066,Bệnh Viêm Tụy Cấp,"Tôi bị sốt cao, rét run và đau bụng. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0067,Bệnh Viêm Tụy Cấp,Tôi bị nôn mửa liên tục và không thể ăn uống. Tôi có thể đang bị bệnh gì?,acute pancreatitis,in_scope
+VM-0068,Bệnh Viêm Tụy Cấp,Tôi bị đau bụng dữ dội sau khi ăn uống nhiều dầu mỡ. Tôi có thể đang bị bệnh gì?,acute pancreatitis,in_scope
+VM-0069,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, vàng da và sụt cân. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0070,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, khó thở và tim đập nhanh. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0071,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, tiêu chảy và phân có mỡ. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0072,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, buồn nôn và nôn ra máu. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0073,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, sốt và sưng đau khớp. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0074,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, khó tiêu và ợ chua. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0075,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, táo bón và chướng bụng. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0076,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, buồn nôn và đi tiểu ít. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0077,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, mệt mỏi và da xanh xao. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0078,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, sốt và nổi mẩn đỏ trên da. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0079,Bệnh Viêm Tụy Cấp,"Tôi bị đau bụng, sưng phù chân và khó thở. Tôi có thể đang bị bệnh gì?",acute pancreatitis,in_scope
+VM-0080,Bệnh Viêm Tụy Cấp,Tôi bị đau bụng dữ dội và ngất xỉu. Tôi có thể đang bị bệnh gì?,acute pancreatitis,in_scope
+VM-0081,Hen Suyễn,"Tôi hiện đang có các triệu chứng như ho khan, khó thở, đặc biệt là vào ban đêm hoặc khi thời tiết thay đổi. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0082,Hen Suyễn,"Tôi hay thở khò khè, tức ngực và cảm thấy khó thở khi vận động mạnh. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0083,Hen Suyễn,"Tôi đang cảm thấy khó thở, ho dai dẳng về đêm và hay bị cảm lạnh. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0084,Hen Suyễn,"Tôi hay bị hắt hơi, sổ mũi, tức ngực và khó thở. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0085,Hen Suyễn,"Tôi thường xuyên bị ho, khó thở và phải dùng thuốc cắt cơn. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0086,Hen Suyễn,"Tôi hiện đang có các triệu chứng như ho có đờm, khó thở tăng dần và phải ngồi chống tay để thở. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0087,Hen Suyễn,"Tôi đang cảm thấy khó thở, tức ngực và ho ra đờm đặc quánh sau khi hết cơn khó thở. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0088,Hen Suyễn,"Tôi hay bị khó thở, tức ngực và ho khi tiếp xúc với bụi bẩn hoặc lông thú cưng. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0089,Hen Suyễn,"Tôi hiện đang có các triệu chứng như thở khò khè, ho và khó thở, đặc biệt là khi tập thể dục. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0090,Hen Suyễn,"Tôi đang cảm thấy khó thở, nặng ngực và hay bị ho về đêm. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0091,Hen Suyễn,"Tôi hay bị khó thở khi ngủ, kèm theo ho và thở khò khè. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0092,Hen Suyễn,"Tôi hiện đang có các triệu chứng như ho, thở khò khè và khó thở nặng hơn khi bị cảm lạnh. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0093,Hen Suyễn,"Tôi đang cảm thấy khó thở, tức ngực và phải sử dụng thuốc cắt cơn thường xuyên hơn. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0094,Hen Suyễn,"Tôi hay bị ho, khò khè và khó thở khi làm việc trong môi trường có nhiều hóa chất. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0095,Hen Suyễn,"Tôi hiện đang có các triệu chứng như khó thở, tức ngực khi tiếp xúc với phấn hoa. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0096,Hen Suyễn,"Tôi đang cảm thấy khó thở và ho nhiều hơn, các triệu chứng xuất hiện thường xuyên và khó chịu hơn. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0097,Hen Suyễn,"Tôi hay bị khó thở, phải sử dụng máy đo lưu lượng đỉnh để kiểm tra chức năng phổi. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0098,Hen Suyễn,"Tôi hiện đang có các triệu chứng như ho, khò khè và khó thở, đặc biệt là khi thời tiết lạnh và khô. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0099,Hen Suyễn,"Tôi đang cảm thấy khó thở, tức ngực và ho sau khi tiếp xúc với bào tử nấm mốc. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0100,Hen Suyễn,"Tôi hay bị khó thở, tức ngực và ho do dị ứng với chất thải của gián. Tôi có thể đang bị bệnh gì?",bronchial asthma,in_scope
+VM-0101,Hạ Đường Huyết,"Tôi hiện đang cảm thấy tim đập nhanh, đổ mồ hôi, lo lắng và run rẩy. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0102,Hạ Đường Huyết,"Tôi đang cảm thấy chóng mặt, hoa mắt, da xanh xao và buồn nôn. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0103,Hạ Đường Huyết,"Tôi hay bị đói đột ngột, run tay chân và khó tập trung. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0104,Hạ Đường Huyết,"Tôi hiện đang cảm thấy mệt mỏi, yếu ớt và muốn ngủ li bì. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0105,Hạ Đường Huyết,"Tôi đang cảm thấy tê bì môi, lưỡi và má, kèm theo cảm giác lo lắng. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0106,Hạ Đường Huyết,"Tôi hay bị đổ mồ hôi lạnh, da tái nhợt và khó thở. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0107,Hạ Đường Huyết,"Tôi hiện đang cảm thấy nhức đầu, chóng mặt và nhìn mờ. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0108,Hạ Đường Huyết,"Tôi đang cảm thấy bối rối, nói năng lắp bắp và khó khăn khi suy nghĩ. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0109,Hạ Đường Huyết,"Tôi hay bị co giật, ngất xỉu và mất ý thức. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0110,Hạ Đường Huyết,"Tôi hiện đang cảm thấy tim đập mạnh, hồi hộp và lo lắng, kèm theo cảm giác đói cồn cào. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0111,Hạ Đường Huyết,"Tôi đang cảm thấy run rẩy, yếu ớt và khó khăn khi đi lại. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0112,Hạ Đường Huyết,"Tôi hay bị đổ mồ hôi, da lạnh và cảm giác ngứa ran khắp cơ thể. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0113,Hạ Đường Huyết,"Tôi hiện đang cảm thấy khó chịu, cáu gắt và dễ nổi nóng. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0114,Hạ Đường Huyết,"Tôi đang cảm thấy buồn nôn, nôn và đau bụng. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0115,Hạ Đường Huyết,"Tôi hay bị hạ đường huyết vào ban đêm, khi ngủ dậy cảm thấy mệt mỏi và kiệt sức. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0116,Hạ Đường Huyết,Tôi hiện đang cảm thấy hạ đường huyết nhưng không có bất kỳ triệu chứng nào. Tôi có thể đang bị bệnh gì?,hypoglycemia,in_scope
+VM-0117,Hạ Đường Huyết,Tôi đang cảm thấy hạ đường huyết sau khi tập thể dục hoặc vận động mạnh. Tôi có thể đang bị bệnh gì?,hypoglycemia,in_scope
+VM-0118,Hạ Đường Huyết,Tôi hay bị hạ đường huyết sau khi uống rượu bia hoặc sử dụng chất kích thích. Tôi có thể đang bị bệnh gì?,hypoglycemia,in_scope
+VM-0119,Hạ Đường Huyết,Tôi hiện đang cảm thấy hạ đường huyết sau khi tiêm insulin hoặc sử dụng thuốc trị đái tháo đường. Tôi có thể đang bị bệnh gì?,hypoglycemia,in_scope
+VM-0120,Hạ Đường Huyết,"Tôi đang cảm thấy hạ đường huyết kéo dài, dẫn đến hôn mê và nguy hiểm đến tính mạng. Tôi có thể đang bị bệnh gì?",hypoglycemia,in_scope
+VM-0121,Mụn Trứng Cá,Tôi hiện đang có các triệu chứng như mụn đầu trắng và mụn đầu đen trên mặt. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0122,Mụn Trứng Cá,"Tôi đang cảm thấy xuất hiện các nốt mụn nhỏ màu đỏ, mềm (sẩn) ở trán. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0123,Mụn Trứng Cá,Tôi hay bị mụn nhọt (mụn mủ) ở ngực và lưng. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0124,Mụn Trứng Cá,"Tôi có các cục u lớn, rắn, gây đau dưới da (nốt sần) ở mặt. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0125,Mụn Trứng Cá,"Tôi hiện đang có triệu chứng đau, có mủ dưới da (tổn thương dạng nang) ở lưng. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0126,Mụn Trứng Cá,Tôi đang cảm thấy xuất hiện mụn đầu trắng và mụn đầu đen ở vai. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0127,Mụn Trứng Cá,"Tôi hay bị các nốt mụn nhỏ màu đỏ, mềm (sẩn) ở ngực. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0128,Mụn Trứng Cá,Tôi có mụn nhọt (mụn mủ) ở mặt và trán. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0129,Mụn Trứng Cá,"Tôi hiện đang có triệu chứng các cục u lớn, rắn, gây đau dưới da (nốt sần) ở lưng. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0130,Mụn Trứng Cá,"Tôi đang cảm thấy xuất hiện đau, có mủ dưới da (tổn thương dạng nang) ở mặt. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0131,Mụn Trứng Cá,Tôi hay bị mụn đầu trắng và mụn đầu đen ở ngực và vai. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0132,Mụn Trứng Cá,"Tôi có các nốt mụn nhỏ màu đỏ, mềm (sẩn) ở lưng và trán. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0133,Mụn Trứng Cá,Tôi hiện đang có triệu chứng mụn nhọt (mụn mủ) ở vai và ngực. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0134,Mụn Trứng Cá,"Tôi đang cảm thấy xuất hiện các cục u lớn, rắn, gây đau dưới da (nốt sần) ở trán. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0135,Mụn Trứng Cá,"Tôi hay bị đau, có mủ dưới da (tổn thương dạng nang) ở ngực và lưng. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0136,Mụn Trứng Cá,Tôi có mụn đầu trắng và mụn đầu đen ở mặt và lưng. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0137,Mụn Trứng Cá,"Tôi hiện đang có triệu chứng các nốt mụn nhỏ màu đỏ, mềm (sẩn) ở vai và ngực. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0138,Mụn Trứng Cá,Tôi đang cảm thấy xuất hiện mụn nhọt (mụn mủ) ở trán và lưng. Tôi có thể đang bị bệnh gì?,acne,in_scope
+VM-0139,Mụn Trứng Cá,"Tôi hay bị các cục u lớn, rắn, gây đau dưới da (nốt sần) ở ngực và vai. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0140,Mụn Trứng Cá,"Tôi có đau, có mủ dưới da (tổn thương dạng nang) ở mặt và trán. Tôi có thể đang bị bệnh gì?",acne,in_scope
+VM-0141,Ngưng Thở Khi Ngủ,"Tôi hiện đang có các triệu chứng như ngủ ngày quá nhiều, ngáy to và thường xuyên thức giấc giữa đêm. Tôi có thể đang bị bệnh gì?",obstructive sleep apnea (osa),in_scope
+VM-0142,Ngưng Thở Khi Ngủ,"Tôi đang cảm thấy mệt mỏi, uể oải vào buổi sáng và hay bị nhức đầu. Tôi có thể đang bị bệnh gì?",obstructive sleep apnea (osa),in_scope
+VM-0143,Ngưng Thở Khi Ngủ,Tôi hay bị khô miệng khi thức dậy và giảm tập trung trong ngày. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0144,Ngưng Thở Khi Ngủ,Tôi thường xuyên tiểu đêm và ngủ không yên giấc. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0145,Ngưng Thở Khi Ngủ,Tôi đang cảm thấy khó thở đột ngột vào ban đêm và hay bị đau ngực. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0146,Ngưng Thở Khi Ngủ,Tôi hay bị nhức đầu buổi sáng và khó tập trung. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0147,Ngưng Thở Khi Ngủ,"Tôi thở chậm lại, tăng tốc và tạm dừng trong khi ngủ. Tôi có thể đang bị bệnh gì?",obstructive sleep apnea (osa),in_scope
+VM-0148,Ngưng Thở Khi Ngủ,Tôi ngủ ngày quá nhiều và thức giấc vào ban đêm. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0149,Ngưng Thở Khi Ngủ,Người ngủ cùng giường nói rằng tôi hay ngừng thở khi ngủ. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0150,Ngưng Thở Khi Ngủ,Tôi ngáy to và thường bị giật mình thức giấc. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0151,Ngưng Thở Khi Ngủ,Tôi buồn ngủ vào ban ngày và hay bị nhức đầu buổi sáng. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0152,Ngưng Thở Khi Ngủ,Tôi tăng cân không rõ nguyên nhân và mệt mỏi vào buổi sáng. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0153,Ngưng Thở Khi Ngủ,Tôi hay bị tỉnh giấc giữa đêm và khó tập trung vào ban ngày. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0154,Ngưng Thở Khi Ngủ,Tôi ngáy to và có tiếng thở hổn hển khi ngủ. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0155,Ngưng Thở Khi Ngủ,Tôi thường xuyên thức giấc giữa đêm và cảm thấy khó thở. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0156,Ngưng Thở Khi Ngủ,Tôi ngáy to và có cảm giác nghẹt thở khi ngủ. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0157,Ngưng Thở Khi Ngủ,"Buổi sáng thức dậy, tôi cảm thấy khô miệng và đau đầu. Tôi có thể đang bị bệnh gì?",obstructive sleep apnea (osa),in_scope
+VM-0158,Ngưng Thở Khi Ngủ,Tôi khó tập trung vào ban ngày và hay buồn ngủ. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0159,Ngưng Thở Khi Ngủ,Tôi thường xuyên thức giấc giữa đêm và cảm thấy mệt mỏi vào ban ngày. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0160,Ngưng Thở Khi Ngủ,Tôi ngủ không sâu giấc và hay mơ thấy ác mộng. Tôi có thể đang bị bệnh gì?,obstructive sleep apnea (osa),in_scope
+VM-0161,Nhiễm Khuẩn Đường Tiết Niệu,Tôi hiện đang có các triệu chứng như nóng rát khi đi tiểu và tăng tần suất đi tiểu mà không tiểu được nhiều. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0162,Nhiễm Khuẩn Đường Tiết Niệu,Tôi đang cảm thấy đau vùng chậu và nước tiểu có màu như nước trà đặc. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0163,Nhiễm Khuẩn Đường Tiết Niệu,"Tôi hay tiểu buốt, tiểu gắt và nước tiểu có mùi khó chịu. Tôi có thể đang bị bệnh gì?",urinary tract infection,in_scope
+VM-0164,Nhiễm Khuẩn Đường Tiết Niệu,Tôi hiện đang có các triệu chứng như đau trực tràng và nước tiểu có máu. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0165,Nhiễm Khuẩn Đường Tiết Niệu,"Tôi đang cảm thấy ớn lạnh, sốt và đau ở phần lưng trên và hai bên. Tôi có thể đang bị bệnh gì?",urinary tract infection,in_scope
+VM-0166,Nhiễm Khuẩn Đường Tiết Niệu,"Tôi hay buồn nôn, nôn mửa và nước tiểu đục. Tôi có thể đang bị bệnh gì?",urinary tract infection,in_scope
+VM-0167,Nhiễm Khuẩn Đường Tiết Niệu,"Tôi hiện đang có các triệu chứng như sốt cao rét run, kèm theo đau đầu và mệt mỏi. Tôi có thể đang bị bệnh gì?",urinary tract infection,in_scope
+VM-0168,Nhiễm Khuẩn Đường Tiết Niệu,Tôi đang cảm thấy đau vùng hông và có cơn đau quặn thận. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0169,Nhiễm Khuẩn Đường Tiết Niệu,"Tôi hay tiểu buốt, tiểu gắt, tiểu có mủ và sốt cao. Tôi có thể đang bị bệnh gì?",urinary tract infection,in_scope
+VM-0170,Nhiễm Khuẩn Đường Tiết Niệu,Tôi hiện đang có các triệu chứng như mắc tiểu thường xuyên nhưng mỗi lần tiểu lại ít và nóng rát khi tiểu. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0171,Nhiễm Khuẩn Đường Tiết Niệu,Tôi đang cảm thấy vùng chậu đau và sốt nhẹ. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0172,Nhiễm Khuẩn Đường Tiết Niệu,Tôi hay nước tiểu có thể có máu và mùi khó chịu. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0173,Nhiễm Khuẩn Đường Tiết Niệu,"Tôi hiện đang có các triệu chứng như tiểu khó, tiểu gấp, đi tiểu thường xuyên. Tôi có thể đang bị bệnh gì?",urinary tract infection,in_scope
+VM-0174,Nhiễm Khuẩn Đường Tiết Niệu,Tôi đang cảm thấy sốt hay ớn lạnh. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0175,Nhiễm Khuẩn Đường Tiết Niệu,Tôi hay đau khi quan hệ tình dục và dịch tiết âm đạo bất thường. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0176,Nhiễm Khuẩn Đường Tiết Niệu,Tôi hiện đang có các triệu chứng như cảm giác nóng rát khi đi tiểu. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0177,Nhiễm Khuẩn Đường Tiết Niệu,Tôi đang cảm thấy đau khi xuất tinh hay nổi hạch ở bẹn. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0178,Nhiễm Khuẩn Đường Tiết Niệu,Tôi hay xuất hiện máu hoặc tinh dịch trong nước tiểu. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0179,Nhiễm Khuẩn Đường Tiết Niệu,Con gái tôi 5 tuổi hay kêu đau bụng và tiểu buốt. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0180,Nhiễm Khuẩn Đường Tiết Niệu,Con trai tôi 4 tuổi thường xuyên đi tiểu và sốt nhẹ. Tôi có thể đang bị bệnh gì?,urinary tract infection,in_scope
+VM-0181,Rối Loạn Lo Âu,Tôi hay cảm thấy lo lắng và sợ hãi quá mức. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0182,Rối Loạn Lo Âu,Tôi đang gặp khó khăn trong việc kiểm soát nỗi sợ hãi của mình. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0183,Rối Loạn Lo Âu,Tôi bị hoảng loạn và cảm thấy không an toàn. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0184,Rối Loạn Lo Âu,Tôi bị khó ngủ và hay gặp ác mộng. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0185,Rối Loạn Lo Âu,Tôi không thể giữ bình tĩnh và hay lo lắng về mọi thứ. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0186,Rối Loạn Lo Âu,"Tôi bị đổ mồ hôi, chóng mặt và khó thở. Tôi có thể đang bị bệnh gì?",anxiety,in_scope
+VM-0187,Rối Loạn Lo Âu,Tôi có những suy nghĩ ám ảnh và lặp đi lặp lại. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0188,Rối Loạn Lo Âu,Tôi thực hiện các hành vi nghi thức một cách quá mức. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0189,Rối Loạn Lo Âu,Tôi bị đau dạ dày và buồn nôn. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0190,Rối Loạn Lo Âu,Tôi bị đau đầu và căng cơ. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0191,Rối Loạn Lo Âu,Tôi bị mệt mỏi và thiếu năng lượng. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0192,Rối Loạn Lo Âu,Tôi bị khó tập trung và hay quên. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0193,Rối Loạn Lo Âu,Tôi bị cáu kỉnh và dễ nổi nóng. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0194,Rối Loạn Lo Âu,Tôi tránh né các tình huống xã hội. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0195,Rối Loạn Lo Âu,Tôi sợ ở một mình hoặc ở nơi đông người. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0196,Rối Loạn Lo Âu,Tôi lo lắng về sức khỏe của mình và sợ bị bệnh. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0197,Rối Loạn Lo Âu,Tôi lo lắng về tương lai và những điều không chắc chắn. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0198,Rối Loạn Lo Âu,Tôi có cảm giác như sắp chết hoặc phát điên. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0199,Rối Loạn Lo Âu,Tôi sử dụng rượu bia hoặc thuốc lá để giảm bớt lo lắng. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0200,Rối Loạn Lo Âu,Tôi bị trầm cảm. Tôi có thể đang bị bệnh gì?,anxiety,in_scope
+VM-0201,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hiện đang có các triệu chứng như phù chân và bụng to. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0202,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi đang cảm thấy đau bụng và buồn nôn. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0203,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hay bị ngứa ngáy khắp người. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0204,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hiện đang có các triệu chứng như phân có máu. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0205,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi đang cảm thấy lú lẫn và mất phương hướng. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0206,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hay bị run tay chân. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0207,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hiện đang có các triệu chứng như khó thở. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0208,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi đang cảm thấy tức ngực. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0209,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hay bị giảm ham muốn tình dục. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0210,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hiện đang có các triệu chứng như rối loạn cương dương. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0211,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi đang cảm thấy đau nhức bắp chân. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0212,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hay bị chuột rút về đêm. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0213,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hiện đang có các triệu chứng như phù chân về chiều. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0214,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi đang cảm thấy nặng chân. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0215,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hay bị nổi gân xanh ở chân. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0216,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hiện đang có các triệu chứng như ngứa ran ở chân. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0217,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi đang cảm thấy tê bì chân. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0218,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hay bị vết loét ở chân lâu lành. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0219,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi hiện đang có các triệu chứng như da chân khô và bong tróc. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0220,Suy Giãn Tĩnh Mạch Chi Dưới,Tôi đang cảm thấy da chân sạm màu. Tôi có thể đang bị bệnh gì?,varicose veins,in_scope
+VM-0221,Sốt Rét,"Tôi hiện đang có các triệu chứng như sốt, ớn lạnh, đau đầu và đau bụng. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0222,Sốt Rét,"Tôi đang cảm thấy mệt mỏi và thở nhanh, nhịp tim nhanh. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0223,Sốt Rét,Tôi hay bị ho và đau cơ khớp. Tôi có thể đang bị bệnh gì?,malaria,in_scope
+VM-0224,Sốt Rét,"Tôi hiện đang có các triệu chứng như tiêu chảy và phình to lách, gan to. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0225,Sốt Rét,"Tôi đang cảm thấy xanh xao và suy nhược, thiếu máu. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0226,Sốt Rét,Tôi hay bị sốt cao liên tục và rối loạn ý thức. Tôi có thể đang bị bệnh gì?,malaria,in_scope
+VM-0227,Sốt Rét,"Tôi hiện đang có các triệu chứng như nói lẩm bẩm, ngủ li bì và nhìn lờ đờ. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0228,Sốt Rét,Tôi đang cảm thấy da tái xanh và đau đầu dữ dội. Tôi có thể đang bị bệnh gì?,malaria,in_scope
+VM-0229,Sốt Rét,"Tôi hay bị suy thận, phù phổi cấp, hạ đường huyết và sốc. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0230,Sốt Rét,"Tôi hiện đang có các triệu chứng như xuất huyết, co giật toàn thân và vàng da. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0231,Sốt Rét,Tôi đang cảm thấy sốt cao và đau lưng. Tôi có thể đang bị bệnh gì?,malaria,in_scope
+VM-0232,Sốt Rét,Tôi hay bị nôn dịch màu vàng và vàng da. Tôi có thể đang bị bệnh gì?,malaria,in_scope
+VM-0233,Sốt Rét,Tôi hiện đang có các triệu chứng như trụy tim mạch và tiểu ra máu. Tôi có thể đang bị bệnh gì?,malaria,in_scope
+VM-0234,Sốt Rét,"Tôi đang cảm thấy lạnh, da tái xanh và đau đầu. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0235,Sốt Rét,"Tôi hay bị khó thở, tím tái và khạc ra bọt màu hồng. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0236,Sốt Rét,"Tôi hiện đang có các triệu chứng như vàng mắt vàng da và phân, nước tiểu màu vàng. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0237,Sốt Rét,"Tôi đang cảm thấy buồn nôn, nôn và hôn mê. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0238,Sốt Rét,"Tôi hay bị đau bụng, nôn, tiêu chảy cấp và hạ thân nhiệt. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0239,Sốt Rét,"Tôi hiện đang có các triệu chứng như sốt rét và co giật, hôn mê. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0240,Sốt Rét,"Tôi đang cảm thấy khó thở và suy thận, suy gan. Tôi có thể đang bị bệnh gì?",malaria,in_scope
+VM-0241,Sốt Xuất Huyết,"Tôi hiện đang có các triệu chứng như sốt cao, đau đầu, đau nhức cơ thể và mệt mỏi. Tôi có thể đang bị bệnh gì?",dengue,in_scope
+VM-0242,Sốt Xuất Huyết,Tôi đang cảm thấy đau họng và tiêu chảy. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0243,Sốt Xuất Huyết,Tôi hay bị chảy máu chân răng và chảy máu cam. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0244,Sốt Xuất Huyết,Tôi hiện đang có các triệu chứng như phát ban và đau nhức hai hốc mắt. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0245,Sốt Xuất Huyết,Tôi đang cảm thấy chán ăn và buồn nôn. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0246,Sốt Xuất Huyết,Tôi hay bị sốt cao đột ngột và uống thuốc hạ sốt không giảm. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0247,Sốt Xuất Huyết,Tôi hiện đang có các triệu chứng như xuất hiện các chấm xuất huyết ngoài da. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0248,Sốt Xuất Huyết,Tôi đang cảm thấy đau bụng và chân tay lạnh. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0249,Sốt Xuất Huyết,Tôi hay bị nôn ra máu và choáng váng. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0250,Sốt Xuất Huyết,Tôi hiện đang có các triệu chứng như đau ngực và khó thở. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0251,Sốt Xuất Huyết,Tôi đang cảm thấy chướng bụng và bụng to nhanh. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0252,Sốt Xuất Huyết,Tôi hay bị đau tức vùng dưới sườn. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0253,Sốt Xuất Huyết,Tôi hiện đang có các triệu chứng như vật vã và li bì. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0254,Sốt Xuất Huyết,Tôi đang cảm thấy da lạnh và tiểu ít. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0255,Sốt Xuất Huyết,Tôi hay ho ra máu và rong kinh. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0256,Sốt Xuất Huyết,"Tôi hiện đang có các triệu chứng như sốt cao, tim thai đập nhanh và giảm tiểu cầu. Tôi có thể đang bị bệnh gì?",dengue,in_scope
+VM-0257,Sốt Xuất Huyết,Tôi đang cảm thấy mệt mỏi và xuất huyết dưới da. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0258,Sốt Xuất Huyết,Tôi hay bị đau đầu dữ dội và mất ngủ. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0259,Sốt Xuất Huyết,Tôi hiện đang có các triệu chứng như nôn mửa và tiêu chảy. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0260,Sốt Xuất Huyết,Tôi đang cảm thấy vàng da và hôn mê. Tôi có thể đang bị bệnh gì?,dengue,in_scope
+VM-0261,Trào Ngược Dạ Dày Thực Quản,"Tôi hiện đang có các triệu ợ nóng, ợ chua, ợ hơi. Tôi có thể đang bị bệnh gì?",gastroesophageal reflux disease,in_scope
+VM-0262,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy đau tức ngực và buồn nôn. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0263,Trào Ngược Dạ Dày Thực Quản,Tôi hay bị ợ chua vào ban đêm. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0264,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy khó nuốt và có cảm giác vướng nghẹn ở cổ. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0265,Trào Ngược Dạ Dày Thực Quản,"Tôi hay bị đau họng, ho khan và khàn tiếng. Tôi có thể đang bị bệnh gì?",gastroesophageal reflux disease,in_scope
+VM-0266,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy lo lắng vì có thể bị trào ngược dạ dày thực quản. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0267,Trào Ngược Dạ Dày Thực Quản,"Tôi hay bị thừa cân, béo phì và ợ chua. Tôi có thể đang bị bệnh gì?",gastroesophageal reflux disease,in_scope
+VM-0268,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy khó chịu vì bị trào ngược dạ dày khi mang thai. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0269,Trào Ngược Dạ Dày Thực Quản,Tôi hay bị trào ngược dạ dày sau khi sử dụng thuốc. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0270,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy lo lắng vì trào ngược dạ dày có thể gây ra nhiều biến chứng. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0271,Trào Ngược Dạ Dày Thực Quản,Tôi hay bị ợ chua sau khi uống rượu bia. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0272,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy khó chịu vì trào ngược dạ dày sau khi ăn đồ chua. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0273,Trào Ngược Dạ Dày Thực Quản,Tôi hay bị ợ chua sau khi ăn đồ dầu mỡ. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0274,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy khó chịu vì trào ngược dạ dày do căng thẳng. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0275,Trào Ngược Dạ Dày Thực Quản,Tôi hay bị ợ chua và lo lắng về nguy cơ viêm thực quản. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0276,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy lo lắng vì trào ngược dạ dày có thể gây hẹp thực quản. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0277,Trào Ngược Dạ Dày Thực Quản,Tôi hay bị ợ chua và lo lắng về nguy cơ ung thư thực quản. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0278,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy khó chịu vì bị hôi miệng do trào ngược dạ dày. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0279,Trào Ngược Dạ Dày Thực Quản,Tôi hay bị ợ chua về đêm và khó ngủ. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0280,Trào Ngược Dạ Dày Thực Quản,Tôi đang cảm thấy khó chịu vì trào ngược dạ dày ảnh hưởng đến chất lượng cuộc sống. Tôi có thể đang bị bệnh gì?,gastroesophageal reflux disease,in_scope
+VM-0281,Trầm Cảm,Tôi hay đau nhức không rõ nguyên nhân. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0282,Trầm Cảm,Tôi hay mất tập trung và hiệu quả công việc giảm sút. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0283,Trầm Cảm,"Tôi bị rối loạn giấc ngủ, ngủ quá nhiều hoặc quá ít. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0284,Trầm Cảm,Cảm giác thèm ăn và cân nặng của tôi thay đổi đáng kể. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0285,Trầm Cảm,"Tôi dễ cáu kỉnh, kích động và ủ rũ với những điều nhỏ nhặt. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0286,Trầm Cảm,"Tôi cảm thấy mệt mỏi, mất sức và giảm ham muốn tình dục. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0287,Trầm Cảm,"Tôi cảm thấy vô dụng, vô giá trị và hay tự trách bản thân. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0288,Trầm Cảm,Tôi hay nghĩ đến cái chết và có ý định tự tử. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0289,Trầm Cảm,Tôi gặp khó khăn trong việc giao tiếp và các mối quan hệ xã hội. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0290,Trầm Cảm,Tôi tự làm đau bản thân và mong muốn làm hại người khác. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0291,Trầm Cảm,"Tôi trải qua biến cố lớn trong cuộc đời và cảm thấy chán nản, tuyệt vọng. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0292,Trầm Cảm,Tôi lạm dụng rượu bia và chất kích thích. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0293,Trầm Cảm,Tôi gặp áp lực công việc và gia đình kéo dài. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0294,Trầm Cảm,Tôi bị tổn thương cơ thể sau tai nạn. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0295,Trầm Cảm,Tôi thiếu các mối quan hệ hỗ trợ và gặp khó khăn về kinh tế. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0296,Trầm Cảm,"Tôi là phụ nữ sau sinh và cảm thấy lo lắng, thiếu ngủ, cáu gắt. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0297,Trầm Cảm,"Tôi là học sinh, sinh viên và cảm thấy áp lực học tập quá lớn. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0298,Trầm Cảm,Tôi mắc bệnh ung thư hoặc bệnh truyền nhiễm nguy hiểm. Tôi có thể đang bị bệnh gì?,depression,in_scope
+VM-0299,Trầm Cảm,"Tôi cảm thấy buồn bã, mất hứng thú với cuộc sống trong thời gian dài. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0300,Trầm Cảm,"Tôi có tiền sử mắc bệnh não như viêm não, u não. Tôi có thể đang bị bệnh gì?",depression,in_scope
+VM-0301,Táo Bón,"Tôi hiện đang có các triệu chứng như khó đi đại tiện, phân cứng và đau rát hậu môn. Tôi có thể đang bị bệnh gì?",chronic constipation,in_scope
+VM-0302,Táo Bón,"Tôi đang cảm thấy chướng bụng, đầy hơi và buồn nôn. Tôi có thể đang bị bệnh gì?",chronic constipation,in_scope
+VM-0303,Táo Bón,Tôi hay bị táo bón và phân có lẫn máu. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0304,Táo Bón,"Tôi ăn ít rau xanh, trái cây và uống ít nước. Tôi có thể đang bị bệnh gì?",chronic constipation,in_scope
+VM-0305,Táo Bón,Tôi lười vận động và thường xuyên nhịn đi đại tiện. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0306,Táo Bón,Tôi đang mang thai và bị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0307,Táo Bón,Con tôi uống sữa bột và bị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0308,Táo Bón,Tôi bị bệnh trĩ và thường xuyên bị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0309,Táo Bón,Tôi bị nứt hậu môn và thường xuyên bị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0310,Táo Bón,Tôi bị táo bón kéo dài 2 tuần không khỏi. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0311,Táo Bón,Tôi muốn tìm hiểu về các dấu hiệu của táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0312,Táo Bón,Tôi muốn tìm hiểu về cách điều trị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0313,Táo Bón,Tôi muốn tìm một cơ sở y tế uy tín để điều trị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0314,Táo Bón,Tôi muốn được tư vấn về các vấn đề sức khỏe liên quan đến táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0315,Táo Bón,Tôi muốn tìm hiểu về cách phòng ngừa táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0316,Táo Bón,Tôi muốn tìm hiểu về các loại thuốc nhuận tràng. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0317,Táo Bón,Tôi muốn tìm hiểu về cách thụt hậu môn an toàn. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0318,Táo Bón,Tôi lo lắng về nguy cơ biến chứng của táo bón kéo dài. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0319,Táo Bón,Tôi muốn tìm hiểu về chế độ ăn uống phù hợp cho người bị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0320,Táo Bón,Tôi muốn tìm hiểu về các bài tập vận động phù hợp cho người bị táo bón. Tôi có thể đang bị bệnh gì?,chronic constipation,in_scope
+VM-0321,Tăng Huyết Áp,"Tôi hiện đang có các triệu chứng như nhức đầu, mỏi gáy, chóng mặt. Tôi có thể đang bị bệnh gì?",hypertension,in_scope
+VM-0322,Tăng Huyết Áp,"Tôi đang cảm thấy nóng phừng mặt, khó thở. Tôi có thể đang bị bệnh gì?",hypertension,in_scope
+VM-0323,Tăng Huyết Áp,Tôi hay bị chảy máu cam. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0324,Tăng Huyết Áp,Tôi bị nhồi máu cơ tim. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0325,Tăng Huyết Áp,Tôi bị đột quỵ. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0326,Tăng Huyết Áp,Tôi bị suy thận mạn. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0327,Tăng Huyết Áp,"Tôi bị mờ mắt, nhìn không rõ. Tôi có thể đang bị bệnh gì?",hypertension,in_scope
+VM-0328,Tăng Huyết Áp,Tôi bị đau chân khi đi lại. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0329,Tăng Huyết Áp,Tôi bị rối loạn cương dương. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0330,Tăng Huyết Áp,Tôi muốn tìm hiểu về các dấu hiệu của tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0331,Tăng Huyết Áp,Tôi muốn tìm hiểu về cách điều trị tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0332,Tăng Huyết Áp,Tôi muốn tìm một cơ sở y tế uy tín để điều trị tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0333,Tăng Huyết Áp,Tôi muốn được tư vấn về các vấn đề sức khỏe liên quan đến tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0334,Tăng Huyết Áp,Tôi muốn tìm hiểu về cách phòng ngừa tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0335,Tăng Huyết Áp,Tôi muốn tìm hiểu về các loại thuốc điều trị tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0336,Tăng Huyết Áp,Tôi muốn tìm hiểu về cách đo huyết áp đúng cách. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0337,Tăng Huyết Áp,Tôi muốn tìm hiểu về chế độ ăn uống phù hợp cho người bị tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0338,Tăng Huyết Áp,Tôi muốn tìm hiểu về các bài tập vận động phù hợp cho người bị tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0339,Tăng Huyết Áp,Tôi muốn tìm hiểu về cách kiểm soát căng thẳng. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0340,Tăng Huyết Áp,Tôi lo lắng về nguy cơ biến chứng của tăng huyết áp. Tôi có thể đang bị bệnh gì?,hypertension,in_scope
+VM-0341,Viêm Bàng Quang,Tôi hiện đang có các triệu chứng như đau và khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0342,Viêm Bàng Quang,Tôi đang cảm thấy nóng rát khi đi tiểu. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0343,Viêm Bàng Quang,Tôi hay bị đau vùng bụng dưới. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0344,Viêm Bàng Quang,Tôi hay bị tiểu nhiều lần trong ngày hơn so với bình thường. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0345,Viêm Bàng Quang,"Tôi bị tiểu máu, nước tiểu đục hay có mùi hôi nồng. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0346,Viêm Bàng Quang,Tôi luôn có cảm giác phải đi tiểu gấp. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0347,Viêm Bàng Quang,Tôi bị đau trằn bụng dưới. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0348,Viêm Bàng Quang,Tôi bị viêm bàng quang sau khi quan hệ tình dục. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0349,Viêm Bàng Quang,Tôi có tiền sử viêm bàng quang và hiện tại đang bị tái phát. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0350,Viêm Bàng Quang,"Tôi đang mang thai và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0351,Viêm Bàng Quang,"Tôi lạm dụng thuốc tránh thai và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0352,Viêm Bàng Quang,"Tôi sau khi mãn kinh và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0353,Viêm Bàng Quang,"Tôi bị phì đại tuyến tiền liệt và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0354,Viêm Bàng Quang,"Tôi bị hẹp niệu đạo và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0355,Viêm Bàng Quang,"Tôi bị sỏi bàng quang và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0356,Viêm Bàng Quang,"Tôi đặt ống thông tiểu và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0357,Viêm Bàng Quang,"Tôi vệ sinh vùng kín không đúng cách và bị đau, khó chịu khi đi tiểu. Tôi có thể đang bị bệnh gì?",cystitis,in_scope
+VM-0358,Viêm Bàng Quang,Tôi xét nghiệm nước tiểu và phát hiện có vi khuẩn Escherichia coli. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0359,Viêm Bàng Quang,Tôi nội soi bàng quang và phát hiện bàng quang bị viêm. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0360,Viêm Bàng Quang,Tôi được bác sĩ chỉ định dùng thuốc kháng sinh Amoxicillin. Tôi có thể đang bị bệnh gì?,cystitis,in_scope
+VM-0361,Viêm Da Cơ Địa,Tôi hiện đang có các triệu chứng như ngứa râm ran hay ngứa dữ dội. Tôi có thể đang bị bệnh gì?,eczema,in_scope
+VM-0362,Viêm Da Cơ Địa,"Tôi đang cảm thấy da viêm đỏ, tróc vảy, chảy dịch, dày sừng, nứt nẻ. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0363,Viêm Da Cơ Địa,"Tôi hay bị xuất hiện ban đỏ, tróc vảy ở 2 bên má, quanh miệng, trán, thân mình, cổ và bẹn. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0364,Viêm Da Cơ Địa,"Tôi hiện đang có các triệu chứng như xuất hiện các mảng da viêm đỏ, bong vảy. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0365,Viêm Da Cơ Địa,Tôi đang cảm thấy da viêm đỏ rỉ dịch và ngứa. Tôi có thể đang bị bệnh gì?,eczema,in_scope
+VM-0366,Viêm Da Cơ Địa,"Tôi hay bị tổn thương da dai dẳng gây ảnh hưởng đến thẩm mỹ, giảm tự tin khi giao tiếp, gây trầm cảm, mất ngủ và giảm chất lượng cuộc sống. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0367,Viêm Da Cơ Địa,"Tôi hiện đang có các triệu chứng như da khô ráp, nứt nẻ, ngứa ngáy. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0368,Viêm Da Cơ Địa,"Tôi đang cảm thấy tổn thương da thường xuất hiện ở các vùng sau đầu gối, trên đầu gối, khuỷu tay. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0369,Viêm Da Cơ Địa,Tôi hay bị xuất hiện các mảng lichen hóa dạng đĩa. Tôi có thể đang bị bệnh gì?,eczema,in_scope
+VM-0370,Viêm Da Cơ Địa,"Tôi hiện đang có các triệu chứng như sẩn ngứa, da khô. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0371,Viêm Da Cơ Địa,Tôi đang cảm thấy da khô sần sùi kéo dài dai dẳng. Tôi có thể đang bị bệnh gì?,eczema,in_scope
+VM-0372,Viêm Da Cơ Địa,"Tôi hay bị xuất hiện nhiều ban đỏ, trên bề mặt da có mụn nước nhỏ, nông. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0373,Viêm Da Cơ Địa,"Tôi hiện đang có các triệu chứng như mụn nước vỡ chảy dịch gây phù nề, vảy tiết. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0374,Viêm Da Cơ Địa,"Tôi đang cảm thấy vùng da tổn thương thấy ngứa, nóng rát và sưng đau. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0375,Viêm Da Cơ Địa,"Tôi hay bị da bị tổn thương, bội nhiễm, loét, mụn mủ, sưng nóng. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0376,Viêm Da Cơ Địa,"Tôi hiện đang có các triệu chứng như vùng da bị tổn thương có dấu hiệu thâm sạm, dày sừng, nứt nẻ. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0377,Viêm Da Cơ Địa,Tôi đang cảm thấy ngứa ngáy âm ỉ đến dữ dội. Tôi có thể đang bị bệnh gì?,eczema,in_scope
+VM-0378,Viêm Da Cơ Địa,Tôi hay bị dị ứng. Tôi có thể đang bị bệnh gì?,eczema,in_scope
+VM-0379,Viêm Da Cơ Địa,"Tôi hiện đang có các triệu chứng như tác động từ xà phòng, chất tẩy rửa, dị ứng thời tiết. Tôi có thể đang bị bệnh gì?",eczema,in_scope
+VM-0380,Viêm Da Cơ Địa,Tôi đang cảm thấy dị ứng thực phẩm. Tôi có thể đang bị bệnh gì?,eczema,in_scope
+VM-0381,Viêm Khớp,"Tôi hiện đang có các triệu chứng như đau khớp, cứng khớp và sưng khớp. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0382,Viêm Khớp,"Tôi đang cảm thấy mệt mỏi, sốt và khó chịu. Các khớp của tôi bị sưng và đau. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0383,Viêm Khớp,"Tôi hay bị đau khớp gối, đau khớp háng và cứng khớp vào buổi sáng. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0384,Viêm Khớp,Tôi bị đau khớp và có tiền sử gia đình mắc bệnh viêm khớp dạng thấp. Tôi có thể đang bị bệnh gì?,arthritis,in_scope
+VM-0385,Viêm Khớp,"Tôi hút thuốc lá và hiện đang bị đau khớp, sưng khớp. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0386,Viêm Khớp,"Tôi bị thừa cân và hiện đang bị đau khớp gối, đau khớp háng. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0387,Viêm Khớp,"Tôi từng bị chấn thương khớp và hiện đang bị đau, cứng khớp. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0388,Viêm Khớp,"Tôi bị viêm khớp dạng thấp và hiện đang bị khô mắt, khô miệng. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0389,Viêm Khớp,"Tôi bị viêm khớp dạng thấp và hiện đang bị đau ngực, khó thở. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0390,Viêm Khớp,"Tôi bị lupus và hiện đang bị đau khớp, phát ban trên da. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0391,Viêm Khớp,"Tôi bị lupus và hiện đang bị mệt mỏi, sốt. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0392,Viêm Khớp,Tôi bị gout và hiện đang bị đau dữ dội ở khớp ngón chân cái. Tôi có thể đang bị bệnh gì?,arthritis,in_scope
+VM-0393,Viêm Khớp,"Tôi bị gout và hiện đang bị đau bụng, buồn nôn. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0394,Viêm Khớp,"Tôi bị viêm cột sống dính khớp và hiện đang bị đau lưng, cứng cột sống. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0395,Viêm Khớp,"Tôi bị viêm cột sống dính khớp và hiện đang bị đau mắt, mờ mắt. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0396,Viêm Khớp,"Tôi bị vảy nến và hiện đang bị đau khớp, sưng khớp. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0397,Viêm Khớp,"Tôi bị đau cơ xơ hóa và hiện đang bị đau lan rộng, mệt mỏi. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0398,Viêm Khớp,"Tôi bị đau cơ xơ hóa và hiện đang bị rối loạn giấc ngủ, suy giảm trí nhớ. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0399,Viêm Khớp,"Tôi bị đau cơ xơ hóa và hiện đang bị ngứa ran ở bàn tay, bàn chân. Tôi có thể đang bị bệnh gì?",arthritis,in_scope
+VM-0400,Viêm Khớp,Tôi bị đau khớp ở nhiều vị trí trên cơ thể. Tôi có thể đang bị bệnh gì?,arthritis,in_scope
+VM-0401,Viêm Loét Dạ Dày Tá Tràng,"Tôi hiện đang có các triệu chứng như viêm, loét dạ dày tá tràng. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0402,Viêm Loét Dạ Dày Tá Tràng,Tôi đang cảm thấy các vết loét niêm mạc thường xuất hiện ở dạ dày và phần đầu của tá tràng. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0403,Viêm Loét Dạ Dày Tá Tràng,Tôi hay bị đau thượng vị. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0404,Viêm Loét Dạ Dày Tá Tràng,Tôi hiện đang có các triệu chứng như tổn thương của niêm mạc. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0405,Viêm Loét Dạ Dày Tá Tràng,Tôi đang cảm thấy cơn đau thượng vị. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0406,Viêm Loét Dạ Dày Tá Tràng,Tôi hay bị triệu chứng do nhiễm vi khuẩn H.pylori và thuốc giảm đau chống viêm không steroid (NSAIDs) gây ra. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0407,Viêm Loét Dạ Dày Tá Tràng,Tôi hiện đang có các triệu chứng như xuất hiện các cơn đau thượng vị. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0408,Viêm Loét Dạ Dày Tá Tràng,Tôi đang cảm thấy đau nhói hoặc đau rát thượng vị 2 đến 5 tiếng sau ăn. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0409,Viêm Loét Dạ Dày Tá Tràng,"Tôi hay bị đau khi bụng đói hoặc về đêm, buồn nôn và nôn mửa. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0410,Viêm Loét Dạ Dày Tá Tràng,"Tôi hiện đang có các triệu chứng như chướng bụng, đầy hơi. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0411,Viêm Loét Dạ Dày Tá Tràng,"Tôi đang cảm thấy phân đen hoặc có lẫn máu đỏ, nôn mửa nhiều, có lẫn máu. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0412,Viêm Loét Dạ Dày Tá Tràng,"Tôi hay bị giảm cân đột ngột, không lý do, thiếu máu không rõ lý do. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0413,Viêm Loét Dạ Dày Tá Tràng,"Tôi hiện đang có các triệu chứng như nuốt nghẹn kéo dài, sờ được khối u ở bụng. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0414,Viêm Loét Dạ Dày Tá Tràng,Tôi đang cảm thấy nhiễm vi khuẩn Helicobacter pylori. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0415,Viêm Loét Dạ Dày Tá Tràng,Tôi hay bị sử dụng thuốc giảm đau kháng viêm không steroid. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0416,Viêm Loét Dạ Dày Tá Tràng,Tôi hiện đang có các triệu chứng như thuốc NSAID gây loét dạ dày tá tràng bằng cách làm gián đoạn khả năng tự bảo vệ của dạ dày và tá tràng khỏi acid bên trong dạ dày. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0417,Viêm Loét Dạ Dày Tá Tràng,"Tôi đang cảm thấy NSAID là tác nhân cản trở quá trình lành loét, ảnh hưởng xấu đến các vết loét chảy máu ở dạ dày. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0418,Viêm Loét Dạ Dày Tá Tràng,Tôi hay bị hẹp môn vị dạ dày. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0419,Viêm Loét Dạ Dày Tá Tràng,"Tôi hiện đang có các triệu chứng như thủng dạ dày, xuất huyết tiêu hóa. Tôi có thể đang bị bệnh gì?",peptic ulcer disease,in_scope
+VM-0420,Viêm Loét Dạ Dày Tá Tràng,Tôi đang cảm thấy ung thư dạ dày. Tôi có thể đang bị bệnh gì?,peptic ulcer disease,in_scope
+VM-0421,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hiện đang có các triệu chứng như hắt hơi, ngứa mũi và chảy nước mũi, đặc biệt là vào mùa xuân. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0422,Viêm Mũi Dị Ứng Thời Tiết,"Tôi đang cảm thấy ngứa mắt, chảy nước mắt và sưng mắt kèm theo nghẹt mũi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0423,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hay hắt hơi liên tục, chảy nước mũi trong và ngứa mũi sau khi tiếp xúc với bụi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0424,Viêm Mũi Dị Ứng Thời Tiết,"Tôi đang bị nghẹt mũi, khó thở và đau mặt, kèm theo chảy dịch mũi sau. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0425,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hiện đang có triệu chứng ngứa họng, khàn giọng và ù tai. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0426,Viêm Mũi Dị Ứng Thời Tiết,"Tôi cảm thấy mệt mỏi, khó ngủ và thường xuyên thức giấc vì nghẹt mũi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0427,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hay bị chảy nước mũi, nghẹt mũi và hắt hơi khi thời tiết thay đổi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0428,Viêm Mũi Dị Ứng Thời Tiết,"Tôi đang cảm thấy ngứa mũi, mắt và họng sau khi tiếp xúc với phấn hoa. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0429,Viêm Mũi Dị Ứng Thời Tiết,"Tôi thường xuyên bị nghẹt mũi, chảy nước mũi và đau đầu khi ở trong phòng điều hòa. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0430,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hay hắt hơi, sổ mũi và ngứa mắt khi tiếp xúc với lông chó mèo. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0431,Viêm Mũi Dị Ứng Thời Tiết,"Tôi đang bị ngứa mũi, chảy nước mắt và hắt hơi sau khi dọn dẹp nhà cửa. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0432,Viêm Mũi Dị Ứng Thời Tiết,"Tôi cảm thấy khó thở, nghẹt mũi và chảy nước mũi màu vàng xanh. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0433,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hay bị đau họng, khàn tiếng và ho khan kèm theo ngứa mũi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0434,Viêm Mũi Dị Ứng Thời Tiết,"Tôi đang bị mất khứu giác, nghẹt mũi và chảy nước mũi liên tục. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0435,Viêm Mũi Dị Ứng Thời Tiết,"Tôi cảm thấy mệt mỏi, khó tập trung và đau đầu do nghẹt mũi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0436,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hay bị chảy nước mũi, nghẹt mũi và hắt hơi vào mùa đông. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0437,Viêm Mũi Dị Ứng Thời Tiết,"Tôi đang bị ngứa mắt, đỏ mắt và sưng mí mắt kèm theo sổ mũi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0438,Viêm Mũi Dị Ứng Thời Tiết,"Tôi thường xuyên bị ngứa họng, ho và khó thở khi thời tiết chuyển mùa. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0439,Viêm Mũi Dị Ứng Thời Tiết,"Tôi hay bị chảy nước mũi, nghẹt mũi và đau mặt khi tiếp xúc với khói bụi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0440,Viêm Mũi Dị Ứng Thời Tiết,"Tôi đang bị mất ngủ, mệt mỏi và khó chịu do ngứa mũi và hắt hơi. Tôi có thể đang bị bệnh gì?",seasonal allergies (hay fever),in_scope
+VM-0441,Viêm Mũi Dị Ứng,"Tôi hiện đang có các triệu chứng như hắt hơi, sổ mũi, nghẹt mũi, ngứa mũi. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0442,Viêm Mũi Dị Ứng,"Tôi đang cảm thấy biếng ăn, ngủ kém, học không tập trung. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0443,Viêm Mũi Dị Ứng,"Tôi hay bị ngứa mũi, hắt hơi liên tục, đỏ mắt, ngứa mắt, chảy nước mắt, chảy nước mũi nhiều. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0444,Viêm Mũi Dị Ứng,"Tôi hiện đang có các triệu chứng như dịch nhầy trong, rát bỏng ở kết mạc, vòm họng, uể oải, mệt mỏi, nặng đầu. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0445,Viêm Mũi Dị Ứng,"Tôi đang cảm thấy nghẹt mũi, phì đại cuốn mũi. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0446,Viêm Mũi Dị Ứng,"Tôi hay bị sổ mũi, hắt hơi, chảy mũi khi vừa thức dậy vào buổi sáng. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0447,Viêm Mũi Dị Ứng,Tôi hiện đang có các triệu chứng như giảm dần trong ngày nhưng lại tái phát khi tiếp xúc với bụi hay môi trường lạnh. Tôi có thể đang bị bệnh gì?,allergy,in_scope
+VM-0448,Viêm Mũi Dị Ứng,Tôi đang cảm thấy nước mũi trong suốt. Tôi có thể đang bị bệnh gì?,allergy,in_scope
+VM-0449,Viêm Mũi Dị Ứng,"Tôi hay bị nước mũi đặc lại, chảy thành từng đợt. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0450,Viêm Mũi Dị Ứng,"Tôi hiện đang có các triệu chứng như hắt hơi liên tục trong nhiều giờ liền, gây ra tình trạng tiết dịch ứ đọng trong vòm họng. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0451,Viêm Mũi Dị Ứng,"Tôi đang cảm thấy viêm họng, viêm thanh quản. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0452,Viêm Mũi Dị Ứng,Tôi hay bị viêm mũi dị ứng theo mùa. Tôi có thể đang bị bệnh gì?,allergy,in_scope
+VM-0453,Viêm Mũi Dị Ứng,"Tôi hiện đang có các triệu chứng như dị ứng với nấm mốc, phấn hoa. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0454,Viêm Mũi Dị Ứng,Tôi đang cảm thấy viêm mũi dị ứng lâu năm. Tôi có thể đang bị bệnh gì?,allergy,in_scope
+VM-0455,Viêm Mũi Dị Ứng,"Tôi hay bị dị ứng với bụi bẩn trong nhà hay ngoài trời, lông chó mèo, gián, mọt và các loài gặm nhấm trong nhà. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0456,Viêm Mũi Dị Ứng,Tôi hiện đang có các triệu chứng như viêm mũi dị ứng không thường xuyên. Tôi có thể đang bị bệnh gì?,allergy,in_scope
+VM-0457,Viêm Mũi Dị Ứng,"Tôi đang cảm thấy dị ứng với phấn hoa, bụi bẩn, nấm mốc. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0458,Viêm Mũi Dị Ứng,Tôi hay bị dị ứng với thức ăn. Tôi có thể đang bị bệnh gì?,allergy,in_scope
+VM-0459,Viêm Mũi Dị Ứng,Tôi hiện đang có các triệu chứng như viêm mũi dị ứng nghề nghiệp. Tôi có thể đang bị bệnh gì?,allergy,in_scope
+VM-0460,Viêm Mũi Dị Ứng,"Tôi đang cảm thấy dị ứng với hóa chất, bụi gỗ, bụi phấn, lông thú, kim loại, lông thú. Tôi có thể đang bị bệnh gì?",allergy,in_scope
+VM-0461,Viêm Phổi,"Tôi hiện đang có các triệu chứng như ho, đau ngực, sốt và mệt mỏi. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0462,Viêm Phổi,"Tôi đang cảm thấy khó thở, ho có đờm và ớn lạnh. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0463,Viêm Phổi,"Tôi hay bị buồn nôn, nôn mửa và tiêu chảy kèm theo ho và sốt. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0464,Viêm Phổi,"Con tôi bị sốt, ho, nôn mửa và bỏ bú. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0465,Viêm Phổi,"Tôi bị đau ngực khi ho, khó thở và mệt mỏi. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0466,Viêm Phổi,"Tôi đang mang thai và bị ho, sốt, khó thở. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0467,Viêm Phổi,"Tôi bị ho ra máu, khó thở và đau tức ngực. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0468,Viêm Phổi,"Tôi bị ho dai dẳng, sốt cao và mệt mỏi kéo dài. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0469,Viêm Phổi,"Con tôi bị sốt cao, co giật và khó thở. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0470,Viêm Phổi,"Tôi bị ho, khó thở, đau ngực và có tiền sử bệnh tim. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0471,Viêm Phổi,"Tôi bị ho, sốt, khó thở và đang điều trị HIV/AIDS. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0472,Viêm Phổi,"Tôi vừa phẫu thuật và hiện đang bị ho, sốt, khó thở. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0473,Viêm Phổi,"Tôi bị ho, sốt, khó thở và đang sử dụng steroid dài hạn. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0474,Viêm Phổi,"Tôi bị ho, sốt, khó thở và đang điều trị ung thư. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0475,Viêm Phổi,"Tôi bị ho, sốt, khó thở và đang sử dụng máy thở. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0476,Viêm Phổi,"Tôi bị ho, sốt, khó thở và làm việc trong môi trường ô nhiễm. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0477,Viêm Phổi,"Tôi bị ho, sốt, khó thở và hút thuốc lá. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0478,Viêm Phổi,"Con tôi bị ho, sốt, thở nhanh và bỏ ăn. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0479,Viêm Phổi,"Tôi bị ho, sốt, khó thở và đau nhức cơ thể. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0480,Viêm Phổi,"Con tôi bị ho, sốt, nôn mửa và li bì. Tôi có thể đang bị bệnh gì?",pneumonia,in_scope
+VM-0481,Viêm Tai Giữa,"Tôi hiện đang bị đau tai, sốt và chảy dịch tai. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0482,Viêm Tai Giữa,Tôi đang cảm thấy ù tai và nghe kém sau khi bị cảm lạnh. Tôi có thể đang bị bệnh gì?,otitis media,in_scope
+VM-0483,Viêm Tai Giữa,"Tôi hay bị đau tai và sốt cao, kèm theo quấy khóc (ở trẻ em). Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0484,Viêm Tai Giữa,"Tôi đang bị đau đầu, chóng mặt và mất thăng bằng. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0485,Viêm Tai Giữa,"Tôi hiện đang có triệu chứng đau nhức tai và nghe kém, kèm theo chảy dịch tai. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0486,Viêm Tai Giữa,"Tôi cảm thấy ngứa tai và ù tai, kèm theo chảy dịch tai màu vàng. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0487,Viêm Tai Giữa,Tôi hay bị đau tai và sốt sau khi đi bơi. Tôi có thể đang bị bệnh gì?,otitis media,in_scope
+VM-0488,Viêm Tai Giữa,"Tôi đang bị đau họng, ho và nghẹt mũi, kèm theo đau tai. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0489,Viêm Tai Giữa,"Tôi hiện đang có triệu chứng đau nhức tai và nghe kém, kèm theo sốt cao và mệt mỏi. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0490,Viêm Tai Giữa,"Tôi cảm thấy ù tai và chóng mặt, kèm theo chảy dịch tai và đau đầu. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0491,Viêm Tai Giữa,Tôi hay bị đau tai và chảy dịch tai sau khi bị viêm xoang. Tôi có thể đang bị bệnh gì?,otitis media,in_scope
+VM-0492,Viêm Tai Giữa,"Tôi đang bị sưng đau tai và sốt cao, kèm theo chảy dịch tai và sưng hạch cổ. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0493,Viêm Tai Giữa,"Tôi hiện đang có triệu chứng ngứa tai, ù tai và đau họng, kèm theo chảy dịch tai. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0494,Viêm Tai Giữa,Tôi cảm thấy đau nhức tai và nghe kém sau khi sử dụng tăm bông ngoáy tai. Tôi có thể đang bị bệnh gì?,otitis media,in_scope
+VM-0495,Viêm Tai Giữa,"Tôi hay bị chảy mủ tai và sốt, kèm theo sưng hạch sau tai và đau đầu. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0496,Viêm Tai Giữa,"Tôi đang bị ù tai và giảm thính lực, kèm theo đau đầu và chóng mặt, buồn nôn. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0497,Viêm Tai Giữa,Tôi hiện đang có triệu chứng đau tai và chảy dịch tai sau khi bị dị ứng. Tôi có thể đang bị bệnh gì?,otitis media,in_scope
+VM-0498,Viêm Tai Giữa,"Tôi cảm thấy đau nhức tai và nghe kém, kèm theo sốt cao, mệt mỏi và chán ăn. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0499,Viêm Tai Giữa,"Tôi hay bị chảy mủ tai và ngứa tai, kèm theo đau họng, ho và sổ mũi. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0500,Viêm Tai Giữa,"Tôi đang bị ù tai và giảm thính lực, kèm theo đau đầu, chóng mặt và mất thăng bằng. Tôi có thể đang bị bệnh gì?",otitis media,in_scope
+VM-0501,Viêm Túi Mật,"Tôi hiện đang có các triệu chứng như đau nhói ở vùng hạ sườn phải, buồn nôn và sốt. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0502,Viêm Túi Mật,"Tôi đang cảm thấy đau bụng, vàng da và vàng mắt. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0503,Viêm Túi Mật,"Tôi hay bị đau bụng dữ dội sau khi ăn đồ ăn nhiều dầu mỡ, kèm theo buồn nôn và nôn. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0504,Viêm Túi Mật,"Tôi đang bị sốt, ớn lạnh và đau lưng. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0505,Viêm Túi Mật,"Tôi hiện đang có triệu chứng đau bụng, đầy hơi và khó tiêu. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0506,Viêm Túi Mật,"Tôi cảm thấy đau bụng, buồn nôn và nôn, kèm theo phân lỏng và có màu nhạt. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0507,Viêm Túi Mật,"Tôi hay bị đau bụng, đầy hơi và khó tiêu sau khi ăn no. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0508,Viêm Túi Mật,"Tôi đang bị đau bụng, sốt và vàng da sau khi phẫu thuật. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0509,Viêm Túi Mật,"Tôi hiện đang có triệu chứng đau bụng, buồn nôn và nôn, kèm theo sụt cân. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0510,Viêm Túi Mật,"Tôi cảm thấy đau bụng, đầy hơi và khó tiêu, kèm theo táo bón. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0511,Viêm Túi Mật,"Tôi hay bị đau bụng, buồn nôn và nôn sau khi uống rượu bia. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0512,Viêm Túi Mật,"Tôi đang bị đau bụng, sốt, vàng da và nước tiểu sẫm màu. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0513,Viêm Túi Mật,"Tôi hiện đang có triệu chứng đau bụng, đầy hơi, khó tiêu và khó thở. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0514,Viêm Túi Mật,"Tôi cảm thấy đau bụng, buồn nôn, nôn và sốt sau khi giảm cân nhanh chóng. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0515,Viêm Túi Mật,"Tôi hay bị đau bụng, vàng da và ngứa da. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0516,Viêm Túi Mật,"Tôi đang bị đau bụng, sốt, vàng da, vàng mắt và lơ mơ. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0517,Viêm Túi Mật,"Tôi hiện đang có triệu chứng đau bụng, đầy hơi, khó tiêu và phân có mỡ. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0518,Viêm Túi Mật,"Tôi cảm thấy đau bụng, buồn nôn, nôn và sốt, kèm theo đau nhức xương khớp. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0519,Viêm Túi Mật,"Tôi hay bị đau bụng, tiêu chảy, nôn mửa và phân có máu. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0520,Viêm Túi Mật,"Tôi đang bị đau bụng dữ dội, sốt cao, bụng chướng, khó thở và lơ mơ. Tôi có thể đang bị bệnh gì?",cholecystitis,in_scope
+VM-0521,Xuất Huyết Tiêu Hóa,Tôi hiện đang có các triệu chứng như phân lẫn máu và xanh xao. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0522,Xuất Huyết Tiêu Hóa,"Tôi đang cảm thấy chóng mặt, mệt mỏi và đau bụng. Tôi có thể đang bị bệnh gì?",gastrointestinal hemorrhage,in_scope
+VM-0523,Xuất Huyết Tiêu Hóa,Tôi hay bị nôn ra máu và đau ngực. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0524,Xuất Huyết Tiêu Hóa,Tôi bị loét dạ dày tá tràng và hiện đang bị nôn ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0525,Xuất Huyết Tiêu Hóa,Tôi bị bệnh trào ngược dạ dày thực quản và hiện đang bị nôn ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0526,Xuất Huyết Tiêu Hóa,Tôi bị xơ gan và hiện đang bị nôn ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0527,Xuất Huyết Tiêu Hóa,Tôi bị viêm thực quản và hiện đang bị nôn ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0528,Xuất Huyết Tiêu Hóa,Tôi bị bệnh túi thừa và hiện đang bị đi ngoài ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0529,Xuất Huyết Tiêu Hóa,Tôi bị viêm ruột và hiện đang bị đi ngoài ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0530,Xuất Huyết Tiêu Hóa,Tôi bị khối u và hiện đang bị đi ngoài ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0531,Xuất Huyết Tiêu Hóa,Tôi bị bệnh trĩ và hiện đang bị đi ngoài ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0532,Xuất Huyết Tiêu Hóa,Tôi bị nứt hậu môn và hiện đang bị đi ngoài ra máu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0533,Xuất Huyết Tiêu Hóa,Tôi bị viêm niêm mạc trực tràng và hiện đang bị chảy máu trực tràng. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0534,Xuất Huyết Tiêu Hóa,Tôi bị xuất huyết tiêu hóa và hiện đang bị thiếu máu mãn tính. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0535,Xuất Huyết Tiêu Hóa,"Tôi bị xuất huyết tiêu hóa và hiện đang bị đau ngực, chóng mặt. Tôi có thể đang bị bệnh gì?",gastrointestinal hemorrhage,in_scope
+VM-0536,Xuất Huyết Tiêu Hóa,"Tôi bị xuất huyết tiêu hóa và hiện đang bị mệt mỏi, suy nhược. Tôi có thể đang bị bệnh gì?",gastrointestinal hemorrhage,in_scope
+VM-0537,Xuất Huyết Tiêu Hóa,"Tôi bị xuất huyết tiêu hóa và hiện đang bị nhức đầu, khó thở. Tôi có thể đang bị bệnh gì?",gastrointestinal hemorrhage,in_scope
+VM-0538,Xuất Huyết Tiêu Hóa,"Tôi bị xuất huyết tiêu hóa và hiện đang bị da lạnh và xanh, vã mồ hôi. Tôi có thể đang bị bệnh gì?",gastrointestinal hemorrhage,in_scope
+VM-0539,Xuất Huyết Tiêu Hóa,"Tôi bị xuất huyết tiêu hóa và hiện đang bị lú lẫn, kích động. Tôi có thể đang bị bệnh gì?",gastrointestinal hemorrhage,in_scope
+VM-0540,Xuất Huyết Tiêu Hóa,Tôi bị xuất huyết tiêu hóa và hiện đang bị giảm lượng nước tiểu. Tôi có thể đang bị bệnh gì?,gastrointestinal hemorrhage,in_scope
+VM-0541,Đau Nửa Đầu,"Tôi hiện đang có các triệu chứng như đau nửa đầu theo nhịp mạch đập, kèm theo buồn nôn và nôn. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0542,Đau Nửa Đầu,"Tôi đang cảm thấy đau nửa đầu ngày càng tăng dần cường độ, kèm theo chóng mặt và rối loạn thị giác. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0543,Đau Nửa Đầu,"Tôi hay bị đau nửa đầu diễn tiến theo từng đợt, kèm theo nhạy cảm ánh sáng và tiếng ồn. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0544,Đau Nửa Đầu,"Tôi hiện đang có các triệu chứng như đau nửa đầu xuất hiện vào nửa đêm về sáng, kèm theo mệt mỏi và khó chịu. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0545,Đau Nửa Đầu,"Tôi đang cảm thấy đau nửa đầu khi gắng sức, kèm theo đổ mồ hôi và buồn nôn. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0546,Đau Nửa Đầu,"Tôi hay bị đau nửa đầu khi tiếp xúc với ánh sáng mạnh, kèm theo chóng mặt và nhạy cảm tiếng ồn. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0547,Đau Nửa Đầu,"Tôi hiện đang có các triệu chứng như đau nửa đầu dữ dội, kèm theo nôn và rối loạn thị giác. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0548,Đau Nửa Đầu,"Tôi đang cảm thấy đau nửa đầu âm ỉ kéo dài, kèm theo mệt mỏi và khó tập trung. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0549,Đau Nửa Đầu,"Tôi hay bị đau nửa đầu kèm theo aura, chẳng hạn như nhìn thấy ánh sáng nhấp nháy hoặc điểm mù. Tôi có thể đang bị bệnh gì?",migraine,in_scope
+VM-0550,Đau Nửa Đầu,Tôi hiện đang có các triệu chứng như đau nửa đầu kèm theo tê bì hoặc yếu cơ. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0551,Đau Nửa Đầu,Tôi đang cảm thấy đau nửa đầu kèm theo khó nói hoặc khó hiểu lời nói. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0552,Đau Nửa Đầu,Tôi hay bị đau nửa đầu kèm theo thay đổi tâm trạng hoặc trầm cảm. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0553,Đau Nửa Đầu,Tôi hiện đang có các triệu chứng như đau nửa đầu kèm theo sốt hoặc cứng cổ. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0554,Đau Nửa Đầu,Tôi đang cảm thấy đau nửa đầu kèm theo co giật. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0555,Đau Nửa Đầu,Tôi hay bị đau nửa đầu kèm theo mất ý thức. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0556,Đau Nửa Đầu,Tôi hiện đang có các triệu chứng như đau nửa đầu kèm theo đau đầu hàng ngày. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0557,Đau Nửa Đầu,Tôi đang cảm thấy đau nửa đầu kèm theo đau đầu sau chấn thương đầu. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0558,Đau Nửa Đầu,Tôi hay bị đau nửa đầu kèm theo đau đầu do thuốc. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0559,Đau Nửa Đầu,Tôi hiện đang có các triệu chứng như đau nửa đầu kèm theo đau đầu do nhiễm trùng. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0560,Đau Nửa Đầu,Tôi đang cảm thấy đau nửa đầu kèm theo đau đầu do khối u. Tôi có thể đang bị bệnh gì?,migraine,in_scope
+VM-0561,Đái Tháo Đường,"Tôi hiện đang có các triệu chứng như cảm thấy đói và mệt mỏi hơn bình thường, dù ăn uống đầy đủ. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0562,Đái Tháo Đường,"Tôi đang cảm thấy rất khát nước và đi tiểu nhiều lần trong ngày, hơn hẳn so với trước đây. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0563,Đái Tháo Đường,"Tôi hay bị khô miệng và ngứa da, đặc biệt là vào ban đêm. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0564,Đái Tháo Đường,Tôi ăn uống bình thường nhưng lại bị sụt cân không rõ nguyên nhân. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0565,Đái Tháo Đường,Tôi bị nhiễm trùng nấm men ở vùng kín và giữa các ngón chân. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0566,Đái Tháo Đường,"Tôi có vết thương nhỏ nhưng rất lâu lành, kèm theo cảm giác tê bì ở chân. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0567,Đái Tháo Đường,"Tôi đang mang thai và cảm thấy khát nước nhiều hơn bình thường, đi tiểu cũng nhiều hơn. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0568,Đái Tháo Đường,"Gần đây tôi thường xuyên cảm thấy mệt mỏi, nhìn mờ và hay bị nhiễm trùng. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0569,Đái Tháo Đường,Tôi bị tê bì chân tay và cảm giác như kiến bò trên da. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0570,Đái Tháo Đường,"Tôi bị sụt cân đột ngột, thường xuyên buồn nôn và nôn. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0571,Đái Tháo Đường,"Tôi hay bị chóng mặt, choáng váng khi đứng lên ngồi xuống. Tôi có thể đang bị bệnh gì?",diabetes,in_scope
+VM-0572,Đái Tháo Đường,Tôi có vết loét ở chân mãi không lành. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0573,Đái Tháo Đường,Tôi bị mờ mắt và thị lực giảm sút. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0574,Đái Tháo Đường,Tôi bị nhiễm trùng đường tiết niệu tái đi tái lại. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0575,Đái Tháo Đường,Tôi bị ngứa da toàn thân và nổi mẩn đỏ. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0576,Đái Tháo Đường,Tôi bị đau nhức xương khớp và cơ bắp. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0577,Đái Tháo Đường,Tôi bị rối loạn cương dương. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0578,Đái Tháo Đường,Tôi bị chậm kinh và rối loạn kinh nguyệt. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0579,Đái Tháo Đường,Tôi bị rụng tóc nhiều hơn bình thường. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0580,Đái Tháo Đường,Tôi bị hôi miệng và có vị ngọt trong miệng. Tôi có thể đang bị bệnh gì?,diabetes,in_scope
+VM-0581,Alzheimer,"Tôi hiện đang có các triệu chứng như hay quên thông tin vừa tiếp nhận, khó tập trung và định hướng thời gian. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0582,Alzheimer,Tôi đang cảm thấy khó khăn khi tham gia cuộc hội thoại và hay lặp lại những câu chuyện đã kể. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0583,Alzheimer,Tôi hay quên nghĩa của từ và không thể theo dõi các cuộc trò chuyện. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0584,Alzheimer,"Tôi hiện đang có các triệu chứng như thay đổi tâm trạng thất thường, dễ cáu gắt và lo lắng. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0585,Alzheimer,"Tôi đang cảm thấy chán nản và muốn từ bỏ các sở thích, hoạt động xã hội. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0586,Alzheimer,"Tôi hay quên mất ngày tháng, mùa và sự chuyển biến của thời gian. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0587,Alzheimer,"Tôi hiện đang có các triệu chứng như khó khăn khi lái xe đến địa điểm quen thuộc, không thể tính toán đơn giản. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0588,Alzheimer,Tôi đang cảm thấy khó khăn khi đọc hiểu và sử dụng các đồ vật trong gia đình. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0589,Alzheimer,Tôi hay đặt đồ vật sai vị trí và không thể nhớ đã để chúng ở đâu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0590,Alzheimer,Tôi hiện đang có các triệu chứng như nghi ngờ người khác lấy cắp đồ của mình. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0591,Alzheimer,Tôi đang cảm thấy khó khăn trong việc học hỏi điều mới và liên kết chúng với kiến thức cũ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0592,Alzheimer,Tôi hay quên mất những sự kiện vừa xảy ra nhưng vẫn nhớ được những trải nghiệm từ lâu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0593,Alzheimer,Tôi hiện đang có các triệu chứng như sử dụng từ ngữ không phù hợp với ngữ cảnh. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0594,Alzheimer,Tôi đang cảm thấy ngại giao tiếp xã hội do những thay đổi trong nhận thức và hành vi của mình. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0595,Alzheimer,"Tôi hay cảm thấy mệt mỏi vì công việc, gia đình và trách nhiệm xã hội. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0596,Alzheimer,Tôi hiện đang có các triệu chứng như khó khăn trong việc lập kế hoạch và đưa ra quyết định. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0597,Alzheimer,Tôi đang cảm thấy bối rối và không hiểu bối cảnh xung quanh. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0598,Alzheimer,Tôi hay quên mất mình đang làm gì và mục đích của hành động đó. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0599,Alzheimer,Tôi hiện đang có các triệu chứng như không thể hiểu được sự kiện xảy ra ngay lúc đó. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0600,Alzheimer,Tôi đang cảm thấy mất dần trí nhớ dài hạn và khả năng nhận thức suy giảm. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0601,Bệnh Quai Bị,"Tôi hiện đang có các triệu chứng như sốt, mệt mỏi, chán ăn và đau họng. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0602,Bệnh Quai Bị,Tôi đang cảm thấy đau ở góc hàm và tuyến mang tai sưng to. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0603,Bệnh Quai Bị,"Tôi hay bị sốt, buồn nôn và sưng đau tuyến nước bọt. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0604,Bệnh Quai Bị,"Tôi đang gặp tình trạng mệt mỏi, đau cơ, sưng đau tuyến nước bọt và buồn nôn. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0605,Bệnh Quai Bị,"Tôi hay bị sưng đau tuyến nước bọt, má và cổ. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0606,Bệnh Quai Bị,"Tôi đang cảm thấy khó chịu, chán ăn và tuyến mang tai sưng to. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0607,Bệnh Quai Bị,"Tôi hay bị sốt, ớn lạnh, đau họng và sưng đau tuyến nước bọt. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0608,Bệnh Quai Bị,Tôi hiện đang có triệu chứng sưng đau tuyến mang tai lan đến má và dưới hàm. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0609,Bệnh Quai Bị,Tôi đang cảm thấy khó khăn khi nói chuyện và ăn uống do sưng đau tuyến mang tai. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0610,Bệnh Quai Bị,"Tôi hay bị sưng một bên mang tai, sau đó lan sang bên còn lại. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0611,Bệnh Quai Bị,"Tôi hiện đang có các triệu chứng như sốt, mệt mỏi, đau cơ và sưng đau hạch ở tinh hoàn. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0612,Bệnh Quai Bị,"Tôi đang cảm thấy chán ăn, buồn nôn và sưng đau tuyến nước bọt. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0613,Bệnh Quai Bị,"Tôi hay bị sốt cao, đau họng và sưng đau tuyến mang tai. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0614,Bệnh Quai Bị,Tôi hiện đang có triệu chứng sưng đau tuyến mang tai lan xuống ngực gây phù trước xương ức. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0615,Bệnh Quai Bị,"Tôi đang cảm thấy khó chịu, mệt mỏi và sưng đau tuyến nước bọt, nhưng da vùng sưng không nóng. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0616,Bệnh Quai Bị,Tôi hay bị sưng đau tuyến mang tai và khó khăn khi nhai nuốt. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0617,Bệnh Quai Bị,Tôi hiện đang có các triệu chứng như nhiễm virus nhưng không có dấu hiệu rõ rệt. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0618,Bệnh Quai Bị,"Tôi đang cảm thấy mệt mỏi, chán ăn và sưng đau tuyến nước bọt sau khi tiếp xúc với người bệnh quai bị. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0619,Bệnh Quai Bị,"Tôi hay bị sưng đau tuyến mang tai và sốt cao, tình trạng kéo dài khoảng một tuần. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0620,Bệnh Quai Bị,"Tôi hiện đang có triệu chứng sưng đau tuyến mang tai và đau họng, nhưng không bị sốt. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0621,Cận Thị,Tôi hay nheo mắt khi nhìn xa và cảm thấy mỏi mắt khi tập trung nhìn một chỗ lâu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0622,Cận Thị,"Tôi hiện đang có các triệu chứng như nhìn mờ khi nhìn vật ở xa, nhức đầu và chớp mắt thường xuyên. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0623,Cận Thị,Tôi đang cảm thấy khó nhìn biển báo giao thông khi lái xe và phải nheo mắt để nhìn rõ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0624,Cận Thị,"Tôi thường xuyên dụi mắt, ngồi gần tivi và gặp khó khăn khi nhìn bảng ở lớp. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0625,Cận Thị,Tôi thấy mờ mắt khi lái xe vào ban đêm nhưng ban ngày thì nhìn rõ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0626,Cận Thị,"Tôi đang cảm thấy mắt mỏi và khô sau khi sử dụng máy tính lâu, nhìn xa cũng bị mờ. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0627,Cận Thị,Tôi hay bị nhức đầu và phải nheo mắt để nhìn rõ các vật ở xa. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0628,Cận Thị,Tôi thường xuyên chớp mắt và phàn nàn nhìn mờ khi học bài. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0629,Cận Thị,Tôi cảm thấy khó khăn khi đọc sách và phải đưa sách lại gần mắt mới thấy rõ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0630,Cận Thị,Tôi đang cảm thấy mắt bị mờ đi và phải cố gắng tập trung mới nhìn rõ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0631,Cận Thị,Tôi hay bị nhức đầu sau khi đọc sách hoặc làm việc trên máy tính. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0632,Cận Thị,Tôi thường xuyên nheo mắt khi xem tivi và phàn nàn không nhìn rõ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0633,Cận Thị,Tôi cảm thấy mắt mỏi và khô sau khi lái xe đường dài. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0634,Cận Thị,Tôi nhìn mờ khi trời tối và khó khăn khi nhìn các vật ở xa. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0635,Cận Thị,Tôi hay bị nhức đầu và chóng mặt sau khi đọc sách hoặc sử dụng điện thoại. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0636,Cận Thị,Tôi thường xuyên dụi mắt và nháy mắt liên tục. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0637,Cận Thị,Tôi cảm thấy khó khăn khi nhìn bảng trong lớp học và phải nheo mắt mới thấy rõ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0638,Cận Thị,Tôi nhìn mờ khi đi xem phim và phải ngồi gần màn hình mới thấy rõ. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0639,Cận Thị,Tôi hay bị nhức đầu và mỏi mắt sau khi làm việc với máy tính. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0640,Cận Thị,Tôi thường xuyên phàn nàn nhìn mờ và không muốn tham gia các hoạt động ngoài trời. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0641,Sỏi Bàng Quang,"Tôi hiện đang có các triệu chứng như đau bụng dưới, đau khi đi tiểu và đi tiểu thường xuyên. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0642,Sỏi Bàng Quang,Tôi đang cảm thấy khó đi tiểu và dòng nước tiểu bị gián đoạn. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0643,Sỏi Bàng Quang,Tôi hay thấy có máu trong nước tiểu và nước tiểu có màu sẫm bất thường. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0644,Sỏi Bàng Quang,Tôi thường xuyên bị đau buốt khi đi tiểu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0645,Sỏi Bàng Quang,Tôi cảm thấy buồn đi tiểu liên tục nhưng mỗi lần đi chỉ được một ít. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0646,Sỏi Bàng Quang,Tôi bị đau vùng bụng dưới và lan xuống háng. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0647,Sỏi Bàng Quang,Tôi thấy nước tiểu có mùi hôi khó chịu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0648,Sỏi Bàng Quang,Tôi bị sốt và ớn lạnh kèm theo đau bụng dưới. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0649,Sỏi Bàng Quang,Tôi cảm thấy mệt mỏi và chán ăn kèm theo các triệu chứng về đường tiết niệu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0650,Sỏi Bàng Quang,Tôi đang lo lắng về việc có thể bị sỏi thận. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0651,Sỏi Bàng Quang,Tôi muốn biết nguyên nhân gây ra sỏi bàng quang và cách điều trị. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0652,Sỏi Bàng Quang,Tôi có tiền sử gia đình bị sỏi thận. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0653,Sỏi Bàng Quang,Tôi muốn biết liệu sỏi bàng quang có thể tự khỏi hay không. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0654,Sỏi Bàng Quang,Tôi đang tìm kiếm các phương pháp điều trị sỏi bàng quang hiệu quả. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0655,Sỏi Bàng Quang,Tôi muốn biết liệu có thể phòng ngừa sỏi bàng quang hay không. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0656,Sỏi Bàng Quang,Tôi đang lo lắng về việc sỏi bàng quang có thể gây ra biến chứng gì. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0657,Sỏi Bàng Quang,Tôi muốn biết liệu sỏi bàng quang có ảnh hưởng đến chức năng thận hay không. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0658,Sỏi Bàng Quang,Tôi muốn tìm hiểu thêm về các loại sỏi bàng quang khác nhau. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0659,Sỏi Bàng Quang,Tôi đang mang thai và gặp các triệu chứng về đường tiết niệu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0660,Sỏi Bàng Quang,Tôi là nam giới trên 50 tuổi và gặp khó khăn khi đi tiểu. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0661,Đột Quỵ,"Tôi hiện đang có các triệu chứng như mặt bị méo, cười khó khăn và tê một bên tay. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0662,Đột Quỵ,"Tôi đang cảm thấy chóng mặt, mất thăng bằng và buồn nôn. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0663,Đột Quỵ,Tôi hay bị đau đầu dữ dội và thị lực giảm sút. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0664,Đột Quỵ,"Tôi hiện đang có các triệu chứng như nói lắp, khó khăn trong việc diễn đạt lời nói. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0665,Đột Quỵ,"Tôi đang cảm thấy yếu liệt một bên chân, khó khăn khi di chuyển. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0666,Đột Quỵ,Tôi hay bị tê cứng môi lưỡi và cảm giác mất kiểm soát cơ thể. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0667,Đột Quỵ,"Tôi hiện đang có các triệu chứng như hoa mắt, chóng mặt và buồn nôn. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0668,Đột Quỵ,"Tôi đang cảm thấy lú lẫn, khó tập trung và mất phương hướng. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0669,Đột Quỵ,Tôi hay bị đau đầu dữ dội kèm theo nôn ói. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0670,Đột Quỵ,"Tôi hiện đang có các triệu chứng như méo miệng, nói khó và tê bì tay chân. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0671,Đột Quỵ,"Tôi đang cảm thấy mất thăng bằng, đi lại loạng choạng và khó khăn khi đứng vững. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0672,Đột Quỵ,"Tôi hay bị đau đầu, mờ mắt và nhìn một thành hai. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0673,Đột Quỵ,Tôi hiện đang có các triệu chứng như tê liệt một bên cơ thể và khó khăn trong việc cử động. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0674,Đột Quỵ,"Tôi đang cảm thấy choáng váng, mất ý thức tạm thời và không thể kiểm soát cơ thể. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0675,Đột Quỵ,"Tôi hay bị đau đầu dữ dội, buồn nôn và nôn ói liên tục. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0676,Đột Quỵ,"Tôi hiện đang có các triệu chứng như tê bì mặt, khó nói và yếu liệt tay chân. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0677,Đột Quỵ,Tôi đang cảm thấy mất thị lực đột ngột và không thể nhìn thấy gì. Tôi có thể đang bị bệnh gì?,,out_of_scope
+VM-0678,Đột Quỵ,"Tôi hay bị đau đầu, chóng mặt và mất thăng bằng. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0679,Đột Quỵ,"Tôi hiện đang có các triệu chứng như nói lắp, khó khăn trong việc diễn đạt và hiểu lời nói. Tôi có thể đang bị bệnh gì?",,out_of_scope
+VM-0680,Đột Quỵ,"Tôi đang cảm thấy yếu liệt nửa người, khó khăn khi di chuyển và mất kiểm soát cơ thể. Tôi có thể đang bị bệnh gì?",,out_of_scope

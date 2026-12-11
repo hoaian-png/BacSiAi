@@ -38,15 +38,15 @@
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 54.54
+              "confidence": 55.4
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 14.62
+              "confidence": 10.68
             },
             {
               "disease": "Typhoid",
-              "confidence": 5.98
+              "confidence": 9.31
             }
           ]
         },
@@ -56,15 +56,15 @@
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 30.95
+              "confidence": 31.12
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 24.19
+              "confidence": 24.33
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 18.18
+              "confidence": 14.21
             }
           ]
         },
@@ -73,16 +73,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "spontaneous abortion",
-              "confidence": 37.69
+              "disease": "vulvodynia",
+              "confidence": 48.92
             },
             {
               "disease": "cystitis",
-              "confidence": 31.9
+              "confidence": 45.52
             },
             {
-              "disease": "vulvodynia",
-              "confidence": 19.21
+              "disease": "spontaneous abortion",
+              "confidence": 3.65
             }
           ]
         }
@@ -101,15 +101,15 @@
           "top3": [
             {
               "disease": "Typhoid",
-              "confidence": 62.16
+              "confidence": 56.32
             },
             {
-              "disease": "peptic ulcer disease",
-              "confidence": 7.85
+              "disease": "Jaundice",
+              "confidence": 7.11
             },
             {
               "disease": "drug reaction",
-              "confidence": 6.25
+              "confidence": 6.61
             }
           ]
         },
@@ -119,15 +119,15 @@
           "top3": [
             {
               "disease": "typhoid",
-              "confidence": 19.84
-            },
-            {
-              "disease": "peptic ulcer disease",
-              "confidence": 18.26
+              "confidence": 17.74
             },
             {
               "disease": "jaundice",
-              "confidence": 17.94
+              "confidence": 17.49
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 12.4
             }
           ]
         },
@@ -164,15 +164,15 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 50.01
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 21.65
+              "confidence": 55.07
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 17.1
+              "confidence": 19.98
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 15.06
             }
           ]
         },
@@ -182,15 +182,15 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 73.06
+              "confidence": 75.65
             },
             {
               "disease": "diabetes",
-              "confidence": 10.08
+              "confidence": 6.55
             },
             {
-              "disease": "gastroesophageal reflux disease",
-              "confidence": 4.63
+              "disease": "common cold",
+              "confidence": 6.43
             }
           ]
         },
@@ -226,16 +226,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "Psoriasis",
-              "confidence": 38.57
+              "disease": "Fungal infection",
+              "confidence": 31.93
             },
             {
-              "disease": "Fungal infection",
-              "confidence": 36.43
+              "disease": "Psoriasis",
+              "confidence": 25.72
             },
             {
               "disease": "Chicken pox",
-              "confidence": 11.2
+              "confidence": 14.34
             }
           ]
         },
@@ -245,15 +245,15 @@
           "top3": [
             {
               "disease": "fungal infection",
-              "confidence": 44.44
+              "confidence": 32.38
+            },
+            {
+              "disease": "varicose veins",
+              "confidence": 17.22
             },
             {
               "disease": "psoriasis",
-              "confidence": 31.29
-            },
-            {
-              "disease": "impetigo",
-              "confidence": 5.25
+              "confidence": 13.59
             }
           ]
         },
@@ -289,15 +289,15 @@
           "top3": [
             {
               "disease": "Hypertension",
-              "confidence": 76.41
+              "confidence": 53.81
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 11.51
             },
             {
               "disease": "Cervical spondylosis",
-              "confidence": 5.39
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 4.97
+              "confidence": 7.82
             }
           ]
         },
@@ -307,15 +307,15 @@
           "top3": [
             {
               "disease": "hypertension",
-              "confidence": 68.72
+              "confidence": 55.49
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 10.88
             },
             {
               "disease": "cervical spondylosis",
-              "confidence": 4.31
-            },
-            {
-              "disease": "drug reaction",
-              "confidence": 3.64
+              "confidence": 6.58
             }
           ]
         },
@@ -373,15 +373,15 @@
           "top3": [
             {
               "disease": "Cervical spondylosis",
-              "confidence": 63.06
+              "confidence": 43.67
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 11.51
             },
             {
               "disease": "Arthritis",
-              "confidence": 5.57
-            },
-            {
-              "disease": "drug reaction",
-              "confidence": 5.49
+              "confidence": 8.78
             }
           ]
         },
@@ -391,15 +391,15 @@
           "top3": [
             {
               "disease": "cervical spondylosis",
-              "confidence": 52.24
+              "confidence": 43.67
             },
             {
               "disease": "drug reaction",
-              "confidence": 6.8
+              "confidence": 7.43
             },
             {
-              "disease": "diabetes",
-              "confidence": 3.93
+              "disease": "peptic ulcer disease",
+              "confidence": 7.02
             }
           ]
         },
@@ -453,15 +453,15 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 19.96
+              "confidence": 19.17
             },
             {
               "disease": "drug reaction",
-              "confidence": 16.37
+              "confidence": 16.51
             },
             {
               "disease": "diabetes",
-              "confidence": 7.65
+              "confidence": 7.76
             }
           ]
         },
@@ -485,15 +485,15 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 72.49
+              "confidence": 73.35
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 7.67
             },
             {
               "disease": "Migraine",
-              "confidence": 10.4
-            },
-            {
-              "disease": "Hypertension",
-              "confidence": 4.87
+              "confidence": 6.71
             }
           ]
         },
@@ -503,15 +503,15 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 78.06
+              "confidence": 72.6
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 10.08
+              "confidence": 18.35
             },
             {
               "disease": "migraine",
-              "confidence": 3.74
+              "confidence": 2.16
             }
           ]
         },

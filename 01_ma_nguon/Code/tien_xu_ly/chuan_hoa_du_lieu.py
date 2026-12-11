@@ -218,7 +218,12 @@ def process_text_dataset(
     return stats, audit_detail
 
 
-def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str, Any], Dict[str, Any]]:
+def process_disease_symptom_extensive(
+    top_n_classes: int = 50,
+    extra_random_classes: int = 400,
+    min_raw_samples_for_extra: int = 20,
+    seed: int = RANDOM_STATE,
+) -> Tuple[Dict[str, Any], Dict[str, Any]]:
     src = RAW_DIR / "nhom_tabular" / "disease_symptom_extensive" / "DiseaseSymptomExtensive.parquet"
     df_raw = pd.read_parquet(src)
     raw_rows = len(df_raw)
@@ -229,9 +234,29 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
     missing_invalid_removed = raw_rows - len(df)
 
     feat_cols = [c for c in df.columns if c != "label"]
-    top_labels = df["label"].value_counts().head(top_n_classes).index
-    df_top = df[df["label"].isin(top_labels)].reset_index(drop=True)
-    outside_top50_removed = len(df) - len(df_top)
+    label_counts = df["label"].value_counts()
+    top_labels = label_counts.head(top_n_classes).index.tolist()
+
+    extra_labels: List[str] = []
+    eligible_extra_pool: List[str] = []
+    if extra_random_classes > 0:
+        remaining_counts = label_counts.iloc[top_n_classes:]
+        eligible_extra_pool = sorted(
+            remaining_counts[remaining_counts >= min_raw_samples_for_extra].index.tolist()
+        )
+        if len(eligible_extra_pool) < extra_random_classes:
+            raise ValueError(
+                f"Chỉ có {len(eligible_extra_pool)} bệnh đạt >= {min_raw_samples_for_extra} mẫu, "
+                f"không đủ để chọn ngẫu nhiên {extra_random_classes} bệnh."
+            )
+        rng = np.random.default_rng(seed)
+        extra_labels = sorted(
+            rng.choice(eligible_extra_pool, size=extra_random_classes, replace=False).tolist()
+        )
+
+    selected_labels = top_labels + extra_labels
+    df_top = df[df["label"].isin(selected_labels)].reset_index(drop=True)
+    outside_selected_removed = len(df) - len(df_top)
 
     df_top["_feat_hash"] = pd.util.hash_pandas_object(df_top[feat_cols], index=False)
     exact_rows_removed = int(df_top.duplicated(subset=["_feat_hash", "label"]).sum())
@@ -242,15 +267,17 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
     counts = df_top.groupby(["_feat_hash", "label"], as_index=False).size()
     counts = counts.sort_values(by=["_feat_hash", "size", "label"], ascending=[True, False, True])
 
+    grp_sizes = counts.groupby("_feat_hash").size()
+    single_hashes = grp_sizes[grp_sizes == 1].index
+    single_df = counts[counts["_feat_hash"].isin(single_hashes)][["_feat_hash", "label"]].copy()
+    multi_df = counts[~counts["_feat_hash"].isin(single_hashes)]
+
     audit_records: List[Dict[str, Any]] = []
-    resolved_rows: List[Tuple[int, str]] = []
+    majority_rows: List[Tuple[int, str]] = []
     strict_majority_count = 0
     tied_dropped_count = 0
 
-    for fhash, grp in counts.groupby("_feat_hash", sort=False):
-        if len(grp) == 1:
-            resolved_rows.append((int(fhash), str(grp.iloc[0]["label"])))
-            continue
+    for fhash, grp in multi_df.groupby("_feat_hash", sort=False):
         top1 = grp.iloc[0]
         top2 = grp.iloc[1]
         is_tie = int(top1["size"]) == int(top2["size"])
@@ -259,7 +286,7 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
             tied_dropped_count += 1
         else:
             strict_majority_count += 1
-            resolved_rows.append((int(fhash), str(top1["label"])))
+            majority_rows.append((int(fhash), str(top1["label"])))
         audit_records.append(
             {
                 "feat_hash": str(fhash),
@@ -269,6 +296,7 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
             }
         )
 
+    RESULT_DIR.mkdir(parents=True, exist_ok=True)
     with open(RESULT_DIR / "audit_vector_mau_thuan_tabular.json", "w", encoding="utf-8") as f:
         json.dump(
             {
@@ -283,7 +311,13 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
             indent=2,
         )
 
-    majority_labels = pd.DataFrame(resolved_rows, columns=["_feat_hash", "label"])
+    if majority_rows:
+        maj_df = pd.DataFrame(majority_rows, columns=["_feat_hash", "label"])
+        maj_df["_feat_hash"] = maj_df["_feat_hash"].astype(single_df["_feat_hash"].dtype)
+        majority_labels = pd.concat([single_df, maj_df], ignore_index=True)
+    else:
+        majority_labels = single_df.reset_index(drop=True)
+
     conflicting_vectors = strict_majority_count + tied_dropped_count
     conflict_rows_merged = len(df_top) - exact_rows_removed - len(majority_labels)
 
@@ -293,6 +327,24 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
     df_train, df_val, df_test = group_stratified_split_70_15_15(df_clean, group_ids=None, label_col="label")
     out_dir = PROC_DIR / "nhom_tabular" / "disease_symptom_extensive"
     split_hashes = save_split_outputs(out_dir, df_clean, df_train, df_val, df_test)
+
+    # Lưu danh sách lớp đã chọn để dễ kiểm toán và tra cứu
+    with open(out_dir / "selected_classes.json", "w", encoding="utf-8") as f:
+        json.dump(
+            {
+                "top_n_classes": top_n_classes,
+                "extra_random_classes": extra_random_classes,
+                "min_raw_samples_for_extra": min_raw_samples_for_extra,
+                "random_state": seed,
+                "eligible_extra_pool_count": len(eligible_extra_pool),
+                "total_selected_classes": len(selected_labels),
+                "top_classes": top_labels,
+                "extra_random_classes_list": extra_labels,
+            },
+            f,
+            ensure_ascii=False,
+            indent=2,
+        )
 
     def row_hashes(frame: pd.DataFrame) -> set:
         return set(pd.util.hash_pandas_object(frame[feat_cols], index=False).tolist())
@@ -305,7 +357,8 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
         "group": "nhom_tabular",
         "raw_rows": raw_rows,
         "missing_or_invalid_removed": missing_invalid_removed,
-        "outside_top50_removed": outside_top50_removed,
+        "outside_top50_removed": outside_selected_removed,
+        "outside_selected_classes_removed": outside_selected_removed,
         "exact_duplicates_removed": exact_rows_removed,
         "near_duplicates_removed": 0,
         "conflicting_vectors_merged": strict_majority_count,
@@ -319,15 +372,27 @@ def process_disease_symptom_extensive(top_n_classes: int = 50) -> Tuple[Dict[str
         "test_rows": len(df_test),
         "leakage_overlap_rows": overlap,
     }
+    policy_str = (
+        f"keep_top{top_n_classes}_plus_random{extra_random_classes}_minraw{min_raw_samples_for_extra}_keep_strict_majority_drop_ties"
+        if extra_random_classes > 0
+        else f"filter_top{top_n_classes}_keep_strict_majority_drop_ties"
+    )
     audit_detail = {
         "dataset": "disease_symptom_extensive",
-        "policy": "filter_top50_keep_strict_majority_drop_ties",
+        "policy": policy_str,
+        "selection_config": {
+            "top_n_classes": top_n_classes,
+            "extra_random_classes": extra_random_classes,
+            "min_raw_samples_for_extra": min_raw_samples_for_extra,
+            "eligible_extra_pool_count": len(eligible_extra_pool),
+            "total_selected_classes": len(selected_labels),
+        },
         "raw_hashes": {"DiseaseSymptomExtensive.parquet": file_sha256(src)},
         "split_hashes": split_hashes,
         "conflicting_vectors_count": conflicting_vectors,
         "strict_majority_kept": strict_majority_count,
         "tied_vectors_dropped": tied_dropped_count,
-        "total_rows_after_top50": len(df_top),
+        "total_rows_after_selection": len(df_top),
     }
     return stats, audit_detail
 
@@ -354,7 +419,12 @@ def main() -> None:
         {"train.csv": file_sha256(s2diag_tr), "test.csv": file_sha256(s2diag_te)},
     )
 
-    ext_stats, ext_audit = process_disease_symptom_extensive(top_n_classes=50)
+    ext_stats, ext_audit = process_disease_symptom_extensive(
+        top_n_classes=50,
+        extra_random_classes=400,
+        min_raw_samples_for_extra=20,
+        seed=RANDOM_STATE,
+    )
 
     stats = [s2d_stats, s2diag_stats, ext_stats]
     RESULT_DIR.mkdir(parents=True, exist_ok=True)
