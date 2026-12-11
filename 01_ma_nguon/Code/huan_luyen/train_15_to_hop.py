@@ -10,6 +10,7 @@ Pipeline huấn luyện và đánh giá 15 tổ hợp (3 datasets × 5 models) +
 from __future__ import annotations
 
 import argparse
+import gc
 import hashlib
 import json
 import logging
@@ -151,6 +152,31 @@ def load_dataset_splits(spec: Dict[str, str]) -> Tuple[Any, Any, Any, np.ndarray
     )
 
 
+_XGB_CUDA_CACHE: bool | None = None
+
+
+def _xgboost_cuda_available() -> bool:
+    global _XGB_CUDA_CACHE
+    if _XGB_CUDA_CACHE is not None:
+        return _XGB_CUDA_CACHE
+    try:
+        X_probe = np.array([[0.0, 1.0], [1.0, 0.0], [0.0, 0.0], [1.0, 1.0]], dtype=np.float32)
+        y_probe = np.array([0, 1, 0, 1], dtype=np.int32)
+        probe = XGBClassifier(
+            n_estimators=1,
+            max_depth=2,
+            tree_method="hist",
+            device="cuda",
+            eval_metric="logloss",
+            random_state=RANDOM_STATE,
+        )
+        probe.fit(X_probe, y_probe)
+        _XGB_CUDA_CACHE = True
+    except Exception:
+        _XGB_CUDA_CACHE = False
+    return _XGB_CUDA_CACHE
+
+
 def build_candidate_configs(model_key: str, ds_type: str) -> List[Dict[str, Any]]:
     if model_key == "naive_bayes":
         cls = ComplementNB if ds_type == "text" else MultinomialNB
@@ -166,6 +192,23 @@ def build_candidate_configs(model_key: str, ds_type: str) -> List[Dict[str, Any]
             for c in (0.5, 1.0, 2.0)
         ]
     if model_key == "random_forest":
+        if ds_type == "tabular":
+            # Giới hạn độ sâu & n_jobs hợp lý cho bài toán tabular 450 lớp (~95k mẫu) để tránh tràn RAM và phình file .joblib
+            return [
+                {
+                    "cls": RandomForestClassifier,
+                    "params": {
+                        "n_estimators": n,
+                        "max_depth": d,
+                        "min_samples_leaf": 1,
+                        "random_state": RANDOM_STATE,
+                        "n_jobs": 4,
+                    },
+                    "calibrated_cv": True,
+                }
+                for n in (80, 100)
+                for d in (45, 60)
+            ]
         return [
             {
                 "cls": RandomForestClassifier,
@@ -177,7 +220,9 @@ def build_candidate_configs(model_key: str, ds_type: str) -> List[Dict[str, Any]
         ]
     if model_key == "xgboost":
         colsample = 0.3 if ds_type == "text" else 0.8
-        n_list = (180, 250) if ds_type == "text" else (100, 180)
+        n_list = (180, 250) if ds_type == "text" else (80, 140)
+        use_cuda = ds_type == "tabular" and _xgboost_cuda_available()
+        base_extra: Dict[str, Any] = {"device": "cuda", "n_jobs": 4} if use_cuda else {"n_jobs": -1}
         return [
             {
                 "cls": XGBClassifier,
@@ -190,7 +235,7 @@ def build_candidate_configs(model_key: str, ds_type: str) -> List[Dict[str, Any]
                     "tree_method": "hist",
                     "random_state": RANDOM_STATE,
                     "eval_metric": "mlogloss",
-                    "n_jobs": -1,
+                    **base_extra,
                 },
                 "calibrated_cv": False,
             }
@@ -346,6 +391,10 @@ def tune_and_evaluate(
         t0 = time.perf_counter()
         clf = instantiate_estimator(cfg, ds_type, y_train, force_calibrate=False)
         clf.fit(X_train, y_train)
+        if isinstance(clf, XGBClassifier) and clf.get_params().get("device") == "cuda":
+            # Chuyển booster về CPU sau khi fit để suy luận trên CPU không cảnh báo và tương thích mọi máy
+            clf.set_params(device="cpu")
+            clf.get_booster().set_param({"device": "cpu"})
         fit_time = time.perf_counter() - t0
 
         val_pred = clf.predict(X_val)
@@ -356,6 +405,10 @@ def tune_and_evaluate(
             best_params = cfg["params"]
             best_fit_time = fit_time
             best_cfg = cfg
+        else:
+            del clf
+            if ds_type == "tabular":
+                gc.collect()
 
     # Với các mô hình Text có xác suất chưa hiệu chuẩn (LR/NB), thử thêm CV sigmoid và chỉ chọn nếu cải thiện Validation LogLoss
     if ds_type == "text" and model_key in ("logistic_regression", "naive_bayes"):
@@ -647,7 +700,7 @@ def main() -> None:
                 "label_encoder": le,
                 "metrics": {k: v for k, v in m.items() if k not in ("y_pred", "reliability_bins")},
             }
-            joblib.dump(bundle, ds_model_dir / f"{mk}.joblib")
+            joblib.dump(bundle, ds_model_dir / f"{mk}.joblib", compress=3)
 
             save_confusion_matrix_plot(
                 y_te, m["y_pred"], [str(c) for c in le.classes_],

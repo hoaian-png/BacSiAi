@@ -1,6 +1,6 @@
 {
-  "run_id": "run_20261203_161213",
-  "split_run_id": "split_20261203_161036",
+  "run_id": "run_20261211_123742",
+  "split_run_id": "split_20261211_094709",
   "dataset": "symptom_to_diagnosis",
   "model": "naive_bayes",
   "class_names": [
