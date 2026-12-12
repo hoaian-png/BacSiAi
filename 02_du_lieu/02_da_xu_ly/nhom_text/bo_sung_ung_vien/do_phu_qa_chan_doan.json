@@ -1,0 +1,448 @@
+{
+  "scan": {
+    "chatdoctor": {
+      "scanned": 112165,
+      "identifier_pattern": 2397,
+      "before_similarity": 176
+    },
+    "chatbot": {
+      "scanned": 256916,
+      "before_similarity": 378,
+      "identifier_pattern": 4808
+    },
+    "vimedaqa": {
+      "scanned": 39881
+    }
+  },
+  "reference_unique": {
+    "symptom2disease": 1153,
+    "previous_candidates": 269,
+    "symptom_to_diagnosis": 1060,
+    "vimedical_external_test": 678
+  },
+  "thresholds": {
+    "character_cosine": 0.8,
+    "word_trigram_containment": 0.75,
+    "min_trigrams": 8
+  },
+  "source_sha256": {
+    "https://huggingface.co/datasets/lavita/ChatDoctor-HealthCareMagic-100k/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet": "8a7c2759464574b93a5a3ec1458760ebcd459d328d3b595f10ae29f05cb04f8c",
+    "https://huggingface.co/datasets/ruslanmv/ai-medical-chatbot/resolve/refs%2Fconvert%2Fparquet/default/train/0000.parquet": "8f01b15b25855c9434f2c62903b1553893f268f400fdc01b022287716e4069bf",
+    "https://huggingface.co/datasets/tmnam20/ViMedAQA/resolve/refs%2Fconvert%2Fparquet/all/train/0000.parquet": "6998713c61c316c7b683578fe192500fbb635a184583a68e82de100b8b69bb44"
+  },
+  "branches": {
+    "symptom2disease": {
+      "Common Cold": {
+        "old_train": 35,
+        "flagged_old": 0,
+        "qa_candidates": 10,
+        "projected": 45,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 6,
+          "ruslanmv/ai-medical-chatbot": 4
+        }
+      },
+      "allergy": {
+        "old_train": 32,
+        "flagged_old": 4,
+        "qa_candidates": 39,
+        "projected": 67,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 18,
+          "ruslanmv/ai-medical-chatbot": 21
+        }
+      },
+      "Bronchial Asthma": {
+        "old_train": 33,
+        "flagged_old": 0,
+        "qa_candidates": 40,
+        "projected": 73,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 15,
+          "ruslanmv/ai-medical-chatbot": 25
+        }
+      },
+      "Fungal infection": {
+        "old_train": 36,
+        "flagged_old": 0,
+        "qa_candidates": 68,
+        "projected": 104,
+        "target": 130,
+        "by_source": {
+          "ruslanmv/ai-medical-chatbot": 68
+        }
+      },
+      "Psoriasis": {
+        "old_train": 34,
+        "flagged_old": 0,
+        "qa_candidates": 6,
+        "projected": 40,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 3,
+          "ruslanmv/ai-medical-chatbot": 3
+        }
+      },
+      "Impetigo": {
+        "old_train": 36,
+        "flagged_old": 0,
+        "qa_candidates": 1,
+        "projected": 37,
+        "target": 130,
+        "by_source": {
+          "ruslanmv/ai-medical-chatbot": 1
+        }
+      },
+      "Chicken pox": {
+        "old_train": 35,
+        "flagged_old": 0,
+        "qa_candidates": 9,
+        "projected": 44,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 4,
+          "ruslanmv/ai-medical-chatbot": 5
+        }
+      },
+      "Malaria": {
+        "old_train": 28,
+        "flagged_old": 0,
+        "qa_candidates": 6,
+        "projected": 34,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 1,
+          "ruslanmv/ai-medical-chatbot": 5
+        }
+      },
+      "drug reaction": {
+        "old_train": 36,
+        "flagged_old": 36,
+        "qa_candidates": 1,
+        "projected": 1,
+        "target": 130,
+        "by_source": {
+          "ruslanmv/ai-medical-chatbot": 1
+        }
+      },
+      "peptic ulcer disease": {
+        "old_train": 34,
+        "flagged_old": 0,
+        "qa_candidates": 35,
+        "projected": 69,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 19,
+          "ruslanmv/ai-medical-chatbot": 16
+        }
+      },
+      "gastroesophageal reflux disease": {
+        "old_train": 32,
+        "flagged_old": 0,
+        "qa_candidates": 20,
+        "projected": 52,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 10,
+          "ruslanmv/ai-medical-chatbot": 10
+        }
+      },
+      "Dimorphic Hemorrhoids": {
+        "old_train": 28,
+        "flagged_old": 0,
+        "qa_candidates": 0,
+        "projected": 28,
+        "target": 110,
+        "by_source": {}
+      },
+      "Jaundice": {
+        "old_train": 22,
+        "flagged_old": 0,
+        "qa_candidates": 5,
+        "projected": 27,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 3,
+          "ruslanmv/ai-medical-chatbot": 2
+        }
+      },
+      "Migraine": {
+        "old_train": 23,
+        "flagged_old": 0,
+        "qa_candidates": 21,
+        "projected": 44,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 8,
+          "ruslanmv/ai-medical-chatbot": 13
+        }
+      },
+      "Hypertension": {
+        "old_train": 33,
+        "flagged_old": 0,
+        "qa_candidates": 60,
+        "projected": 93,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 28,
+          "ruslanmv/ai-medical-chatbot": 32
+        }
+      },
+      "Cervical spondylosis": {
+        "old_train": 34,
+        "flagged_old": 0,
+        "qa_candidates": 6,
+        "projected": 40,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 1,
+          "ruslanmv/ai-medical-chatbot": 5
+        }
+      },
+      "Acne": {
+        "old_train": 29,
+        "flagged_old": 0,
+        "qa_candidates": 23,
+        "projected": 52,
+        "target": 100,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 12,
+          "ruslanmv/ai-medical-chatbot": 11
+        }
+      },
+      "Arthritis": {
+        "old_train": 30,
+        "flagged_old": 0,
+        "qa_candidates": 31,
+        "projected": 61,
+        "target": 100,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 13,
+          "ruslanmv/ai-medical-chatbot": 18
+        }
+      },
+      "diabetes": {
+        "old_train": 33,
+        "flagged_old": 0,
+        "qa_candidates": 21,
+        "projected": 54,
+        "target": 100,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 9,
+          "ruslanmv/ai-medical-chatbot": 12
+        }
+      },
+      "Varicose Veins": {
+        "old_train": 36,
+        "flagged_old": 0,
+        "qa_candidates": 5,
+        "projected": 41,
+        "target": 100,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 1,
+          "ruslanmv/ai-medical-chatbot": 4
+        }
+      }
+    },
+    "symptom_to_diagnosis": {
+      "common cold": {
+        "old_train": 34,
+        "flagged_old": 0,
+        "qa_candidates": 10,
+        "projected": 44,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 6,
+          "ruslanmv/ai-medical-chatbot": 4
+        }
+      },
+      "allergy": {
+        "old_train": 31,
+        "flagged_old": 4,
+        "qa_candidates": 39,
+        "projected": 66,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 18,
+          "ruslanmv/ai-medical-chatbot": 21
+        }
+      },
+      "bronchial asthma": {
+        "old_train": 35,
+        "flagged_old": 0,
+        "qa_candidates": 40,
+        "projected": 75,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 15,
+          "ruslanmv/ai-medical-chatbot": 25
+        }
+      },
+      "fungal infection": {
+        "old_train": 33,
+        "flagged_old": 0,
+        "qa_candidates": 68,
+        "projected": 101,
+        "target": 130,
+        "by_source": {
+          "ruslanmv/ai-medical-chatbot": 68
+        }
+      },
+      "psoriasis": {
+        "old_train": 34,
+        "flagged_old": 0,
+        "qa_candidates": 6,
+        "projected": 40,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 3,
+          "ruslanmv/ai-medical-chatbot": 3
+        }
+      },
+      "impetigo": {
+        "old_train": 35,
+        "flagged_old": 0,
+        "qa_candidates": 1,
+        "projected": 36,
+        "target": 130,
+        "by_source": {
+          "ruslanmv/ai-medical-chatbot": 1
+        }
+      },
+      "chicken pox": {
+        "old_train": 34,
+        "flagged_old": 0,
+        "qa_candidates": 9,
+        "projected": 43,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 4,
+          "ruslanmv/ai-medical-chatbot": 5
+        }
+      },
+      "malaria": {
+        "old_train": 31,
+        "flagged_old": 0,
+        "qa_candidates": 6,
+        "projected": 37,
+        "target": 130,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 1,
+          "ruslanmv/ai-medical-chatbot": 5
+        }
+      },
+      "drug reaction": {
+        "old_train": 33,
+        "flagged_old": 33,
+        "qa_candidates": 1,
+        "projected": 1,
+        "target": 130,
+        "by_source": {
+          "ruslanmv/ai-medical-chatbot": 1
+        }
+      },
+      "peptic ulcer disease": {
+        "old_train": 30,
+        "flagged_old": 0,
+        "qa_candidates": 35,
+        "projected": 65,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 19,
+          "ruslanmv/ai-medical-chatbot": 16
+        }
+      },
+      "gastroesophageal reflux disease": {
+        "old_train": 30,
+        "flagged_old": 0,
+        "qa_candidates": 20,
+        "projected": 50,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 10,
+          "ruslanmv/ai-medical-chatbot": 10
+        }
+      },
+      "jaundice": {
+        "old_train": 22,
+        "flagged_old": 0,
+        "qa_candidates": 5,
+        "projected": 27,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 3,
+          "ruslanmv/ai-medical-chatbot": 2
+        }
+      },
+      "migraine": {
+        "old_train": 30,
+        "flagged_old": 0,
+        "qa_candidates": 21,
+        "projected": 51,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 8,
+          "ruslanmv/ai-medical-chatbot": 13
+        }
+      },
+      "hypertension": {
+        "old_train": 32,
+        "flagged_old": 0,
+        "qa_candidates": 60,
+        "projected": 92,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 28,
+          "ruslanmv/ai-medical-chatbot": 32
+        }
+      },
+      "cervical spondylosis": {
+        "old_train": 35,
+        "flagged_old": 0,
+        "qa_candidates": 6,
+        "projected": 41,
+        "target": 110,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 1,
+          "ruslanmv/ai-medical-chatbot": 5
+        }
+      },
+      "arthritis": {
+        "old_train": 36,
+        "flagged_old": 0,
+        "qa_candidates": 31,
+        "projected": 67,
+        "target": 100,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 13,
+          "ruslanmv/ai-medical-chatbot": 18
+        }
+      },
+      "diabetes": {
+        "old_train": 32,
+        "flagged_old": 0,
+        "qa_candidates": 21,
+        "projected": 53,
+        "target": 100,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 9,
+          "ruslanmv/ai-medical-chatbot": 12
+        }
+      },
+      "varicose veins": {
+        "old_train": 34,
+        "flagged_old": 0,
+        "qa_candidates": 5,
+        "projected": 39,
+        "target": 100,
+        "by_source": {
+          "lavita/ChatDoctor-HealthCareMagic-100k": 1,
+          "ruslanmv/ai-medical-chatbot": 4
+        }
+      }
+    }
+  }
+}

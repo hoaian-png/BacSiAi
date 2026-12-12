@@ -1,0 +1,338 @@
+{
+  "scan": {
+    "scanned_default": 7009,
+    "scanned_disease": 14121,
+    "scanned_drug": 8802,
+    "scanned_notlath_train": 2100,
+    "notlath_near_reference_removed": 0
+  },
+  "branches": {
+    "symptom2disease": {
+      "Common Cold": {
+        "train": 35,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 35,
+        "target": 130
+      },
+      "allergy": {
+        "train": 32,
+        "flagged": 4,
+        "candidates": 0,
+        "projected": 28,
+        "target": 130
+      },
+      "Bronchial Asthma": {
+        "train": 33,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 33,
+        "target": 130
+      },
+      "Pneumonia": {
+        "train": 30,
+        "flagged": 0,
+        "candidates": 100,
+        "projected": 130,
+        "target": 130
+      },
+      "Fungal infection": {
+        "train": 36,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 36,
+        "target": 130
+      },
+      "Psoriasis": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 34,
+        "target": 130
+      },
+      "Impetigo": {
+        "train": 36,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 36,
+        "target": 130
+      },
+      "Chicken pox": {
+        "train": 35,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 35,
+        "target": 130
+      },
+      "Dengue": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 96,
+        "projected": 130,
+        "target": 130
+      },
+      "Malaria": {
+        "train": 28,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 28,
+        "target": 130
+      },
+      "Typhoid": {
+        "train": 36,
+        "flagged": 0,
+        "candidates": 72,
+        "projected": 108,
+        "target": 130
+      },
+      "drug reaction": {
+        "train": 36,
+        "flagged": 36,
+        "candidates": 0,
+        "projected": 0,
+        "target": 130
+      },
+      "peptic ulcer disease": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 34,
+        "target": 110
+      },
+      "gastroesophageal reflux disease": {
+        "train": 32,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 32,
+        "target": 110
+      },
+      "Dimorphic Hemorrhoids": {
+        "train": 28,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 28,
+        "target": 110
+      },
+      "Jaundice": {
+        "train": 22,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 22,
+        "target": 110
+      },
+      "Migraine": {
+        "train": 23,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 23,
+        "target": 110
+      },
+      "Hypertension": {
+        "train": 33,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 33,
+        "target": 110
+      },
+      "Cervical spondylosis": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 34,
+        "target": 110
+      },
+      "Acne": {
+        "train": 29,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 29,
+        "target": 100
+      },
+      "Arthritis": {
+        "train": 30,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 30,
+        "target": 100
+      },
+      "diabetes": {
+        "train": 33,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 33,
+        "target": 100
+      },
+      "urinary tract infection": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 1,
+        "projected": 35,
+        "target": 100
+      },
+      "Varicose Veins": {
+        "train": 36,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 36,
+        "target": 100
+      }
+    },
+    "symptom_to_diagnosis": {
+      "common cold": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 34,
+        "target": 130
+      },
+      "allergy": {
+        "train": 31,
+        "flagged": 4,
+        "candidates": 0,
+        "projected": 27,
+        "target": 130
+      },
+      "bronchial asthma": {
+        "train": 35,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 35,
+        "target": 130
+      },
+      "pneumonia": {
+        "train": 32,
+        "flagged": 0,
+        "candidates": 98,
+        "projected": 130,
+        "target": 130
+      },
+      "fungal infection": {
+        "train": 33,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 33,
+        "target": 130
+      },
+      "psoriasis": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 34,
+        "target": 130
+      },
+      "impetigo": {
+        "train": 35,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 35,
+        "target": 130
+      },
+      "chicken pox": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 34,
+        "target": 130
+      },
+      "dengue": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 96,
+        "projected": 130,
+        "target": 130
+      },
+      "malaria": {
+        "train": 31,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 31,
+        "target": 130
+      },
+      "typhoid": {
+        "train": 32,
+        "flagged": 0,
+        "candidates": 72,
+        "projected": 104,
+        "target": 130
+      },
+      "drug reaction": {
+        "train": 33,
+        "flagged": 33,
+        "candidates": 0,
+        "projected": 0,
+        "target": 130
+      },
+      "peptic ulcer disease": {
+        "train": 30,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 30,
+        "target": 110
+      },
+      "gastroesophageal reflux disease": {
+        "train": 30,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 30,
+        "target": 110
+      },
+      "jaundice": {
+        "train": 22,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 22,
+        "target": 110
+      },
+      "migraine": {
+        "train": 30,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 30,
+        "target": 110
+      },
+      "hypertension": {
+        "train": 32,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 32,
+        "target": 110
+      },
+      "cervical spondylosis": {
+        "train": 35,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 35,
+        "target": 110
+      },
+      "arthritis": {
+        "train": 36,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 36,
+        "target": 100
+      },
+      "diabetes": {
+        "train": 32,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 32,
+        "target": 100
+      },
+      "urinary tract infection": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 1,
+        "projected": 35,
+        "target": 100
+      },
+      "varicose veins": {
+        "train": 34,
+        "flagged": 0,
+        "candidates": 0,
+        "projected": 34,
+        "target": 100
+      }
+    }
+  },
+  "notlath_train_sha256": "47986f64bdd9b0ffaaf0f2455c9987c580c357eca2c0e39dbb8d26346559e432"
+}

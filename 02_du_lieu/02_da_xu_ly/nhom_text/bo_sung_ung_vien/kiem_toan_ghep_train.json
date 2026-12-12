@@ -1,0 +1,282 @@
+{
+  "cap": 50,
+  "source_scan": {
+    "lavita/ChatDoctor-HealthCareMagic-100k": 112165,
+    "ruslanmv/ai-medical-chatbot": 256916
+  },
+  "rare_keyword_hits": {
+    "dimorphic hemorrhoids": 1211,
+    "impetigo": 154,
+    "drug reaction": 485
+  },
+  "screen_rejections": {
+    "answer": 1966,
+    "question": 95,
+    "duplicate_or_similar": 4
+  },
+  "manual_rare_rejections": [
+    "ambiguous pyoderma/impetigo formulation",
+    "patient already gives a misspelling of the diagnosis",
+    "impetigo is mentioned as a treatment example"
+  ],
+  "branches": {
+    "symptom2disease": {
+      "before": 773,
+      "after": 982,
+      "removed_allergy": 4,
+      "added": 213,
+      "by_source": {
+        "doctor_qa": 163,
+        "synthetic_label": 50
+      },
+      "by_label": {
+        "Acne": {
+          "before": 29,
+          "added": 13,
+          "after": 42
+        },
+        "Arthritis": {
+          "before": 30,
+          "added": 20,
+          "after": 50
+        },
+        "Bronchial Asthma": {
+          "before": 33,
+          "added": 13,
+          "after": 46
+        },
+        "Cervical spondylosis": {
+          "before": 34,
+          "added": 5,
+          "after": 39
+        },
+        "Chicken pox": {
+          "before": 35,
+          "added": 2,
+          "after": 37
+        },
+        "Common Cold": {
+          "before": 35,
+          "added": 4,
+          "after": 39
+        },
+        "Dengue": {
+          "before": 34,
+          "added": 16,
+          "after": 50
+        },
+        "Dimorphic Hemorrhoids": {
+          "before": 28,
+          "added": 0,
+          "after": 28
+        },
+        "Fungal infection": {
+          "before": 36,
+          "added": 14,
+          "after": 50
+        },
+        "Hypertension": {
+          "before": 33,
+          "added": 17,
+          "after": 50
+        },
+        "Impetigo": {
+          "before": 36,
+          "added": 1,
+          "after": 37
+        },
+        "Jaundice": {
+          "before": 22,
+          "added": 3,
+          "after": 25
+        },
+        "Malaria": {
+          "before": 28,
+          "added": 2,
+          "after": 30
+        },
+        "Migraine": {
+          "before": 23,
+          "added": 9,
+          "after": 32
+        },
+        "Pneumonia": {
+          "before": 30,
+          "added": 20,
+          "after": 50
+        },
+        "Psoriasis": {
+          "before": 34,
+          "added": 2,
+          "after": 36
+        },
+        "Typhoid": {
+          "before": 36,
+          "added": 14,
+          "after": 50
+        },
+        "Varicose Veins": {
+          "before": 36,
+          "added": 3,
+          "after": 39
+        },
+        "allergy": {
+          "before": 32,
+          "added": 19,
+          "after": 47
+        },
+        "diabetes": {
+          "before": 33,
+          "added": 11,
+          "after": 44
+        },
+        "drug reaction": {
+          "before": 36,
+          "added": 3,
+          "after": 39
+        },
+        "gastroesophageal reflux disease": {
+          "before": 32,
+          "added": 9,
+          "after": 41
+        },
+        "peptic ulcer disease": {
+          "before": 34,
+          "added": 13,
+          "after": 47
+        },
+        "urinary tract infection": {
+          "before": 34,
+          "added": 0,
+          "after": 34
+        }
+      },
+      "before_train_sha256": "e476dd7543827b4f71b64a18a5db15be298c82c8d3e173f1aac5a05595c4d957",
+      "after_train_sha256": "3e129b45151566d1d24a9c3e1ef3875b81978c7a9237a3d72a08d9e2d948899a"
+    },
+    "symptom_to_diagnosis": {
+      "before": 713,
+      "after": 906,
+      "removed_allergy": 4,
+      "added": 197,
+      "by_source": {
+        "doctor_qa": 145,
+        "synthetic_label": 52
+      },
+      "by_label": {
+        "allergy": {
+          "before": 31,
+          "added": 19,
+          "after": 46
+        },
+        "arthritis": {
+          "before": 36,
+          "added": 14,
+          "after": 50
+        },
+        "bronchial asthma": {
+          "before": 35,
+          "added": 13,
+          "after": 48
+        },
+        "cervical spondylosis": {
+          "before": 35,
+          "added": 5,
+          "after": 40
+        },
+        "chicken pox": {
+          "before": 34,
+          "added": 2,
+          "after": 36
+        },
+        "common cold": {
+          "before": 34,
+          "added": 4,
+          "after": 38
+        },
+        "dengue": {
+          "before": 34,
+          "added": 16,
+          "after": 50
+        },
+        "diabetes": {
+          "before": 32,
+          "added": 11,
+          "after": 43
+        },
+        "drug reaction": {
+          "before": 33,
+          "added": 3,
+          "after": 36
+        },
+        "fungal infection": {
+          "before": 33,
+          "added": 14,
+          "after": 47
+        },
+        "gastroesophageal reflux disease": {
+          "before": 30,
+          "added": 9,
+          "after": 39
+        },
+        "hypertension": {
+          "before": 32,
+          "added": 18,
+          "after": 50
+        },
+        "impetigo": {
+          "before": 35,
+          "added": 1,
+          "after": 36
+        },
+        "jaundice": {
+          "before": 22,
+          "added": 3,
+          "after": 25
+        },
+        "malaria": {
+          "before": 31,
+          "added": 2,
+          "after": 33
+        },
+        "migraine": {
+          "before": 30,
+          "added": 9,
+          "after": 39
+        },
+        "peptic ulcer disease": {
+          "before": 30,
+          "added": 13,
+          "after": 43
+        },
+        "pneumonia": {
+          "before": 32,
+          "added": 18,
+          "after": 50
+        },
+        "psoriasis": {
+          "before": 34,
+          "added": 2,
+          "after": 36
+        },
+        "typhoid": {
+          "before": 32,
+          "added": 18,
+          "after": 50
+        },
+        "urinary tract infection": {
+          "before": 34,
+          "added": 0,
+          "after": 34
+        },
+        "varicose veins": {
+          "before": 34,
+          "added": 3,
+          "after": 37
+        }
+      },
+      "before_train_sha256": "8c53d9cf9c5cc6521a899ec0791b1e3f745fafa38a517c02f130a79a8fe046cc",
+      "after_train_sha256": "8d3afdd77f5f4cde18af6f58093ed0e6728f8f7794590b715a00af69f096083e"
+    }
+  }
+}
