@@ -1,0 +1,1454 @@
+{
+  "model_sha256": "c0abd6b2e8952edf3d8c0c119cf3f6de4dab531b4d93d802a6362d38ffeaf263",
+  "groups": {
+    "overall": {
+      "n": 50,
+      "correct": 31,
+      "wrong": 19,
+      "accuracy": 0.62
+    },
+    "easy": {
+      "n": 15,
+      "correct": 14,
+      "wrong": 1,
+      "accuracy": 0.9333333333333333
+    },
+    "medium": {
+      "n": 20,
+      "correct": 8,
+      "wrong": 12,
+      "accuracy": 0.4
+    },
+    "hard": {
+      "n": 15,
+      "correct": 9,
+      "wrong": 6,
+      "accuracy": 0.6
+    },
+    "in_scope_top1": {
+      "n": 45,
+      "correct": 28,
+      "wrong": 17,
+      "accuracy": 0.6222222222222222
+    },
+    "in_scope_top3": {
+      "n": 45,
+      "correct": 40,
+      "wrong": 5,
+      "accuracy": 0.8888888888888888
+    },
+    "out_of_scope": {
+      "n": 5,
+      "correct": 3,
+      "wrong": 2,
+      "accuracy": 0.6
+    }
+  },
+  "cases": [
+    {
+      "id": 1,
+      "question": "Tôi bị sốt cao đột ngột, đau đầu dữ dội, đau nhức hốc mắt, đau mỏi cơ khớp và nổi phát ban đỏ trên da.",
+      "expected": "Dengue",
+      "session_id": "before_hf-01-b420ade282b540a9bd0fd58aa44c6e1b",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 59.39
+        },
+        {
+          "disease_en": "Chicken pox",
+          "disease_vi": "Thủy đậu",
+          "description_vi": "Bệnh truyền nhiễm do virus Varicella-Zoster, đặc trưng bởi sốt nhẹ và nổi mụn nước toàn thân. Cần cách ly và khám Da liễu / Nội tổng quát.",
+          "confidence": 24.19
+        },
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 4.41
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 2,
+      "question": "Mấy hôm nay tôi đi tiểu buốt, tiểu rắt liên tục, nước tiểu đục và đau tức vùng bụng dưới.",
+      "expected": "urinary tract infection",
+      "session_id": "before_hf-02-9d75e6965a35459cb54d3c33957d7221",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "urinary tract infection",
+          "disease_vi": "Nhiễm trùng đường tiết niệu",
+          "description_vi": "Nhiễm khuẩn đường tiết niệu gây tiểu buốt, tiểu rắt, đau vùng bụng dưới. Cần uống đủ nước và khám Tiết niệu.",
+          "confidence": 36.8
+        },
+        {
+          "disease_en": "diabetes",
+          "disease_vi": "Tiểu đường",
+          "description_vi": "Rối loạn chuyển hóa đường huyết mạn tính gây khát nước nhiều, tiểu nhiều, mệt mỏi. Nên xét nghiệm đường huyết tại chuyên khoa Nội tiết.",
+          "confidence": 17.64
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 13.65
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 3,
+      "question": "Tôi thường xuyên bị ợ nóng, ợ chua, cảm giác trào ngược axit lên cổ họng và đau rát vùng thượng vị sau khi ăn.",
+      "expected": "gastroesophageal reflux disease",
+      "session_id": "before_hf-03-bc20ec4290d74aa2a5d0e52e797f6854",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "gastroesophageal reflux disease",
+          "disease_vi": "Trào ngược dạ dày thực quản",
+          "description_vi": "Trào ngược dịch vị dạ dày lên thực quản gây ợ nóng, đau rát thượng vị, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 51.81
+        },
+        {
+          "disease_en": "Migraine",
+          "disease_vi": "Đau nửa đầu",
+          "description_vi": "Chứng đau nửa đầu nguyên phát, thường đau theo nhịp mạch kèm buồn nôn hoặc nhạy cảm ánh sáng/âm thanh. Nên khám chuyên khoa Thần kinh.",
+          "confidence": 35.6
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 3.57
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 4,
+      "question": "Tôi bị hắt hơi liên tục, sổ mũi, nghẹt mũi, đau rát cổ họng và hơi mệt mỏi.",
+      "expected": "Common Cold",
+      "session_id": "before_hf-04-e02822333f8148bf9430c715f2345e7d",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "allergy",
+          "disease_vi": "Dị ứng",
+          "description_vi": "Phản ứng quá mẫn của hệ miễn dịch gây ngứa, nổi mẩn, hắt hơi hoặc chảy nước mũi. Nên tránh dị nguyên và khám Dị ứng / Da liễu.",
+          "confidence": 80.58
+        },
+        {
+          "disease_en": "Common Cold",
+          "disease_vi": "Cảm lạnh thông thường",
+          "description_vi": "Nhiễm virus đường hô hấp trên mức độ nhẹ với hắt hơi, sổ mũi, đau họng. Nghỉ ngơi, uống đủ nước và theo dõi thêm.",
+          "confidence": 4.27
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 2.6
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 5,
+      "question": "Cơ thể tôi nổi nhiều mụn nước nhỏ gây ngứa khắp lưng và mặt, kèm theo sốt nhẹ và mệt mỏi.",
+      "expected": "Chicken pox",
+      "session_id": "before_hf-05-1fee91fb5c5b4fb480567bce0b74bc49",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Chicken pox",
+          "disease_vi": "Thủy đậu",
+          "description_vi": "Bệnh truyền nhiễm do virus Varicella-Zoster, đặc trưng bởi sốt nhẹ và nổi mụn nước toàn thân. Cần cách ly và khám Da liễu / Nội tổng quát.",
+          "confidence": 29.36
+        },
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 22.03
+        },
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 9.42
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 6,
+      "question": "Da và lòng trắng mắt tôi bị vàng rõ rệt, người mệt mỏi, chán ăn, buồn nôn và nước tiểu sẫm màu.",
+      "expected": "Jaundice",
+      "session_id": "before_hf-06-5520dd49466a444b925555d9166d124b",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Jaundice",
+          "disease_vi": "Vàng da (rối loạn gan mật)",
+          "description_vi": "Dấu hiệu vàng da/mắt liên quan đến tăng bilirubin máu, thường gặp trong bệnh lý gan mật. Cần khám chuyên khoa Gan mật sớm.",
+          "confidence": 32.25
+        },
+        {
+          "disease_en": "urinary tract infection",
+          "disease_vi": "Nhiễm trùng đường tiết niệu",
+          "description_vi": "Nhiễm khuẩn đường tiết niệu gây tiểu buốt, tiểu rắt, đau vùng bụng dưới. Cần uống đủ nước và khám Tiết niệu.",
+          "confidence": 31.7
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 4.49
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 7,
+      "question": "Tôi bị sốt cao từng cơn kèm ớn lạnh run người, sau đó đổ mồ hôi đầm đìa, đau đầu và buồn nôn.",
+      "expected": "Malaria",
+      "session_id": "before_hf-07-199527cd72aa4cdf96f0e4154675ec78",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Malaria",
+          "disease_vi": "Sốt rét",
+          "description_vi": "Bệnh truyền nhiễm do ký sinh trùng lây qua muỗi, thường gây sốt cao, ớn lạnh, đau đầu và buồn nôn. Nên khám chuyên khoa Truyền nhiễm / Nội tổng quát.",
+          "confidence": 46.12
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 17.93
+        },
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 14.9
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 8,
+      "question": "Tôi bị đau nửa đầu dữ dội giật theo nhịp mạch, kèm buồn nôn, mờ mắt và rất sợ ánh sáng mạnh.",
+      "expected": "Migraine",
+      "session_id": "before_hf-08-77ad50abcdb04c938b4dc3d9dbf2f087",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Migraine",
+          "disease_vi": "Đau nửa đầu",
+          "description_vi": "Chứng đau nửa đầu nguyên phát, thường đau theo nhịp mạch kèm buồn nôn hoặc nhạy cảm ánh sáng/âm thanh. Nên khám chuyên khoa Thần kinh.",
+          "confidence": 80.28
+        },
+        {
+          "disease_en": "Hypertension",
+          "disease_vi": "Tăng huyết áp",
+          "description_vi": "Tình trạng huyết áp tăng cao kéo dài, có thể gây đau đầu, chóng mặt. Cần đo huyết áp định kỳ và khám Tim mạch.",
+          "confidence": 4.42
+        },
+        {
+          "disease_en": "diabetes",
+          "disease_vi": "Tiểu đường",
+          "description_vi": "Rối loạn chuyển hóa đường huyết mạn tính gây khát nước nhiều, tiểu nhiều, mệt mỏi. Nên xét nghiệm đường huyết tại chuyên khoa Nội tiết.",
+          "confidence": 2.16
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 9,
+      "question": "Tôi bị sốt cao, ớn lạnh, ho nhiều có đờm đặc, đau tức ngực khi thở và cảm thấy khó thở.",
+      "expected": "Pneumonia",
+      "session_id": "before_hf-09-dfd329c6b7a34c20af78949efa723a27",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Pneumonia",
+          "disease_vi": "Viêm phổi",
+          "description_vi": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
+          "confidence": 51.35
+        },
+        {
+          "disease_en": "Bronchial Asthma",
+          "disease_vi": "Hen phế quản",
+          "description_vi": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
+          "confidence": 41.48
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 1.18
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 10,
+      "question": "Gần đây tôi rất hay khát nước, đi tiểu nhiều lần cả ban đêm, ăn nhiều nhưng vẫn sụt cân nhanh và mờ mắt.",
+      "expected": "diabetes",
+      "session_id": "before_hf-10-440e8b2f908a427198203fd8354ae746",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "diabetes",
+          "disease_vi": "Tiểu đường",
+          "description_vi": "Rối loạn chuyển hóa đường huyết mạn tính gây khát nước nhiều, tiểu nhiều, mệt mỏi. Nên xét nghiệm đường huyết tại chuyên khoa Nội tiết.",
+          "confidence": 59.81
+        },
+        {
+          "disease_en": "Migraine",
+          "disease_vi": "Đau nửa đầu",
+          "description_vi": "Chứng đau nửa đầu nguyên phát, thường đau theo nhịp mạch kèm buồn nôn hoặc nhạy cảm ánh sáng/âm thanh. Nên khám chuyên khoa Thần kinh.",
+          "confidence": 22.6
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 6.9
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 11,
+      "question": "Da mặt và lưng tôi nổi rất nhiều mụn trứng cá, mụn đầu đen và mụn bọc sưng đỏ có mủ.",
+      "expected": "Acne",
+      "session_id": "before_hf-11-5af460dde77447d4adb681eef42833c6",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Acne",
+          "disease_vi": "Mụn trứng cá",
+          "description_vi": "Tình trạng viêm nang lông tuyến bã gây mụn đầu đen, mụn bọc hoặc mụn mủ ở mặt, lưng, ngực. Nên giữ da sạch và khám chuyên khoa Da liễu.",
+          "confidence": 59.58
+        },
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 17.5
+        },
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 3.49
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 12,
+      "question": "Hai khớp gối và khớp cổ tay tôi bị sưng đỏ, đau nhức, cứng khớp vào buổi sáng và rất khó cử động.",
+      "expected": "Arthritis",
+      "session_id": "before_hf-12-f272a11f86294ed4b6011485d2c960f6",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Arthritis",
+          "disease_vi": "Viêm khớp",
+          "description_vi": "Tình trạng viêm tại một hoặc nhiều khớp gây đau, sưng và cứng khớp. Nên khám chuyên khoa Cơ xương khớp.",
+          "confidence": 77.48
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 11.25
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 1.93
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 13,
+      "question": "Tôi thường xuyên lên cơn khó thở về đêm, thở khò khè thành tiếng, nặng tức ngực và ho khan kéo dài.",
+      "expected": "Bronchial Asthma",
+      "session_id": "before_hf-13-361c1fa5140b419ba6f8d7cbecc15e76",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Bronchial Asthma",
+          "disease_vi": "Hen phế quản",
+          "description_vi": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
+          "confidence": 44.04
+        },
+        {
+          "disease_en": "Pneumonia",
+          "disease_vi": "Viêm phổi",
+          "description_vi": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
+          "confidence": 42.09
+        },
+        {
+          "disease_en": "drug reaction",
+          "disease_vi": "Phản ứng / Dị ứng thuốc",
+          "description_vi": "Phản ứng bất lợi với thuốc (nổi ban, ngứa, khó chịu). Cần ngưng thuốc nghi ngờ và hỏi ý kiến bác sĩ ngay.",
+          "confidence": 2.19
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 14,
+      "question": "Trên da khuỷu tay và đầu gối xuất hiện nhiều mảng đỏ dày, bong tróc vẩy trắng bạc và rất ngứa.",
+      "expected": "Psoriasis",
+      "session_id": "before_hf-14-0c07ef7844494b4482b92e8c3b4771bd",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 65.12
+        },
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 17.13
+        },
+        {
+          "disease_en": "Chicken pox",
+          "disease_vi": "Thủy đậu",
+          "description_vi": "Bệnh truyền nhiễm do virus Varicella-Zoster, đặc trưng bởi sốt nhẹ và nổi mụn nước toàn thân. Cần cách ly và khám Da liễu / Nội tổng quát.",
+          "confidence": 3.31
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 15,
+      "question": "Tôi bị đau nhức vùng cổ vai gáy kéo dài, cứng cổ khi xoay đầu, kèm tê bì lan xuống cánh tay và chóng mặt.",
+      "expected": "Cervical spondylosis",
+      "session_id": "before_hf-15-377712bb08754377950c1179dd95d97d",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 44.86
+        },
+        {
+          "disease_en": "Hypertension",
+          "disease_vi": "Tăng huyết áp",
+          "description_vi": "Tình trạng huyết áp tăng cao kéo dài, có thể gây đau đầu, chóng mặt. Cần đo huyết áp định kỳ và khám Tim mạch.",
+          "confidence": 20.15
+        },
+        {
+          "disease_en": "Arthritis",
+          "disease_vi": "Viêm khớp",
+          "description_vi": "Tình trạng viêm tại một hoặc nhiều khớp gây đau, sưng và cứng khớp. Nên khám chuyên khoa Cơ xương khớp.",
+          "confidence": 14.16
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 16,
+      "question": "Tôi bị táo bón kéo dài, mỗi lần đi đại tiện thấy đau rát hậu môn, có máu tươi dính giấy và cảm giác có búi thịt lồi ra.",
+      "expected": "Dimorphic Hemorrhoids",
+      "session_id": "before_hf-16-c4af8d9ab1074bf3a0d5645ee8574c5d",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Dimorphic Hemorrhoids",
+          "disease_vi": "Bệnh trĩ hỗn hợp",
+          "description_vi": "Tình trạng giãn đám rối tĩnh mạch hậu môn hỗn hợp (nội và ngoại), gây đau rát, chảy máu khi đại tiện hoặc sa búi trĩ. Nên khám Tiêu hóa / Hậu môn trực tràng.",
+          "confidence": 58.31
+        },
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 12.8
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 6.18
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 17,
+      "question": "Vùng da ở bẹn và kẽ chân bị nổi mảng đỏ hình tròn có viền, rất ngứa ngáy và bong tróc da.",
+      "expected": "Fungal infection",
+      "session_id": "before_hf-17-989293fbb16246c4addd9a29d2e780e3",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 65.12
+        },
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 17.13
+        },
+        {
+          "disease_en": "Chicken pox",
+          "disease_vi": "Thủy đậu",
+          "description_vi": "Bệnh truyền nhiễm do virus Varicella-Zoster, đặc trưng bởi sốt nhẹ và nổi mụn nước toàn thân. Cần cách ly và khám Da liễu / Nội tổng quát.",
+          "confidence": 3.31
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 18,
+      "question": "Gần đây tôi hay bị đau đầu vùng chẩm, chóng mặt, xây xẩm mặt mày, hồi hộp tức ngực và khó tập trung.",
+      "expected": "Hypertension",
+      "session_id": "before_hf-18-ee0f04edd6c0440698fe275133632859",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Hypertension",
+          "disease_vi": "Tăng huyết áp",
+          "description_vi": "Tình trạng huyết áp tăng cao kéo dài, có thể gây đau đầu, chóng mặt. Cần đo huyết áp định kỳ và khám Tim mạch.",
+          "confidence": 62.32
+        },
+        {
+          "disease_en": "Pneumonia",
+          "disease_vi": "Viêm phổi",
+          "description_vi": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
+          "confidence": 19.18
+        },
+        {
+          "disease_en": "diabetes",
+          "disease_vi": "Tiểu đường",
+          "description_vi": "Rối loạn chuyển hóa đường huyết mạn tính gây khát nước nhiều, tiểu nhiều, mệt mỏi. Nên xét nghiệm đường huyết tại chuyên khoa Nội tiết.",
+          "confidence": 2.8
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 19,
+      "question": "Quanh miệng và mũi xuất hiện các vết loét nhỏ có mụn nước dễ vỡ, chảy dịch rồi đóng vẩy tiết màu vàng mật ong.",
+      "expected": "Impetigo",
+      "session_id": "before_hf-19-05748d466eb84bd9a194c5ebf6cdb60c",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 62.08
+        },
+        {
+          "disease_en": "Acne",
+          "disease_vi": "Mụn trứng cá",
+          "description_vi": "Tình trạng viêm nang lông tuyến bã gây mụn đầu đen, mụn bọc hoặc mụn mủ ở mặt, lưng, ngực. Nên giữ da sạch và khám chuyên khoa Da liễu.",
+          "confidence": 10.55
+        },
+        {
+          "disease_en": "allergy",
+          "disease_vi": "Dị ứng",
+          "description_vi": "Phản ứng quá mẫn của hệ miễn dịch gây ngứa, nổi mẩn, hắt hơi hoặc chảy nước mũi. Nên tránh dị nguyên và khám Dị ứng / Da liễu.",
+          "confidence": 5.78
+        }
+      ],
+      "correct": false,
+      "top3": false
+    },
+    {
+      "id": 20,
+      "question": "Tôi bị sốt cao kéo dài hơn một tuần, đau bụng âm ỉ, táo bón xen kẽ tiêu chảy, chán ăn, mệt mỏi và đau đầu.",
+      "expected": "Typhoid",
+      "session_id": "before_hf-20-85323cebc42c4c35bf9c822088de48c1",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 79.88
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 4.07
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 3.57
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 21,
+      "question": "Hai bắp chân tôi hay bị nặng mỏi, phù mắt cá chân về chiều, thường bị chuột rút ban đêm và nổi nhiều đường gân xanh ngoằn ngoèo.",
+      "expected": "Varicose Veins",
+      "session_id": "before_hf-21-c3f5c968331943acaffe8ca92781940c",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Varicose Veins",
+          "disease_vi": "Giãn tĩnh mạch",
+          "description_vi": "Suy giãn tĩnh mạch (thường ở chi dưới) gây nặng chân, nhức mỏi, nổi gân xanh ngoằn ngoèo hoặc phù mắt cá chân. Nên khám chuyên khoa Mạch máu / Tim mạch.",
+          "confidence": 26.48
+        },
+        {
+          "disease_en": "allergy",
+          "disease_vi": "Dị ứng",
+          "description_vi": "Phản ứng quá mẫn của hệ miễn dịch gây ngứa, nổi mẩn, hắt hơi hoặc chảy nước mũi. Nên tránh dị nguyên và khám Dị ứng / Da liễu.",
+          "confidence": 22.55
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 11.49
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 22,
+      "question": "Sau khi tiếp xúc với bụi và phấn hoa, tôi hắt hơi liên tục, ngứa mắt, chảy nước mũi trong và nổi mề đay ngứa trên da.",
+      "expected": "allergy",
+      "session_id": "before_hf-22-1b2bcf9d9c7d4d27b13975260fa3bbbc",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 31.92
+        },
+        {
+          "disease_en": "allergy",
+          "disease_vi": "Dị ứng",
+          "description_vi": "Phản ứng quá mẫn của hệ miễn dịch gây ngứa, nổi mẩn, hắt hơi hoặc chảy nước mũi. Nên tránh dị nguyên và khám Dị ứng / Da liễu.",
+          "confidence": 19.66
+        },
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 13.54
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 23,
+      "question": "Sau khi uống thuốc kháng sinh được hai tiếng, toàn thân tôi nổi mẩn đỏ, ngứa dữ dội, hơi đau dạ dày và khó chịu.",
+      "expected": "drug reaction",
+      "session_id": "before_hf-23-50ec892f2c9843f5bf8a2b4bf4e8e969",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 23.31
+        },
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 20.87
+        },
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 13.71
+        }
+      ],
+      "correct": false,
+      "top3": false
+    },
+    {
+      "id": 24,
+      "question": "Tôi hay bị đau âm ỉ vùng bụng trên lúc đói hoặc nửa đêm, kèm đầy bụng, khó tiêu, buồn nôn và chán ăn.",
+      "expected": "peptic ulcer disease",
+      "session_id": "before_hf-24-40e3642e4acb425798143c48c6e70a60",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Migraine",
+          "disease_vi": "Đau nửa đầu",
+          "description_vi": "Chứng đau nửa đầu nguyên phát, thường đau theo nhịp mạch kèm buồn nôn hoặc nhạy cảm ánh sáng/âm thanh. Nên khám chuyên khoa Thần kinh.",
+          "confidence": 31.63
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 19.42
+        },
+        {
+          "disease_en": "gastroesophageal reflux disease",
+          "disease_vi": "Trào ngược dạ dày thực quản",
+          "description_vi": "Trào ngược dịch vị dạ dày lên thực quản gây ợ nóng, đau rát thượng vị, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 8.92
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 25,
+      "question": "Ba ngày nay tôi sốt 39 độ không dứt, nhức mỏi toàn thân, đau sau hai mắt và buồn nôn, không ho không sổ mũi.",
+      "expected": "Dengue",
+      "session_id": "before_hf-25-8abdef4e8bbf4e2084fc610f36fc7042",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 35.66
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 29.62
+        },
+        {
+          "disease_en": "Bronchial Asthma",
+          "disease_vi": "Hen phế quản",
+          "description_vi": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
+          "confidence": 9.1
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 26,
+      "question": "Cứ cách một ngày tôi lại lên cơn rét run bần bật rồi sốt cao vã mồ hôi, đau cơ và rất mệt.",
+      "expected": "Malaria",
+      "session_id": "before_hf-26-39fbf163aa564af19fdc99731ea7a248",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 48.15
+        },
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 22.08
+        },
+        {
+          "disease_en": "Malaria",
+          "disease_vi": "Sốt rét",
+          "description_vi": "Bệnh truyền nhiễm do ký sinh trùng lây qua muỗi, thường gây sốt cao, ớn lạnh, đau đầu và buồn nôn. Nên khám chuyên khoa Truyền nhiễm / Nội tổng quát.",
+          "confidence": 13.44
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 27,
+      "question": "Tôi sốt liên tục nhiều ngày, bụng đau râm ran, đầy hơi, người suy nhược và không muốn ăn uống gì.",
+      "expected": "Typhoid",
+      "session_id": "before_hf-27-edb72d6b42e7425b82665dd72a61df7c",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 26.04
+        },
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 17.83
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 12.45
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 28,
+      "question": "Tôi ho khạc đờm vàng đặc gần một tuần, người sốt kèm ớn lạnh, thở hụt hơi và đau nhói ngực phải.",
+      "expected": "Pneumonia",
+      "session_id": "before_hf-28-205ef52bb51a449698e63adaa6e17fc9",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Pneumonia",
+          "disease_vi": "Viêm phổi",
+          "description_vi": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
+          "confidence": 61.09
+        },
+        {
+          "disease_en": "Bronchial Asthma",
+          "disease_vi": "Hen phế quản",
+          "description_vi": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
+          "confidence": 24.73
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 2.86
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 29,
+      "question": "Mỗi khi trời trở lạnh hay vận động mạnh, ngực tôi bị bó chặt, thở rít khò khè và ho nhiều không cắt cơn.",
+      "expected": "Bronchial Asthma",
+      "session_id": "before_hf-29-38f5041f1b9a484096a73e8f3a73542f",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Bronchial Asthma",
+          "disease_vi": "Hen phế quản",
+          "description_vi": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
+          "confidence": 60.01
+        },
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 21.27
+        },
+        {
+          "disease_en": "Pneumonia",
+          "disease_vi": "Viêm phổi",
+          "description_vi": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
+          "confidence": 5.57
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 30,
+      "question": "Sáng ngủ dậy thấy nghẹt mũi, chảy nước mũi liên tục, đau cổ họng, hắt hơi và đầu hơi nặng.",
+      "expected": "Common Cold",
+      "session_id": "before_hf-30-c6f7fbb0c505465796a7909833305593",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "allergy",
+          "disease_vi": "Dị ứng",
+          "description_vi": "Phản ứng quá mẫn của hệ miễn dịch gây ngứa, nổi mẩn, hắt hơi hoặc chảy nước mũi. Nên tránh dị nguyên và khám Dị ứng / Da liễu.",
+          "confidence": 58.83
+        },
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 28.51
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 2.34
+        }
+      ],
+      "correct": false,
+      "top3": false
+    },
+    {
+      "id": 31,
+      "question": "Bên thái dương trái tôi nhói từng cơn kéo dài cả buổi chiều, nhìn thấy quầng sáng mờ và muốn nôn.",
+      "expected": "Migraine",
+      "session_id": "before_hf-31-f3bb2b8d8ec840babb7f61a224f15d50",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 39.02
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 38.82
+        },
+        {
+          "disease_en": "Migraine",
+          "disease_vi": "Đau nửa đầu",
+          "description_vi": "Chứng đau nửa đầu nguyên phát, thường đau theo nhịp mạch kèm buồn nôn hoặc nhạy cảm ánh sáng/âm thanh. Nên khám chuyên khoa Thần kinh.",
+          "confidence": 2.68
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 32,
+      "question": "Tôi thường bị choáng váng, mất thăng bằng, đau nặng đầu và cảm thấy tim đập hồi hộp khi căng thẳng.",
+      "expected": "Hypertension",
+      "session_id": "before_hf-32-9169fd63edce4dc28693079a2473f0cf",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Hypertension",
+          "disease_vi": "Tăng huyết áp",
+          "description_vi": "Tình trạng huyết áp tăng cao kéo dài, có thể gây đau đầu, chóng mặt. Cần đo huyết áp định kỳ và khám Tim mạch.",
+          "confidence": 68.47
+        },
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 11.01
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 3.78
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 33,
+      "question": "Mỗi lần ăn no xong nằm xuống là tôi bị nóng ran sau xương ức, ợ nước chua lên miệng và hơi ho khan.",
+      "expected": "gastroesophageal reflux disease",
+      "session_id": "before_hf-33-2450280a3acf47ce8d90c85c5a2882c6",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "predictions": [],
+      "correct": false,
+      "top3": false
+    },
+    {
+      "id": 34,
+      "question": "Vùng thượng vị đau rát âm ỉ, ăn vào có lúc đỡ rồi vài tiếng sau lại đau cồn cào kèm buồn nôn và chán ăn.",
+      "expected": "peptic ulcer disease",
+      "session_id": "before_hf-34-c57f5048f6214c90946083afc8dd78c2",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 32.68
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 26.21
+        },
+        {
+          "disease_en": "drug reaction",
+          "disease_vi": "Phản ứng / Dị ứng thuốc",
+          "description_vi": "Phản ứng bất lợi với thuốc (nổi ban, ngứa, khó chịu). Cần ngưng thuốc nghi ngờ và hỏi ý kiến bác sĩ ngay.",
+          "confidence": 4.47
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 35,
+      "question": "Da đầu và khuỷu tay bị khô nứt, nổi mảng hồng bong vẩy trắng dày, móng tay có vết rỗ nhỏ và ngứa nhiều.",
+      "expected": "Psoriasis",
+      "session_id": "before_hf-35-d6f8ea47412a43ff9994c6be54e62459",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 50.9
+        },
+        {
+          "disease_en": "Chicken pox",
+          "disease_vi": "Thủy đậu",
+          "description_vi": "Bệnh truyền nhiễm do virus Varicella-Zoster, đặc trưng bởi sốt nhẹ và nổi mụn nước toàn thân. Cần cách ly và khám Da liễu / Nội tổng quát.",
+          "confidence": 18.74
+        },
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 11.24
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 36,
+      "question": "Dao nay toi an rat nhiu, nhanh khac nuoc, di dai nhiu lan ban dem, sut ki ma thay nuoc tieu co kien no bu.",
+      "expected": "diabetes",
+      "session_id": "before_hf-36-b029437c5dd14c528e6539b58b47284a",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "predictions": [],
+      "correct": false,
+      "top3": false
+    },
+    {
+      "id": 37,
+      "question": "tu sang gio bi dau nua dau ben phai nhu bua bo, mac oi voi choi mat qua",
+      "expected": "Migraine",
+      "session_id": "before_hf-37-8b7867d192df445ab67b2b30a66dde35",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Migraine",
+          "disease_vi": "Đau nửa đầu",
+          "description_vi": "Chứng đau nửa đầu nguyên phát, thường đau theo nhịp mạch kèm buồn nôn hoặc nhạy cảm ánh sáng/âm thanh. Nên khám chuyên khoa Thần kinh.",
+          "confidence": 55.56
+        },
+        {
+          "disease_en": "Hypertension",
+          "disease_vi": "Tăng huyết áp",
+          "description_vi": "Tình trạng huyết áp tăng cao kéo dài, có thể gây đau đầu, chóng mặt. Cần đo huyết áp định kỳ và khám Tim mạch.",
+          "confidence": 13.64
+        },
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 5.28
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 38,
+      "question": "Mấy bữa nay đau bao tử quá trời, ăn vô là đầy bụng khó tiêu, lâu lâu cứ mắc ói mà không ói được.",
+      "expected": "peptic ulcer disease",
+      "session_id": "before_hf-38-e158af51cae44ffcabd768d033de8456",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 37.62
+        },
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 30.0
+        },
+        {
+          "disease_en": "gastroesophageal reflux disease",
+          "disease_vi": "Trào ngược dạ dày thực quản",
+          "description_vi": "Trào ngược dịch vị dạ dày lên thực quản gây ợ nóng, đau rát thượng vị, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 13.57
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 39,
+      "question": "Đứng bán hàng cả ngày nên tối về bắp chân bị vọp bẻ liên tục, chân sưng nặng nề, nổi gân xanh chằng chịt.",
+      "expected": "Varicose Veins",
+      "session_id": "before_hf-39-c280f837bc2341c7b8145240bdf338ae",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Varicose Veins",
+          "disease_vi": "Giãn tĩnh mạch",
+          "description_vi": "Suy giãn tĩnh mạch (thường ở chi dưới) gây nặng chân, nhức mỏi, nổi gân xanh ngoằn ngoèo hoặc phù mắt cá chân. Nên khám chuyên khoa Mạch máu / Tim mạch.",
+          "confidence": 34.56
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 24.03
+        },
+        {
+          "disease_en": "drug reaction",
+          "disease_vi": "Phản ứng / Dị ứng thuốc",
+          "description_vi": "Phản ứng bất lợi với thuốc (nổi ban, ngứa, khó chịu). Cần ngưng thuốc nghi ngờ và hỏi ý kiến bác sĩ ngay.",
+          "confidence": 4.39
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 40,
+      "question": "Tuần trước tôi bị tiêu chảy nhưng nay đã hết hẳn rồi, giờ không đau bụng nữa nhưng đang bị ho có đờm đặc, sốt cao và khó thở.",
+      "expected": "Pneumonia",
+      "session_id": "before_hf-40-1250899fc1b24b03a1b83c4841580f7a",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Pneumonia",
+          "disease_vi": "Viêm phổi",
+          "description_vi": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
+          "confidence": 49.06
+        },
+        {
+          "disease_en": "Bronchial Asthma",
+          "disease_vi": "Hen phế quản",
+          "description_vi": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
+          "confidence": 37.23
+        },
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 6.37
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 41,
+      "question": "Tôi không hề bị ho, không sổ mũi và cũng không đau họng, nhưng sốt cao 39.5 độ, đau hốc mắt và da nổi nhiều chấm đỏ.",
+      "expected": "Dengue",
+      "session_id": "before_hf-41-dc78a6a0821f432bbe5a1ed61139ea31",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 78.1
+        },
+        {
+          "disease_en": "allergy",
+          "disease_vi": "Dị ứng",
+          "description_vi": "Phản ứng quá mẫn của hệ miễn dịch gây ngứa, nổi mẩn, hắt hơi hoặc chảy nước mũi. Nên tránh dị nguyên và khám Dị ứng / Da liễu.",
+          "confidence": 4.09
+        },
+        {
+          "disease_en": "Bronchial Asthma",
+          "disease_vi": "Hen phế quản",
+          "description_vi": "Bệnh viêm mạn tính đường thở gây khò khè, khó thở và nặng ngực theo cơn. Nên khám chuyên khoa Hô hấp.",
+          "confidence": 3.11
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 42,
+      "question": "di tieu gat tieu buot rat ca ngay, bung duoi cu dau am i kho chiu lam",
+      "expected": "urinary tract infection",
+      "session_id": "before_hf-42-5466c0f9b9b94deeb3ae148fc7687dec",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "urinary tract infection",
+          "disease_vi": "Nhiễm trùng đường tiết niệu",
+          "description_vi": "Nhiễm khuẩn đường tiết niệu gây tiểu buốt, tiểu rắt, đau vùng bụng dưới. Cần uống đủ nước và khám Tiết niệu.",
+          "confidence": 44.82
+        },
+        {
+          "disease_en": "diabetes",
+          "disease_vi": "Tiểu đường",
+          "description_vi": "Rối loạn chuyển hóa đường huyết mạn tính gây khát nước nhiều, tiểu nhiều, mệt mỏi. Nên xét nghiệm đường huyết tại chuyên khoa Nội tiết.",
+          "confidence": 10.03
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 9.45
+        }
+      ],
+      "correct": true,
+      "top3": true
+    },
+    {
+      "id": 43,
+      "question": "Mấy kẽ ngón chân bị nước ăn chân lở loét, da bong tróc từng mảng và ngứa điên lên được vào ban đêm.",
+      "expected": "Fungal infection",
+      "session_id": "before_hf-43-844909e5a5494de2a51f1d03c8d0bf24",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Psoriasis",
+          "disease_vi": "Vẩy nến",
+          "description_vi": "Bệnh da liễu tự miễn mạn tính gây mảng da đỏ bong vẩy. Nên khám chuyên khoa Da liễu.",
+          "confidence": 64.37
+        },
+        {
+          "disease_en": "Fungal infection",
+          "disease_vi": "Nhiễm nấm da",
+          "description_vi": "Nhiễm vi nấm ngoài da gây ngứa, mẩn đỏ hoặc bong tróc. Nên khám chuyên khoa Da liễu.",
+          "confidence": 17.58
+        },
+        {
+          "disease_en": "Chicken pox",
+          "disease_vi": "Thủy đậu",
+          "description_vi": "Bệnh truyền nhiễm do virus Varicella-Zoster, đặc trưng bởi sốt nhẹ và nổi mụn nước toàn thân. Cần cách ly và khám Da liễu / Nội tổng quát.",
+          "confidence": 4.61
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 44,
+      "question": "Mấy tháng nay bị bón nặng, mỗi lần đi vệ sinh rặn rất đau vùng dưới và hay thấy ra máu đỏ tươi.",
+      "expected": "Dimorphic Hemorrhoids",
+      "session_id": "before_hf-44-ffefc0e9506348bcaaa6f27155007b1b",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Typhoid",
+          "disease_vi": "Thương hàn",
+          "description_vi": "Bệnh nhiễm khuẩn đường tiêu hóa gây sốt kéo dài, đau bụng, mệt mỏi và chán ăn. Nên khám chuyên khoa Truyền nhiễm / Tiêu hóa.",
+          "confidence": 30.26
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 21.23
+        },
+        {
+          "disease_en": "Dimorphic Hemorrhoids",
+          "disease_vi": "Bệnh trĩ hỗn hợp",
+          "description_vi": "Tình trạng giãn đám rối tĩnh mạch hậu môn hỗn hợp (nội và ngoại), gây đau rát, chảy máu khi đại tiện hoặc sa búi trĩ. Nên khám Tiêu hóa / Hậu môn trực tràng.",
+          "confidence": 14.89
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 45,
+      "question": "Làm văn phòng ngồi máy tính nhiều nên dạo này cổ vai gáy nhức cứng, xoay đầu bị chóng mặt và hay tê rần hai bàn tay.",
+      "expected": "Cervical spondylosis",
+      "session_id": "before_hf-45-c75e978bdff14b01a3e0da0e5a7a4f55",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Hypertension",
+          "disease_vi": "Tăng huyết áp",
+          "description_vi": "Tình trạng huyết áp tăng cao kéo dài, có thể gây đau đầu, chóng mặt. Cần đo huyết áp định kỳ và khám Tim mạch.",
+          "confidence": 61.5
+        },
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 8.15
+        },
+        {
+          "disease_en": "diabetes",
+          "disease_vi": "Tiểu đường",
+          "description_vi": "Rối loạn chuyển hóa đường huyết mạn tính gây khát nước nhiều, tiểu nhiều, mệt mỏi. Nên xét nghiệm đường huyết tại chuyên khoa Nội tiết.",
+          "confidence": 4.61
+        }
+      ],
+      "correct": false,
+      "top3": true
+    },
+    {
+      "id": 46,
+      "question": "Tôi bị đau nhức sâu trong tai phải, ù tai, nghe kém hẳn đi và có chảy dịch từ ống tai.",
+      "expected": null,
+      "session_id": "before_hf-46-aa56f27d877f484ab7cad1b148f99604",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 26.14
+        },
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 19.93
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 9.59
+        }
+      ],
+      "correct": false,
+      "top3": null
+    },
+    {
+      "id": 47,
+      "question": "Răng hàm dưới của tôi bị sâu lỗ lớn, đau nhức buốt lên tận óc mỗi khi ăn đồ lạnh hoặc đồ ngọt.",
+      "expected": null,
+      "session_id": "before_hf-47-cdd80910a4fc4b79ba6728556e1e2e60",
+      "status": "ok",
+      "reason": "ok",
+      "predictions": [
+        {
+          "disease_en": "Dengue",
+          "disease_vi": "Sốt xuất huyết",
+          "description_vi": "Bệnh truyền nhiễm cấp tính do virus Dengue qua muỗi vằn, thường có sốt cao đột ngột, đau đầu, đau hốc mắt và phát ban. Nên theo dõi sát và khám Nội / Truyền nhiễm.",
+          "confidence": 36.9
+        },
+        {
+          "disease_en": "Cervical spondylosis",
+          "disease_vi": "Thoái hóa đốt sống cổ",
+          "description_vi": "Thoái hóa đốt sống cổ gây đau mỏi cổ vai gáy, tê lan tay. Nên khám Cơ xương khớp / Thần kinh.",
+          "confidence": 22.44
+        },
+        {
+          "disease_en": "peptic ulcer disease",
+          "disease_vi": "Viêm loét dạ dày tá tràng",
+          "description_vi": "Tổn thương loét niêm mạc dạ dày hoặc tá tràng gây đau vùng thượng vị, ợ hơi, buồn nôn. Nên khám chuyên khoa Tiêu hóa.",
+          "confidence": 8.84
+        }
+      ],
+      "correct": false,
+      "top3": null
+    },
+    {
+      "id": 48,
+      "question": "Hôm qua tôi bị té xe máy nên cẳng tay sưng to, bầm tím và nghi bị gãy xương không cử động được.",
+      "expected": null,
+      "session_id": "before_hf-48-499c46c00e3d4a56ade32b1b0ba9375b",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "predictions": [],
+      "correct": true,
+      "top3": null
+    },
+    {
+      "id": 49,
+      "question": "Trước đây tôi từng bị sốt và ho nhưng giờ đã khỏe hẳn, không còn sốt, không ho, không đau nhức gì nữa.",
+      "expected": null,
+      "session_id": "before_hf-49-b86cc106b6854abf95e667cd183b885b",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "predictions": [],
+      "correct": true,
+      "top3": null
+    },
+    {
+      "id": 50,
+      "question": "Chào bác sĩ AI, hôm nay trời nóng quá, bạn có thể tư vấn giúp tôi nên ăn gì cho mát không?",
+      "expected": null,
+      "session_id": "before_hf-50-95644be553b14496b50a82aaf4b7d91c",
+      "status": "rejected",
+      "reason": "no_symptom_detected",
+      "predictions": [],
+      "correct": true,
+      "top3": null
+    }
+  ]
+}

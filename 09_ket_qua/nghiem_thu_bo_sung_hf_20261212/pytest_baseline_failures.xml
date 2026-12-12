@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="7" time="33.561" timestamp="2026-12-12T16:36:01.561000+07:00" hostname="LAPTOP-TVORAEM6"><testcase classname="01_ma_nguon.Code.kiem_thu.test_dan_gian_va_pham_vi" name="test_zero_in_train_tabular_feature_warns_user" time="0.187"><failure message="AssertionError: assert [] == ['hoarse voice']&#10;  &#10;  Right contains one more item: 'hoarse voice'&#10;  Use -v to get more diff">E   AssertionError: assert [] == ['hoarse voice']
+      
+      Right contains one more item: 'hoarse voice'
+      Use -v to get more diff</failure></testcase><testcase classname="01_ma_nguon.Code.kiem_thu.test_lam_moi_hang_loat" name="test_csv_upload_predicts_and_preserves_rejected_rows[disease_symptom_extensive]" time="0.911"><failure message="AssertionError: assert ['ok', 'ok'] == ['ok', 'rejected']&#10;  &#10;  At index 1 diff: 'ok' != 'rejected'&#10;  Use -v to get more diff">E   AssertionError: assert ['ok', 'ok'] == ['ok', 'rejected']
+      
+      At index 1 diff: 'ok' != 'rejected'
+      Use -v to get more diff</failure></testcase><testcase classname="01_ma_nguon.Code.kiem_thu.test_loi_nghiem_thu_20261204" name="test_csv_binary_zero_train_feature_only_is_rejected" time="0.016"><failure message="AssertionError: assert 'ok' == 'rejected'&#10;  &#10;  - rejected&#10;  + ok">E   AssertionError: assert 'ok' == 'rejected'
+      
+      - rejected
+      + ok</failure></testcase><testcase classname="01_ma_nguon.Code.kiem_thu.test_loi_nghiem_thu_20261204" name="test_mixed_supported_and_unsupported_excludes_from_vector" time="0.186"><failure message="AssertionError: assert 'hoarse voice' in []">E   AssertionError: assert 'hoarse voice' in []</failure></testcase><testcase classname="01_ma_nguon.Code.kiem_thu.test_nang_cap_nmt_semantic_parser" name="test_100_percent_disease_vi_coverage" time="0.149"><failure message="AssertionError: assert 465 == 71&#10; +  where 465 = len({'abdominal hernia', 'abscess of nose', 'acanthosis nigricans', 'acne', 'acute bronchiolitis', 'acute bronchitis', ...})">E   AssertionError: assert 465 == 71
+     +  where 465 = len({'abdominal hernia', 'abscess of nose', 'acanthosis nigricans', 'acne', 'acute bronchiolitis', 'acute bronchitis', ...})</failure></testcase><testcase classname="01_ma_nguon.Code.kiem_thu.test_nghiem_thu_doc_lap_v2" name="test_independent_acceptance_v2_strict_pass_fail" time="2.658"><failure message="AssertionError: [V2-08][disease_symptom_extensive] Sai trạng thái: ok != rejected (reason=ok)&#10;assert 'ok' == 'rejected'&#10;  &#10;  - rejected&#10;  + ok">E   AssertionError: [V2-08][disease_symptom_extensive] Sai trạng thái: ok != rejected (reason=ok)
+    assert 'ok' == 'rejected'
+      
+      - rejected
+      + ok</failure></testcase><testcase classname="01_ma_nguon.Code.kiem_thu.test_nghiem_thu_doc_lap_v3" name="test_independent_acceptance_v3_all_15_models" time="27.673"><failure message="AssertionError: [V3-08][disease_symptom_extensive/naive_bayes] status=ok != rejected&#10;assert 'ok' == 'rejected'&#10;  &#10;  - rejected&#10;  + ok">E   AssertionError: [V3-08][disease_symptom_extensive/naive_bayes] status=ok != rejected
+    assert 'ok' == 'rejected'
+      
+      - rejected
+      + ok</failure></testcase></testsuite></testsuites>

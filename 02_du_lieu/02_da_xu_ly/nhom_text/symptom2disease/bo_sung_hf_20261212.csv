@@ -1,0 +1,40 @@
+text,label,source_row
+"blackheads, pus filled pimples, scurring, skin rash",Acne,1011
+"asthenia, atypia, distended abdomen, general unsteadiness, hemodynamically stable, pain, shortness of breath, sleeplessness, swelling, syncope",Arthritis,91
+"movement stiffness, muscle weakness, painful walking, stiff neck, swelling joints",Arthritis,971
+"breathlessness, cough, family history, fatigue, high fever, mucoid sputum",Bronchial Asthma,451
+"back pain, dizziness, loss of balance, neck pain, weakness in limbs",Cervical spondylosis,511
+"fatigue, headache, high fever, itching, lethargy, loss of appetite, malaise, mild fever, red spots over body, skin rash, swelled lymph nodes",Chicken pox,591
+"chest pain, chills, congestion, continuous sneezing, cough, fatigue, headache, high fever, loss of smell, malaise, muscle pain, phlegm, redness of eyes, runny nose, sinus pressure, swelled lymph nodes, throat irritation",Common Cold,791
+"back pain, chills, fatigue, headache, high fever, joint pain, loss of appetite, muscle pain, nausea, pain behind the eyes, red spots over body, skin rash, vomiting",Dengue,611
+"bloody stool, constipation, irritation in anus, pain during bowel movements, pain in anal region",Dimorphic Hemorrhoids,831
+"dischromic patches, itching, nodal skin eruptions, skin rash",Fungal infection,271
+"angina pectoris, asthenia, dizziness, fall, nausea, pain chest, palpitation, pressure chest, shortness of breath, sweating increased, syncope, vertigo",Hypertension,1
+"chest pain, dizziness, headache, lack of concentration, loss of balance",Hypertension,471
+"blister, high fever, red sore around nose, skin rash, yellow crust ooze",Impetigo,1071
+"abdominal pain, dark urine, fatigue, high fever, itching, vomiting, weight loss, yellowish skin",Jaundice,551
+"chills, headache, high fever, muscle pain, nausea, sweating, vomiting",Malaria,571
+"diarrhoea, headache, high fever, muscle pain, nausea, sweating, vomiting",Malaria,577
+"chills, diarrhoea, headache, high fever, muscle pain, nausea, sweating",Malaria,579
+"chills, diarrhoea, headache, muscle pain, nausea, sweating, vomiting",Malaria,581
+"chills, diarrhoea, headache, high fever, muscle pain, nausea, vomiting",Malaria,583
+"chills, diarrhoea, high fever, muscle pain, nausea, sweating, vomiting",Malaria,585
+"chills, diarrhoea, headache, high fever, muscle pain, sweating, vomiting",Malaria,587
+"acidity, blurred and distorted vision, depression, excessive hunger, headache, indigestion, irritability, stiff neck, visual disturbances",Migraine,491
+"breath sounds decreased, chill, cough, decreased translucency, distress respiratory, fever, green sputum, haemoptysis, malaise, night sweat, non productive cough, pleuritic pain, productive cough, rale, rhonchus, shortness of breath, tachypnea, wheezing, yellow sputum",Pneumonia,9
+"breathlessness, chest pain, chills, cough, fast heart rate, fatigue, high fever, malaise, rusty sputum, sweating",Pneumonia,811
+"inflammatory nails, joint pain, silver like dusting, skin peeling, skin rash, small dents in nails",Psoriasis,1051
+"abdominal pain, belly pain, chills, constipation, diarrhoea, fatigue, high fever, nausea, toxic look typhos, vomiting",Typhoid,631
+"bruising, cramps, fatigue, obesity, prominent veins on calf, swollen blood vessels, swollen legs",Varicose Veins,871
+"chills, continuous sneezing, shivering, watering from eyes",allergy,291
+"asthenia, labored breathing, mental status changes, nausea, orthopnea, pain chest, polydypsia, polyuria, rale, shortness of breath, sweating increased, unresponsiveness, vertigo, vomiting",diabetes,3
+"blurred and distorted vision, excessive hunger, fatigue, increased appetite, irregular sugar level, lethargy, obesity, polyuria, restlessness, weight loss",diabetes,411
+"asthenia, burning sensation, chest tightness, constipation, general discomfort, heartburn, hyponatremia, nausea, pain, pain abdominal, pain chest, palpitation, presence of q wave, satiety early, sensory discomfort, sweating increased, throbbing sensation quality",gastroesophageal reflux disease,47
+"acidity, chest pain, cough, stomach pain, ulcers on tongue, vomiting",gastroesophageal reflux disease,311
+"abdominal pain, internal itching, loss of appetite, passage of gases, vomiting",peptic ulcer disease,371
+"abdominal pain, indigestion, internal itching, passage of gases, vomiting",peptic ulcer disease,373
+"abdominal pain, indigestion, internal itching, loss of appetite, passage of gases",peptic ulcer disease,375
+"indigestion, internal itching, loss of appetite, passage of gases, vomiting",peptic ulcer disease,381
+"abdominal pain, indigestion, internal itching, loss of appetite, vomiting",peptic ulcer disease,383
+"abdominal pain, indigestion, loss of appetite, passage of gases, vomiting",peptic ulcer disease,385
+"bladder discomfort, burning micturition, continuous feel of urine, foul smell of urine",urinary tract infection,1031
