@@ -1,0 +1,11 @@
+﻿dataset,model,total,supported,unsupported,explicit_oos,supported_rejected_before,supported_rejected_after,explicit_oos_rejected_before,explicit_oos_rejected_after
+symptom2disease,naive_bayes,680,320,260,100,90,89,53,53
+symptom2disease,logistic_regression,680,320,260,100,90,89,53,53
+symptom2disease,linear_svc,680,320,260,100,90,89,53,53
+symptom2disease,random_forest,680,320,260,100,90,89,53,53
+symptom2disease,xgboost,680,320,260,100,90,89,53,53
+symptom_to_diagnosis,naive_bayes,680,280,300,100,76,73,57,53
+symptom_to_diagnosis,logistic_regression,680,280,300,100,76,73,57,53
+symptom_to_diagnosis,linear_svc,680,280,300,100,76,73,57,53
+symptom_to_diagnosis,random_forest,680,280,300,100,76,73,57,53
+symptom_to_diagnosis,xgboost,680,280,300,100,76,73,57,53

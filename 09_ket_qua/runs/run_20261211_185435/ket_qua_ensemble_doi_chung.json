@@ -1,0 +1,21 @@
+[
+  {
+    "run_id": "run_20261211_185435",
+    "dataset": "symptom_to_diagnosis",
+    "weights_selected_on_val": {
+      "logistic_regression": 0.0,
+      "linear_svc": 1.0,
+      "naive_bayes": 0.0
+    },
+    "val_log_loss": 0.4828,
+    "best_single_model": "linear_svc",
+    "best_single_test_macro_f1": 0.9162,
+    "best_single_test_log_loss": 0.5061,
+    "ensemble_test_macro_f1": 0.9162,
+    "ensemble_test_accuracy": 0.9122,
+    "ensemble_test_log_loss": 0.5061,
+    "ensemble_test_brier_score": 0.1883,
+    "ensemble_test_ece_10bins": 0.2116,
+    "note": "Tương đương mô hình đơn (linear_svc)"
+  }
+]

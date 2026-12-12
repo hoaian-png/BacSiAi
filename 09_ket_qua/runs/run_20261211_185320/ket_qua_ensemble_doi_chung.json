@@ -1,0 +1,21 @@
+[
+  {
+    "run_id": "run_20261211_185320",
+    "dataset": "symptom2disease",
+    "weights_selected_on_val": {
+      "logistic_regression": 0.0,
+      "linear_svc": 1.0,
+      "naive_bayes": 0.0
+    },
+    "val_log_loss": 0.3851,
+    "best_single_model": "logistic_regression",
+    "best_single_test_macro_f1": 0.9573,
+    "best_single_test_log_loss": 0.39,
+    "ensemble_test_macro_f1": 0.9682,
+    "ensemble_test_accuracy": 0.9655,
+    "ensemble_test_log_loss": 0.3556,
+    "ensemble_test_brier_score": 0.1233,
+    "ensemble_test_ece_10bins": 0.2424,
+    "note": "Ensemble tốt hơn cả Macro F1 và LogLoss"
+  }
+]

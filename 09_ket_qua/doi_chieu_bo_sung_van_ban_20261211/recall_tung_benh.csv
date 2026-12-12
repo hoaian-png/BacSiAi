@@ -1,0 +1,611 @@
+﻿dataset,model,split,label,support,before,after,delta_pp
+symptom2disease,naive_bayes,val,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Arthritis,5,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Bronchial Asthma,8,0.875000,0.875000,0.000000
+symptom2disease,naive_bayes,val,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Chicken pox,7,0.857143,0.571429,-28.571429
+symptom2disease,naive_bayes,val,Common Cold,7,0.857143,1.000000,14.285714
+symptom2disease,naive_bayes,val,Dengue,8,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Fungal infection,7,0.857143,1.000000,14.285714
+symptom2disease,naive_bayes,val,Hypertension,8,0.875000,0.875000,0.000000
+symptom2disease,naive_bayes,val,Impetigo,7,0.857143,0.857143,0.000000
+symptom2disease,naive_bayes,val,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Malaria,5,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Migraine,6,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Pneumonia,7,0.857143,1.000000,14.285714
+symptom2disease,naive_bayes,val,Psoriasis,8,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,Typhoid,7,0.857143,1.000000,14.285714
+symptom2disease,naive_bayes,val,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,allergy,7,1.000000,0.857143,-14.285714
+symptom2disease,naive_bayes,val,diabetes,7,0.857143,0.857143,0.000000
+symptom2disease,naive_bayes,val,drug reaction,7,0.857143,0.714286,-14.285714
+symptom2disease,naive_bayes,val,gastroesophageal reflux disease,8,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,peptic ulcer disease,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,val,urinary tract infection,8,0.875000,0.875000,0.000000
+symptom2disease,naive_bayes,test,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Arthritis,7,0.857143,1.000000,14.285714
+symptom2disease,naive_bayes,test,Bronchial Asthma,7,0.857143,1.000000,14.285714
+symptom2disease,naive_bayes,test,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Chicken pox,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Common Cold,7,1.000000,0.857143,-14.285714
+symptom2disease,naive_bayes,test,Dengue,8,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Fungal infection,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Hypertension,9,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Impetigo,7,1.000000,0.857143,-14.285714
+symptom2disease,naive_bayes,test,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Malaria,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Migraine,12,0.833333,0.916667,8.333333
+symptom2disease,naive_bayes,test,Pneumonia,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Psoriasis,8,0.875000,1.000000,12.500000
+symptom2disease,naive_bayes,test,Typhoid,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,allergy,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,diabetes,7,0.571429,0.714286,14.285714
+symptom2disease,naive_bayes,test,drug reaction,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,test,peptic ulcer disease,8,1.000000,0.875000,-12.500000
+symptom2disease,naive_bayes,test,urinary tract infection,8,0.875000,0.875000,0.000000
+symptom2disease,naive_bayes,vimedical,acne,20,0.200000,0.200000,0.000000
+symptom2disease,naive_bayes,vimedical,arthritis,20,0.150000,0.250000,10.000000
+symptom2disease,naive_bayes,vimedical,bronchial asthma,20,0.450000,0.650000,20.000000
+symptom2disease,naive_bayes,vimedical,chicken pox,20,0.050000,0.050000,0.000000
+symptom2disease,naive_bayes,vimedical,dengue,20,0.200000,0.250000,5.000000
+symptom2disease,naive_bayes,vimedical,dimorphic hemorrhoids,20,0.850000,0.650000,-20.000000
+symptom2disease,naive_bayes,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom2disease,naive_bayes,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom2disease,naive_bayes,vimedical,migraine,20,1.000000,1.000000,0.000000
+symptom2disease,naive_bayes,vimedical,pneumonia,20,0.000000,0.200000,20.000000
+symptom2disease,naive_bayes,vimedical,varicose veins,20,0.000000,0.000000,0.000000
+symptom2disease,naive_bayes,vimedical,allergy,20,0.200000,0.250000,5.000000
+symptom2disease,naive_bayes,vimedical,diabetes,20,0.050000,0.050000,0.000000
+symptom2disease,naive_bayes,vimedical,gastroesophageal reflux disease,20,0.400000,0.150000,-25.000000
+symptom2disease,naive_bayes,vimedical,peptic ulcer disease,20,0.300000,0.300000,0.000000
+symptom2disease,naive_bayes,vimedical,urinary tract infection,20,0.300000,0.050000,-25.000000
+symptom2disease,logistic_regression,val,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Arthritis,5,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Bronchial Asthma,8,0.875000,1.000000,12.500000
+symptom2disease,logistic_regression,val,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Chicken pox,7,0.857143,0.857143,0.000000
+symptom2disease,logistic_regression,val,Common Cold,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Dengue,8,0.875000,1.000000,12.500000
+symptom2disease,logistic_regression,val,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Fungal infection,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Hypertension,8,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Impetigo,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Malaria,5,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Migraine,6,0.833333,1.000000,16.666667
+symptom2disease,logistic_regression,val,Pneumonia,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Psoriasis,8,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,Typhoid,7,0.857143,1.000000,14.285714
+symptom2disease,logistic_regression,val,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,allergy,7,0.857143,0.857143,0.000000
+symptom2disease,logistic_regression,val,diabetes,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,drug reaction,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,gastroesophageal reflux disease,8,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,val,peptic ulcer disease,7,1.000000,0.857143,-14.285714
+symptom2disease,logistic_regression,val,urinary tract infection,8,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Arthritis,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Bronchial Asthma,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Chicken pox,7,0.857143,0.857143,0.000000
+symptom2disease,logistic_regression,test,Common Cold,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Dengue,8,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Fungal infection,7,0.857143,1.000000,14.285714
+symptom2disease,logistic_regression,test,Hypertension,9,0.777778,0.888889,11.111111
+symptom2disease,logistic_regression,test,Impetigo,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Malaria,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Migraine,12,1.000000,0.916667,-8.333333
+symptom2disease,logistic_regression,test,Pneumonia,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Psoriasis,8,1.000000,0.875000,-12.500000
+symptom2disease,logistic_regression,test,Typhoid,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,allergy,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,diabetes,7,0.857143,0.857143,0.000000
+symptom2disease,logistic_regression,test,drug reaction,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom2disease,logistic_regression,test,peptic ulcer disease,8,1.000000,0.750000,-25.000000
+symptom2disease,logistic_regression,test,urinary tract infection,8,0.875000,0.875000,0.000000
+symptom2disease,logistic_regression,vimedical,acne,20,0.200000,0.200000,0.000000
+symptom2disease,logistic_regression,vimedical,arthritis,20,0.250000,0.400000,15.000000
+symptom2disease,logistic_regression,vimedical,bronchial asthma,20,0.550000,0.550000,0.000000
+symptom2disease,logistic_regression,vimedical,chicken pox,20,0.050000,0.050000,0.000000
+symptom2disease,logistic_regression,vimedical,dengue,20,0.150000,0.350000,20.000000
+symptom2disease,logistic_regression,vimedical,dimorphic hemorrhoids,20,0.650000,0.550000,-10.000000
+symptom2disease,logistic_regression,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom2disease,logistic_regression,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom2disease,logistic_regression,vimedical,migraine,20,0.900000,0.950000,5.000000
+symptom2disease,logistic_regression,vimedical,pneumonia,20,0.150000,0.400000,25.000000
+symptom2disease,logistic_regression,vimedical,varicose veins,20,0.050000,0.050000,0.000000
+symptom2disease,logistic_regression,vimedical,allergy,20,0.200000,0.250000,5.000000
+symptom2disease,logistic_regression,vimedical,diabetes,20,0.100000,0.050000,-5.000000
+symptom2disease,logistic_regression,vimedical,gastroesophageal reflux disease,20,0.400000,0.400000,0.000000
+symptom2disease,logistic_regression,vimedical,peptic ulcer disease,20,0.300000,0.350000,5.000000
+symptom2disease,logistic_regression,vimedical,urinary tract infection,20,0.300000,0.150000,-15.000000
+symptom2disease,linear_svc,val,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Arthritis,5,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Bronchial Asthma,8,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Chicken pox,7,0.857143,0.857143,0.000000
+symptom2disease,linear_svc,val,Common Cold,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Dengue,8,0.875000,1.000000,12.500000
+symptom2disease,linear_svc,val,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Fungal infection,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Hypertension,8,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Impetigo,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Malaria,5,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Migraine,6,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Pneumonia,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Psoriasis,8,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,Typhoid,7,0.857143,0.857143,0.000000
+symptom2disease,linear_svc,val,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,allergy,7,0.857143,0.857143,0.000000
+symptom2disease,linear_svc,val,diabetes,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,drug reaction,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,gastroesophageal reflux disease,8,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,peptic ulcer disease,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,val,urinary tract infection,8,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Arthritis,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Bronchial Asthma,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Chicken pox,7,0.857143,1.000000,14.285714
+symptom2disease,linear_svc,test,Common Cold,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Dengue,8,1.000000,0.875000,-12.500000
+symptom2disease,linear_svc,test,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Fungal infection,7,0.857143,1.000000,14.285714
+symptom2disease,linear_svc,test,Hypertension,9,0.888889,0.888889,0.000000
+symptom2disease,linear_svc,test,Impetigo,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Malaria,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Migraine,12,1.000000,0.916667,-8.333333
+symptom2disease,linear_svc,test,Pneumonia,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Psoriasis,8,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Typhoid,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,allergy,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,diabetes,7,0.857143,0.857143,0.000000
+symptom2disease,linear_svc,test,drug reaction,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom2disease,linear_svc,test,peptic ulcer disease,8,1.000000,0.875000,-12.500000
+symptom2disease,linear_svc,test,urinary tract infection,8,1.000000,0.875000,-12.500000
+symptom2disease,linear_svc,vimedical,acne,20,0.200000,0.200000,0.000000
+symptom2disease,linear_svc,vimedical,arthritis,20,0.150000,0.300000,15.000000
+symptom2disease,linear_svc,vimedical,bronchial asthma,20,0.550000,0.550000,0.000000
+symptom2disease,linear_svc,vimedical,chicken pox,20,0.050000,0.050000,0.000000
+symptom2disease,linear_svc,vimedical,dengue,20,0.200000,0.350000,15.000000
+symptom2disease,linear_svc,vimedical,dimorphic hemorrhoids,20,0.600000,0.550000,-5.000000
+symptom2disease,linear_svc,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom2disease,linear_svc,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom2disease,linear_svc,vimedical,migraine,20,0.850000,0.950000,10.000000
+symptom2disease,linear_svc,vimedical,pneumonia,20,0.200000,0.400000,20.000000
+symptom2disease,linear_svc,vimedical,varicose veins,20,0.050000,0.050000,0.000000
+symptom2disease,linear_svc,vimedical,allergy,20,0.200000,0.250000,5.000000
+symptom2disease,linear_svc,vimedical,diabetes,20,0.050000,0.050000,0.000000
+symptom2disease,linear_svc,vimedical,gastroesophageal reflux disease,20,0.450000,0.450000,0.000000
+symptom2disease,linear_svc,vimedical,peptic ulcer disease,20,0.300000,0.350000,5.000000
+symptom2disease,linear_svc,vimedical,urinary tract infection,20,0.300000,0.100000,-20.000000
+symptom2disease,random_forest,val,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Arthritis,5,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Bronchial Asthma,8,0.625000,0.750000,12.500000
+symptom2disease,random_forest,val,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Chicken pox,7,0.857143,0.714286,-14.285714
+symptom2disease,random_forest,val,Common Cold,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Dengue,8,0.875000,0.875000,0.000000
+symptom2disease,random_forest,val,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Fungal infection,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Hypertension,8,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Impetigo,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Malaria,5,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Migraine,6,0.666667,0.666667,0.000000
+symptom2disease,random_forest,val,Pneumonia,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Psoriasis,8,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,Typhoid,7,0.714286,0.857143,14.285714
+symptom2disease,random_forest,val,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,allergy,7,0.714286,0.857143,14.285714
+symptom2disease,random_forest,val,diabetes,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,drug reaction,7,0.857143,0.857143,0.000000
+symptom2disease,random_forest,val,gastroesophageal reflux disease,8,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,peptic ulcer disease,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,val,urinary tract infection,8,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Arthritis,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Bronchial Asthma,7,0.857143,0.857143,0.000000
+symptom2disease,random_forest,test,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Chicken pox,7,0.857143,0.714286,-14.285714
+symptom2disease,random_forest,test,Common Cold,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Dengue,8,0.875000,0.875000,0.000000
+symptom2disease,random_forest,test,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Fungal infection,7,0.857143,0.857143,0.000000
+symptom2disease,random_forest,test,Hypertension,9,0.777778,0.777778,0.000000
+symptom2disease,random_forest,test,Impetigo,7,1.000000,0.857143,-14.285714
+symptom2disease,random_forest,test,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Malaria,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Migraine,12,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,Pneumonia,7,0.857143,1.000000,14.285714
+symptom2disease,random_forest,test,Psoriasis,8,0.875000,0.750000,-12.500000
+symptom2disease,random_forest,test,Typhoid,7,0.857143,1.000000,14.285714
+symptom2disease,random_forest,test,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,allergy,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,diabetes,7,0.857143,0.857143,0.000000
+symptom2disease,random_forest,test,drug reaction,7,1.000000,0.857143,-14.285714
+symptom2disease,random_forest,test,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom2disease,random_forest,test,peptic ulcer disease,8,0.875000,1.000000,12.500000
+symptom2disease,random_forest,test,urinary tract infection,8,1.000000,1.000000,0.000000
+symptom2disease,random_forest,vimedical,acne,20,0.200000,0.200000,0.000000
+symptom2disease,random_forest,vimedical,arthritis,20,0.150000,0.250000,10.000000
+symptom2disease,random_forest,vimedical,bronchial asthma,20,0.050000,0.550000,50.000000
+symptom2disease,random_forest,vimedical,chicken pox,20,0.200000,0.050000,-15.000000
+symptom2disease,random_forest,vimedical,dengue,20,0.150000,0.200000,5.000000
+symptom2disease,random_forest,vimedical,dimorphic hemorrhoids,20,0.550000,0.550000,0.000000
+symptom2disease,random_forest,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom2disease,random_forest,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom2disease,random_forest,vimedical,migraine,20,0.100000,0.100000,0.000000
+symptom2disease,random_forest,vimedical,pneumonia,20,0.100000,0.250000,15.000000
+symptom2disease,random_forest,vimedical,varicose veins,20,0.000000,0.000000,0.000000
+symptom2disease,random_forest,vimedical,allergy,20,0.100000,0.200000,10.000000
+symptom2disease,random_forest,vimedical,diabetes,20,0.050000,0.050000,0.000000
+symptom2disease,random_forest,vimedical,gastroesophageal reflux disease,20,0.400000,0.400000,0.000000
+symptom2disease,random_forest,vimedical,peptic ulcer disease,20,0.000000,0.200000,20.000000
+symptom2disease,random_forest,vimedical,urinary tract infection,20,0.000000,0.000000,0.000000
+symptom2disease,xgboost,val,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,xgboost,val,Arthritis,5,0.800000,0.600000,-20.000000
+symptom2disease,xgboost,val,Bronchial Asthma,8,0.625000,0.625000,0.000000
+symptom2disease,xgboost,val,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,xgboost,val,Chicken pox,7,1.000000,0.857143,-14.285714
+symptom2disease,xgboost,val,Common Cold,7,0.285714,0.571429,28.571429
+symptom2disease,xgboost,val,Dengue,8,0.625000,0.625000,0.000000
+symptom2disease,xgboost,val,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,xgboost,val,Fungal infection,7,0.714286,0.857143,14.285714
+symptom2disease,xgboost,val,Hypertension,8,0.875000,1.000000,12.500000
+symptom2disease,xgboost,val,Impetigo,7,1.000000,1.000000,0.000000
+symptom2disease,xgboost,val,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,xgboost,val,Malaria,5,1.000000,1.000000,0.000000
+symptom2disease,xgboost,val,Migraine,6,0.666667,0.666667,0.000000
+symptom2disease,xgboost,val,Pneumonia,7,0.285714,1.000000,71.428571
+symptom2disease,xgboost,val,Psoriasis,8,0.875000,0.875000,0.000000
+symptom2disease,xgboost,val,Typhoid,7,0.571429,0.571429,0.000000
+symptom2disease,xgboost,val,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,xgboost,val,allergy,7,0.428571,0.714286,28.571429
+symptom2disease,xgboost,val,diabetes,7,0.857143,0.857143,0.000000
+symptom2disease,xgboost,val,drug reaction,7,0.285714,0.714286,42.857143
+symptom2disease,xgboost,val,gastroesophageal reflux disease,8,0.875000,1.000000,12.500000
+symptom2disease,xgboost,val,peptic ulcer disease,7,0.714286,1.000000,28.571429
+symptom2disease,xgboost,val,urinary tract infection,8,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,Acne,6,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,Arthritis,7,0.857143,0.571429,-28.571429
+symptom2disease,xgboost,test,Bronchial Asthma,7,0.857143,0.857143,0.000000
+symptom2disease,xgboost,test,Cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,Chicken pox,7,0.714286,0.714286,0.000000
+symptom2disease,xgboost,test,Common Cold,7,0.285714,0.428571,14.285714
+symptom2disease,xgboost,test,Dengue,8,0.625000,0.625000,0.000000
+symptom2disease,xgboost,test,Dimorphic Hemorrhoids,5,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,Fungal infection,7,0.571429,0.857143,28.571429
+symptom2disease,xgboost,test,Hypertension,9,0.777778,0.777778,0.000000
+symptom2disease,xgboost,test,Impetigo,7,1.000000,0.857143,-14.285714
+symptom2disease,xgboost,test,Jaundice,5,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,Malaria,7,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,Migraine,12,0.916667,0.916667,0.000000
+symptom2disease,xgboost,test,Pneumonia,7,0.571429,0.857143,28.571429
+symptom2disease,xgboost,test,Psoriasis,8,0.625000,0.875000,25.000000
+symptom2disease,xgboost,test,Typhoid,7,0.857143,1.000000,14.285714
+symptom2disease,xgboost,test,Varicose Veins,7,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,allergy,7,0.857143,0.714286,-14.285714
+symptom2disease,xgboost,test,diabetes,7,1.000000,0.857143,-14.285714
+symptom2disease,xgboost,test,drug reaction,7,0.714286,0.714286,0.000000
+symptom2disease,xgboost,test,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom2disease,xgboost,test,peptic ulcer disease,8,0.750000,1.000000,25.000000
+symptom2disease,xgboost,test,urinary tract infection,8,1.000000,1.000000,0.000000
+symptom2disease,xgboost,vimedical,acne,20,0.200000,0.200000,0.000000
+symptom2disease,xgboost,vimedical,arthritis,20,0.100000,0.300000,20.000000
+symptom2disease,xgboost,vimedical,bronchial asthma,20,0.500000,0.650000,15.000000
+symptom2disease,xgboost,vimedical,chicken pox,20,0.250000,0.200000,-5.000000
+symptom2disease,xgboost,vimedical,dengue,20,0.050000,0.050000,0.000000
+symptom2disease,xgboost,vimedical,dimorphic hemorrhoids,20,0.550000,0.300000,-25.000000
+symptom2disease,xgboost,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom2disease,xgboost,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom2disease,xgboost,vimedical,migraine,20,0.150000,0.050000,-10.000000
+symptom2disease,xgboost,vimedical,pneumonia,20,0.000000,0.050000,5.000000
+symptom2disease,xgboost,vimedical,varicose veins,20,0.050000,0.050000,0.000000
+symptom2disease,xgboost,vimedical,allergy,20,0.050000,0.200000,15.000000
+symptom2disease,xgboost,vimedical,diabetes,20,0.200000,0.350000,15.000000
+symptom2disease,xgboost,vimedical,gastroesophageal reflux disease,20,0.900000,0.900000,0.000000
+symptom2disease,xgboost,vimedical,peptic ulcer disease,20,0.050000,0.200000,15.000000
+symptom2disease,xgboost,vimedical,urinary tract infection,20,0.000000,0.300000,30.000000
+symptom_to_diagnosis,naive_bayes,val,allergy,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,naive_bayes,val,arthritis,6,0.833333,1.000000,16.666667
+symptom_to_diagnosis,naive_bayes,val,bronchial asthma,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,val,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,val,chicken pox,8,0.875000,0.750000,-12.500000
+symptom_to_diagnosis,naive_bayes,val,common cold,8,0.625000,0.625000,0.000000
+symptom_to_diagnosis,naive_bayes,val,dengue,8,0.750000,0.750000,0.000000
+symptom_to_diagnosis,naive_bayes,val,diabetes,7,0.714286,0.857143,14.285714
+symptom_to_diagnosis,naive_bayes,val,drug reaction,7,0.857143,0.285714,-57.142857
+symptom_to_diagnosis,naive_bayes,val,fungal infection,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,naive_bayes,val,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,val,hypertension,10,0.900000,1.000000,10.000000
+symptom_to_diagnosis,naive_bayes,val,impetigo,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,val,jaundice,4,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,val,malaria,9,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,val,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,naive_bayes,val,peptic ulcer disease,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,naive_bayes,val,pneumonia,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,val,psoriasis,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,naive_bayes,val,typhoid,8,0.500000,0.500000,0.000000
+symptom_to_diagnosis,naive_bayes,val,urinary tract infection,7,1.000000,0.714286,-28.571429
+symptom_to_diagnosis,naive_bayes,val,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,test,allergy,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,naive_bayes,test,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,test,bronchial asthma,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,naive_bayes,test,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,test,chicken pox,8,0.750000,0.750000,0.000000
+symptom_to_diagnosis,naive_bayes,test,common cold,7,0.857143,0.714286,-14.285714
+symptom_to_diagnosis,naive_bayes,test,dengue,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,naive_bayes,test,diabetes,6,0.833333,1.000000,16.666667
+symptom_to_diagnosis,naive_bayes,test,drug reaction,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,naive_bayes,test,fungal infection,7,0.571429,0.857143,28.571429
+symptom_to_diagnosis,naive_bayes,test,gastroesophageal reflux disease,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,naive_bayes,test,hypertension,7,0.714286,0.714286,0.000000
+symptom_to_diagnosis,naive_bayes,test,impetigo,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,naive_bayes,test,jaundice,3,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,test,malaria,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,test,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,naive_bayes,test,peptic ulcer disease,7,0.714286,0.714286,0.000000
+symptom_to_diagnosis,naive_bayes,test,pneumonia,6,0.666667,0.833333,16.666667
+symptom_to_diagnosis,naive_bayes,test,psoriasis,8,0.750000,0.750000,0.000000
+symptom_to_diagnosis,naive_bayes,test,typhoid,7,1.000000,0.857143,-14.285714
+symptom_to_diagnosis,naive_bayes,test,urinary tract infection,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,test,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,allergy,20,0.200000,0.250000,5.000000
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,20,0.250000,0.250000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,bronchial asthma,20,0.000000,0.800000,80.000000
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,20,0.050000,0.050000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,20,0.350000,0.400000,5.000000
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,20,0.050000,0.100000,5.000000
+symptom_to_diagnosis,naive_bayes,vimedical,gastroesophageal reflux disease,20,0.450000,0.450000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,migraine,20,1.000000,1.000000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,peptic ulcer disease,20,0.250000,0.250000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,pneumonia,20,0.700000,0.200000,-50.000000
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,allergy,6,1.000000,0.833333,-16.666667
+symptom_to_diagnosis,logistic_regression,val,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,bronchial asthma,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,chicken pox,8,0.625000,0.500000,-12.500000
+symptom_to_diagnosis,logistic_regression,val,common cold,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,logistic_regression,val,dengue,8,0.875000,0.750000,-12.500000
+symptom_to_diagnosis,logistic_regression,val,diabetes,7,0.714286,0.857143,14.285714
+symptom_to_diagnosis,logistic_regression,val,drug reaction,7,0.857143,0.571429,-28.571429
+symptom_to_diagnosis,logistic_regression,val,fungal infection,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,logistic_regression,val,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,hypertension,10,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,impetigo,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,jaundice,4,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,malaria,9,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,logistic_regression,val,peptic ulcer disease,8,0.875000,0.375000,-50.000000
+symptom_to_diagnosis,logistic_regression,val,pneumonia,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,val,psoriasis,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,logistic_regression,val,typhoid,8,1.000000,0.875000,-12.500000
+symptom_to_diagnosis,logistic_regression,val,urinary tract infection,7,1.000000,0.857143,-14.285714
+symptom_to_diagnosis,logistic_regression,val,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,allergy,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,bronchial asthma,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,chicken pox,8,0.625000,0.625000,0.000000
+symptom_to_diagnosis,logistic_regression,test,common cold,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,dengue,8,0.750000,0.875000,12.500000
+symptom_to_diagnosis,logistic_regression,test,diabetes,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,drug reaction,7,0.714286,0.857143,14.285714
+symptom_to_diagnosis,logistic_regression,test,fungal infection,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,logistic_regression,test,gastroesophageal reflux disease,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,logistic_regression,test,hypertension,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,impetigo,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,jaundice,3,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,malaria,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,logistic_regression,test,peptic ulcer disease,7,1.000000,0.714286,-28.571429
+symptom_to_diagnosis,logistic_regression,test,pneumonia,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,logistic_regression,test,psoriasis,8,0.875000,0.750000,-12.500000
+symptom_to_diagnosis,logistic_regression,test,typhoid,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,urinary tract infection,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,test,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,vimedical,allergy,20,0.200000,0.250000,5.000000
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,20,0.250000,0.300000,5.000000
+symptom_to_diagnosis,logistic_regression,vimedical,bronchial asthma,20,0.050000,0.600000,55.000000
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,20,0.050000,0.050000,0.000000
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,20,0.150000,0.200000,5.000000
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,20,0.100000,0.100000,0.000000
+symptom_to_diagnosis,logistic_regression,vimedical,gastroesophageal reflux disease,20,0.500000,0.450000,-5.000000
+symptom_to_diagnosis,logistic_regression,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,logistic_regression,vimedical,migraine,20,1.000000,1.000000,0.000000
+symptom_to_diagnosis,logistic_regression,vimedical,peptic ulcer disease,20,0.250000,0.300000,5.000000
+symptom_to_diagnosis,logistic_regression,vimedical,pneumonia,20,0.650000,0.750000,10.000000
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,20,0.150000,0.050000,-10.000000
+symptom_to_diagnosis,linear_svc,val,allergy,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,linear_svc,val,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,bronchial asthma,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,chicken pox,8,0.625000,0.500000,-12.500000
+symptom_to_diagnosis,linear_svc,val,common cold,8,0.750000,0.750000,0.000000
+symptom_to_diagnosis,linear_svc,val,dengue,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,linear_svc,val,diabetes,7,0.714286,0.857143,14.285714
+symptom_to_diagnosis,linear_svc,val,drug reaction,7,1.000000,0.714286,-28.571429
+symptom_to_diagnosis,linear_svc,val,fungal infection,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,linear_svc,val,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,hypertension,10,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,impetigo,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,jaundice,4,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,malaria,9,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,linear_svc,val,peptic ulcer disease,8,0.875000,0.750000,-12.500000
+symptom_to_diagnosis,linear_svc,val,pneumonia,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,val,psoriasis,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,linear_svc,val,typhoid,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,linear_svc,val,urinary tract infection,7,1.000000,0.857143,-14.285714
+symptom_to_diagnosis,linear_svc,val,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,allergy,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,linear_svc,test,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,bronchial asthma,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,chicken pox,8,0.625000,0.750000,12.500000
+symptom_to_diagnosis,linear_svc,test,common cold,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,dengue,8,0.625000,0.625000,0.000000
+symptom_to_diagnosis,linear_svc,test,diabetes,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,drug reaction,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,linear_svc,test,fungal infection,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,linear_svc,test,gastroesophageal reflux disease,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,linear_svc,test,hypertension,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,impetigo,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,jaundice,3,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,malaria,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,linear_svc,test,peptic ulcer disease,7,1.000000,0.857143,-14.285714
+symptom_to_diagnosis,linear_svc,test,pneumonia,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,linear_svc,test,psoriasis,8,0.750000,0.750000,0.000000
+symptom_to_diagnosis,linear_svc,test,typhoid,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,linear_svc,test,urinary tract infection,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,test,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,vimedical,allergy,20,0.150000,0.250000,10.000000
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,20,0.250000,0.300000,5.000000
+symptom_to_diagnosis,linear_svc,vimedical,bronchial asthma,20,0.000000,0.150000,15.000000
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,20,0.050000,0.050000,0.000000
+symptom_to_diagnosis,linear_svc,vimedical,dengue,20,0.200000,0.250000,5.000000
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,20,0.150000,0.100000,-5.000000
+symptom_to_diagnosis,linear_svc,vimedical,gastroesophageal reflux disease,20,0.500000,0.450000,-5.000000
+symptom_to_diagnosis,linear_svc,vimedical,hypertension,20,0.050000,0.050000,0.000000
+symptom_to_diagnosis,linear_svc,vimedical,malaria,20,0.050000,0.000000,-5.000000
+symptom_to_diagnosis,linear_svc,vimedical,migraine,20,1.000000,1.000000,0.000000
+symptom_to_diagnosis,linear_svc,vimedical,peptic ulcer disease,20,0.300000,0.300000,0.000000
+symptom_to_diagnosis,linear_svc,vimedical,pneumonia,20,0.700000,0.800000,10.000000
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,20,0.150000,0.000000,-15.000000
+symptom_to_diagnosis,random_forest,val,allergy,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,random_forest,val,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,bronchial asthma,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,chicken pox,8,0.500000,0.500000,0.000000
+symptom_to_diagnosis,random_forest,val,common cold,8,0.625000,0.750000,12.500000
+symptom_to_diagnosis,random_forest,val,dengue,8,0.750000,0.625000,-12.500000
+symptom_to_diagnosis,random_forest,val,diabetes,7,0.714286,0.857143,14.285714
+symptom_to_diagnosis,random_forest,val,drug reaction,7,0.571429,0.714286,14.285714
+symptom_to_diagnosis,random_forest,val,fungal infection,7,0.714286,0.857143,14.285714
+symptom_to_diagnosis,random_forest,val,gastroesophageal reflux disease,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,hypertension,10,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,impetigo,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,random_forest,val,jaundice,4,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,malaria,9,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,random_forest,val,peptic ulcer disease,8,0.750000,0.500000,-25.000000
+symptom_to_diagnosis,random_forest,val,pneumonia,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,val,psoriasis,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,random_forest,val,typhoid,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,random_forest,val,urinary tract infection,7,1.000000,0.857143,-14.285714
+symptom_to_diagnosis,random_forest,val,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,allergy,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,random_forest,test,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,bronchial asthma,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,random_forest,test,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,chicken pox,8,0.500000,0.500000,0.000000
+symptom_to_diagnosis,random_forest,test,common cold,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,dengue,8,0.875000,0.750000,-12.500000
+symptom_to_diagnosis,random_forest,test,diabetes,6,1.000000,0.833333,-16.666667
+symptom_to_diagnosis,random_forest,test,drug reaction,7,0.571429,0.714286,14.285714
+symptom_to_diagnosis,random_forest,test,fungal infection,7,0.571429,0.857143,28.571429
+symptom_to_diagnosis,random_forest,test,gastroesophageal reflux disease,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,random_forest,test,hypertension,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,random_forest,test,impetigo,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,jaundice,3,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,malaria,7,1.000000,0.857143,-14.285714
+symptom_to_diagnosis,random_forest,test,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,random_forest,test,peptic ulcer disease,7,0.857143,0.714286,-14.285714
+symptom_to_diagnosis,random_forest,test,pneumonia,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,random_forest,test,psoriasis,8,0.750000,0.750000,0.000000
+symptom_to_diagnosis,random_forest,test,typhoid,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,urinary tract infection,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,test,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,random_forest,vimedical,allergy,20,0.150000,0.200000,5.000000
+symptom_to_diagnosis,random_forest,vimedical,arthritis,20,0.250000,0.250000,0.000000
+symptom_to_diagnosis,random_forest,vimedical,bronchial asthma,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,random_forest,vimedical,dengue,20,0.100000,0.200000,10.000000
+symptom_to_diagnosis,random_forest,vimedical,diabetes,20,0.000000,0.100000,10.000000
+symptom_to_diagnosis,random_forest,vimedical,gastroesophageal reflux disease,20,0.400000,0.850000,45.000000
+symptom_to_diagnosis,random_forest,vimedical,hypertension,20,0.000000,0.050000,5.000000
+symptom_to_diagnosis,random_forest,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,random_forest,vimedical,migraine,20,0.150000,0.850000,70.000000
+symptom_to_diagnosis,random_forest,vimedical,peptic ulcer disease,20,0.200000,0.200000,0.000000
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,20,0.050000,0.800000,75.000000
+symptom_to_diagnosis,random_forest,vimedical,urinary tract infection,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,random_forest,vimedical,varicose veins,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,xgboost,val,allergy,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,xgboost,val,arthritis,6,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,val,bronchial asthma,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,xgboost,val,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,val,chicken pox,8,0.625000,0.500000,-12.500000
+symptom_to_diagnosis,xgboost,val,common cold,8,0.375000,0.375000,0.000000
+symptom_to_diagnosis,xgboost,val,dengue,8,0.375000,0.250000,-12.500000
+symptom_to_diagnosis,xgboost,val,diabetes,7,0.714286,0.857143,14.285714
+symptom_to_diagnosis,xgboost,val,drug reaction,7,0.285714,0.428571,14.285714
+symptom_to_diagnosis,xgboost,val,fungal infection,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,xgboost,val,gastroesophageal reflux disease,7,0.857143,0.571429,-28.571429
+symptom_to_diagnosis,xgboost,val,hypertension,10,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,val,impetigo,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,xgboost,val,jaundice,4,0.750000,0.500000,-25.000000
+symptom_to_diagnosis,xgboost,val,malaria,9,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,val,migraine,5,0.600000,0.600000,0.000000
+symptom_to_diagnosis,xgboost,val,peptic ulcer disease,8,0.375000,0.625000,25.000000
+symptom_to_diagnosis,xgboost,val,pneumonia,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,xgboost,val,psoriasis,8,0.875000,0.875000,0.000000
+symptom_to_diagnosis,xgboost,val,typhoid,8,0.375000,0.875000,50.000000
+symptom_to_diagnosis,xgboost,val,urinary tract infection,7,1.000000,0.857143,-14.285714
+symptom_to_diagnosis,xgboost,val,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,test,allergy,7,0.857143,0.714286,-14.285714
+symptom_to_diagnosis,xgboost,test,arthritis,6,1.000000,0.833333,-16.666667
+symptom_to_diagnosis,xgboost,test,bronchial asthma,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,xgboost,test,cervical spondylosis,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,test,chicken pox,8,0.500000,0.500000,0.000000
+symptom_to_diagnosis,xgboost,test,common cold,7,0.714286,0.714286,0.000000
+symptom_to_diagnosis,xgboost,test,dengue,8,0.875000,0.625000,-25.000000
+symptom_to_diagnosis,xgboost,test,diabetes,6,0.666667,0.833333,16.666667
+symptom_to_diagnosis,xgboost,test,drug reaction,7,0.428571,0.571429,14.285714
+symptom_to_diagnosis,xgboost,test,fungal infection,7,0.714286,0.714286,0.000000
+symptom_to_diagnosis,xgboost,test,gastroesophageal reflux disease,6,0.833333,0.666667,-16.666667
+symptom_to_diagnosis,xgboost,test,hypertension,7,0.857143,1.000000,14.285714
+symptom_to_diagnosis,xgboost,test,impetigo,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,test,jaundice,3,0.666667,0.666667,0.000000
+symptom_to_diagnosis,xgboost,test,malaria,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,test,migraine,5,0.800000,0.800000,0.000000
+symptom_to_diagnosis,xgboost,test,peptic ulcer disease,7,0.714286,0.571429,-14.285714
+symptom_to_diagnosis,xgboost,test,pneumonia,6,0.833333,0.833333,0.000000
+symptom_to_diagnosis,xgboost,test,psoriasis,8,0.750000,0.750000,0.000000
+symptom_to_diagnosis,xgboost,test,typhoid,7,0.857143,0.857143,0.000000
+symptom_to_diagnosis,xgboost,test,urinary tract infection,7,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,test,varicose veins,8,1.000000,1.000000,0.000000
+symptom_to_diagnosis,xgboost,vimedical,allergy,20,0.100000,0.200000,10.000000
+symptom_to_diagnosis,xgboost,vimedical,arthritis,20,0.250000,0.250000,0.000000
+symptom_to_diagnosis,xgboost,vimedical,bronchial asthma,20,0.450000,0.700000,25.000000
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,20,0.100000,0.000000,-10.000000
+symptom_to_diagnosis,xgboost,vimedical,dengue,20,0.050000,0.000000,-5.000000
+symptom_to_diagnosis,xgboost,vimedical,diabetes,20,0.100000,0.050000,-5.000000
+symptom_to_diagnosis,xgboost,vimedical,gastroesophageal reflux disease,20,0.400000,0.400000,0.000000
+symptom_to_diagnosis,xgboost,vimedical,hypertension,20,0.000000,0.050000,5.000000
+symptom_to_diagnosis,xgboost,vimedical,malaria,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,xgboost,vimedical,migraine,20,0.100000,0.100000,0.000000
+symptom_to_diagnosis,xgboost,vimedical,peptic ulcer disease,20,0.200000,0.250000,5.000000
+symptom_to_diagnosis,xgboost,vimedical,pneumonia,20,0.000000,0.050000,5.000000
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,20,0.000000,0.000000,0.000000
+symptom_to_diagnosis,xgboost,vimedical,varicose veins,20,0.050000,0.050000,0.000000

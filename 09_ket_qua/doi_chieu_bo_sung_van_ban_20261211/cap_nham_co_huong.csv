@@ -1,0 +1,1820 @@
+﻿dataset,model,split,actual,predicted,priority,before,after,delta
+symptom2disease,naive_bayes,val,allergy,bronchial asthma,True,0,0,0
+symptom2disease,naive_bayes,val,allergy,common cold,True,0,0,0
+symptom2disease,naive_bayes,val,allergy,diabetes,False,0,1,1
+symptom2disease,naive_bayes,val,allergy,pneumonia,True,0,0,0
+symptom2disease,naive_bayes,val,bronchial asthma,allergy,True,0,0,0
+symptom2disease,naive_bayes,val,bronchial asthma,common cold,True,0,0,0
+symptom2disease,naive_bayes,val,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,naive_bayes,val,bronchial asthma,typhoid,False,1,1,0
+symptom2disease,naive_bayes,val,chicken pox,dengue,False,1,3,2
+symptom2disease,naive_bayes,val,chicken pox,fungal infection,True,0,0,0
+symptom2disease,naive_bayes,val,chicken pox,impetigo,True,0,0,0
+symptom2disease,naive_bayes,val,chicken pox,psoriasis,True,0,0,0
+symptom2disease,naive_bayes,val,common cold,allergy,True,1,0,-1
+symptom2disease,naive_bayes,val,common cold,bronchial asthma,True,0,0,0
+symptom2disease,naive_bayes,val,common cold,pneumonia,True,0,0,0
+symptom2disease,naive_bayes,val,dengue,malaria,True,0,0,0
+symptom2disease,naive_bayes,val,dengue,typhoid,True,0,0,0
+symptom2disease,naive_bayes,val,diabetes,urinary tract infection,False,1,1,0
+symptom2disease,naive_bayes,val,drug reaction,allergy,True,1,1,0
+symptom2disease,naive_bayes,val,drug reaction,fungal infection,True,0,1,1
+symptom2disease,naive_bayes,val,fungal infection,chicken pox,True,0,0,0
+symptom2disease,naive_bayes,val,fungal infection,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,val,fungal infection,impetigo,True,0,0,0
+symptom2disease,naive_bayes,val,fungal infection,psoriasis,True,0,0,0
+symptom2disease,naive_bayes,val,hypertension,cervical spondylosis,False,1,1,0
+symptom2disease,naive_bayes,val,impetigo,chicken pox,True,1,1,0
+symptom2disease,naive_bayes,val,impetigo,fungal infection,True,0,0,0
+symptom2disease,naive_bayes,val,impetigo,psoriasis,True,0,0,0
+symptom2disease,naive_bayes,val,malaria,dengue,True,0,0,0
+symptom2disease,naive_bayes,val,malaria,typhoid,True,0,0,0
+symptom2disease,naive_bayes,val,pneumonia,allergy,True,1,0,-1
+symptom2disease,naive_bayes,val,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,naive_bayes,val,pneumonia,common cold,True,0,0,0
+symptom2disease,naive_bayes,val,psoriasis,chicken pox,True,0,0,0
+symptom2disease,naive_bayes,val,psoriasis,fungal infection,True,0,0,0
+symptom2disease,naive_bayes,val,psoriasis,impetigo,True,0,0,0
+symptom2disease,naive_bayes,val,typhoid,chicken pox,False,1,0,-1
+symptom2disease,naive_bayes,val,typhoid,dengue,True,0,0,0
+symptom2disease,naive_bayes,val,typhoid,malaria,True,0,0,0
+symptom2disease,naive_bayes,val,urinary tract infection,drug reaction,True,1,1,0
+symptom2disease,naive_bayes,test,allergy,bronchial asthma,True,0,0,0
+symptom2disease,naive_bayes,test,allergy,common cold,True,0,0,0
+symptom2disease,naive_bayes,test,allergy,pneumonia,True,0,0,0
+symptom2disease,naive_bayes,test,arthritis,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,test,bronchial asthma,allergy,True,0,0,0
+symptom2disease,naive_bayes,test,bronchial asthma,common cold,True,0,0,0
+symptom2disease,naive_bayes,test,bronchial asthma,diabetes,False,1,0,-1
+symptom2disease,naive_bayes,test,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,naive_bayes,test,chicken pox,fungal infection,True,0,0,0
+symptom2disease,naive_bayes,test,chicken pox,impetigo,True,0,0,0
+symptom2disease,naive_bayes,test,chicken pox,psoriasis,True,0,0,0
+symptom2disease,naive_bayes,test,common cold,allergy,True,0,0,0
+symptom2disease,naive_bayes,test,common cold,bronchial asthma,True,0,0,0
+symptom2disease,naive_bayes,test,common cold,peptic ulcer disease,False,0,1,1
+symptom2disease,naive_bayes,test,common cold,pneumonia,True,0,0,0
+symptom2disease,naive_bayes,test,dengue,malaria,True,0,0,0
+symptom2disease,naive_bayes,test,dengue,typhoid,True,0,0,0
+symptom2disease,naive_bayes,test,diabetes,allergy,False,1,1,0
+symptom2disease,naive_bayes,test,diabetes,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,test,diabetes,urinary tract infection,False,1,1,0
+symptom2disease,naive_bayes,test,fungal infection,chicken pox,True,0,0,0
+symptom2disease,naive_bayes,test,fungal infection,impetigo,True,0,0,0
+symptom2disease,naive_bayes,test,fungal infection,psoriasis,True,0,0,0
+symptom2disease,naive_bayes,test,impetigo,acne,False,0,1,1
+symptom2disease,naive_bayes,test,impetigo,chicken pox,True,0,0,0
+symptom2disease,naive_bayes,test,impetigo,fungal infection,True,0,0,0
+symptom2disease,naive_bayes,test,impetigo,psoriasis,True,0,0,0
+symptom2disease,naive_bayes,test,malaria,dengue,True,0,0,0
+symptom2disease,naive_bayes,test,malaria,typhoid,True,0,0,0
+symptom2disease,naive_bayes,test,migraine,diabetes,False,2,0,-2
+symptom2disease,naive_bayes,test,migraine,peptic ulcer disease,False,0,1,1
+symptom2disease,naive_bayes,test,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom2disease,naive_bayes,test,pneumonia,allergy,True,0,0,0
+symptom2disease,naive_bayes,test,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,naive_bayes,test,pneumonia,common cold,True,0,0,0
+symptom2disease,naive_bayes,test,psoriasis,chicken pox,True,0,0,0
+symptom2disease,naive_bayes,test,psoriasis,fungal infection,True,0,0,0
+symptom2disease,naive_bayes,test,psoriasis,impetigo,True,0,0,0
+symptom2disease,naive_bayes,test,psoriasis,typhoid,False,1,0,-1
+symptom2disease,naive_bayes,test,typhoid,dengue,True,0,0,0
+symptom2disease,naive_bayes,test,typhoid,malaria,True,0,0,0
+symptom2disease,naive_bayes,test,urinary tract infection,drug reaction,True,1,1,0
+symptom2disease,naive_bayes,vimedical,acne,__rejected__,False,16,16,0
+symptom2disease,naive_bayes,vimedical,allergy,__rejected__,False,14,14,0
+symptom2disease,naive_bayes,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom2disease,naive_bayes,vimedical,allergy,common cold,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,allergy,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,allergy,peptic ulcer disease,False,0,1,1
+symptom2disease,naive_bayes,vimedical,allergy,pneumonia,True,0,0,0
+symptom2disease,naive_bayes,vimedical,arthritis,__rejected__,False,1,1,0
+symptom2disease,naive_bayes,vimedical,arthritis,bronchial asthma,False,2,3,1
+symptom2disease,naive_bayes,vimedical,arthritis,chicken pox,False,0,1,1
+symptom2disease,naive_bayes,vimedical,arthritis,dengue,False,8,6,-2
+symptom2disease,naive_bayes,vimedical,arthritis,drug reaction,True,2,0,-2
+symptom2disease,naive_bayes,vimedical,arthritis,migraine,False,1,1,0
+symptom2disease,naive_bayes,vimedical,arthritis,peptic ulcer disease,False,1,2,1
+symptom2disease,naive_bayes,vimedical,arthritis,typhoid,False,1,1,0
+symptom2disease,naive_bayes,vimedical,arthritis,urinary tract infection,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,bronchial asthma,allergy,True,10,1,-9
+symptom2disease,naive_bayes,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom2disease,naive_bayes,vimedical,bronchial asthma,pneumonia,True,1,6,5
+symptom2disease,naive_bayes,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom2disease,naive_bayes,vimedical,chicken pox,allergy,False,3,4,1
+symptom2disease,naive_bayes,vimedical,chicken pox,arthritis,False,0,1,1
+symptom2disease,naive_bayes,vimedical,chicken pox,bronchial asthma,False,0,2,2
+symptom2disease,naive_bayes,vimedical,chicken pox,dengue,False,5,5,0
+symptom2disease,naive_bayes,vimedical,chicken pox,drug reaction,True,6,3,-3
+symptom2disease,naive_bayes,vimedical,chicken pox,fungal infection,True,0,0,0
+symptom2disease,naive_bayes,vimedical,chicken pox,impetigo,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,chicken pox,jaundice,False,1,1,0
+symptom2disease,naive_bayes,vimedical,chicken pox,psoriasis,True,1,1,0
+symptom2disease,naive_bayes,vimedical,dengue,__rejected__,False,5,5,0
+symptom2disease,naive_bayes,vimedical,dengue,bronchial asthma,False,0,1,1
+symptom2disease,naive_bayes,vimedical,dengue,dimorphic hemorrhoids,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,dengue,drug reaction,True,5,0,-5
+symptom2disease,naive_bayes,vimedical,dengue,hypertension,False,0,1,1
+symptom2disease,naive_bayes,vimedical,dengue,jaundice,False,1,1,0
+symptom2disease,naive_bayes,vimedical,dengue,malaria,True,0,0,0
+symptom2disease,naive_bayes,vimedical,dengue,peptic ulcer disease,False,0,3,3
+symptom2disease,naive_bayes,vimedical,dengue,pneumonia,False,0,1,1
+symptom2disease,naive_bayes,vimedical,dengue,psoriasis,False,1,1,0
+symptom2disease,naive_bayes,vimedical,dengue,typhoid,True,3,2,-1
+symptom2disease,naive_bayes,vimedical,diabetes,__rejected__,False,8,8,0
+symptom2disease,naive_bayes,vimedical,diabetes,cervical spondylosis,False,1,2,1
+symptom2disease,naive_bayes,vimedical,diabetes,chicken pox,False,0,1,1
+symptom2disease,naive_bayes,vimedical,diabetes,dengue,False,1,1,0
+symptom2disease,naive_bayes,vimedical,diabetes,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,diabetes,fungal infection,False,0,1,1
+symptom2disease,naive_bayes,vimedical,diabetes,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,diabetes,hypertension,False,1,1,0
+symptom2disease,naive_bayes,vimedical,diabetes,impetigo,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,diabetes,migraine,False,2,2,0
+symptom2disease,naive_bayes,vimedical,diabetes,peptic ulcer disease,False,3,3,0
+symptom2disease,naive_bayes,vimedical,dimorphic hemorrhoids,chicken pox,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,dimorphic hemorrhoids,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,dimorphic hemorrhoids,fungal infection,False,0,1,1
+symptom2disease,naive_bayes,vimedical,dimorphic hemorrhoids,peptic ulcer disease,False,1,6,5
+symptom2disease,naive_bayes,vimedical,gastroesophageal reflux disease,allergy,False,2,0,-2
+symptom2disease,naive_bayes,vimedical,gastroesophageal reflux disease,migraine,False,10,16,6
+symptom2disease,naive_bayes,vimedical,gastroesophageal reflux disease,pneumonia,False,0,1,1
+symptom2disease,naive_bayes,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom2disease,naive_bayes,vimedical,hypertension,bronchial asthma,False,1,1,0
+symptom2disease,naive_bayes,vimedical,hypertension,dengue,False,0,1,1
+symptom2disease,naive_bayes,vimedical,hypertension,migraine,False,1,1,0
+symptom2disease,naive_bayes,vimedical,malaria,__rejected__,False,2,2,0
+symptom2disease,naive_bayes,vimedical,malaria,bronchial asthma,False,2,2,0
+symptom2disease,naive_bayes,vimedical,malaria,dengue,True,4,4,0
+symptom2disease,naive_bayes,vimedical,malaria,drug reaction,True,3,0,-3
+symptom2disease,naive_bayes,vimedical,malaria,hypertension,False,1,1,0
+symptom2disease,naive_bayes,vimedical,malaria,jaundice,False,3,3,0
+symptom2disease,naive_bayes,vimedical,malaria,peptic ulcer disease,False,0,4,4
+symptom2disease,naive_bayes,vimedical,malaria,typhoid,True,3,3,0
+symptom2disease,naive_bayes,vimedical,malaria,urinary tract infection,False,2,1,-1
+symptom2disease,naive_bayes,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom2disease,naive_bayes,vimedical,peptic ulcer disease,allergy,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,peptic ulcer disease,dengue,False,0,1,1
+symptom2disease,naive_bayes,vimedical,peptic ulcer disease,dimorphic hemorrhoids,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom2disease,naive_bayes,vimedical,peptic ulcer disease,typhoid,False,2,2,0
+symptom2disease,naive_bayes,vimedical,pneumonia,allergy,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,pneumonia,bronchial asthma,True,15,15,0
+symptom2disease,naive_bayes,vimedical,pneumonia,common cold,True,0,0,0
+symptom2disease,naive_bayes,vimedical,pneumonia,dengue,False,1,0,-1
+symptom2disease,naive_bayes,vimedical,pneumonia,drug reaction,True,2,0,-2
+symptom2disease,naive_bayes,vimedical,pneumonia,typhoid,False,1,1,0
+symptom2disease,naive_bayes,vimedical,urinary tract infection,__rejected__,False,6,6,0
+symptom2disease,naive_bayes,vimedical,urinary tract infection,chicken pox,False,1,1,0
+symptom2disease,naive_bayes,vimedical,urinary tract infection,dengue,False,3,3,0
+symptom2disease,naive_bayes,vimedical,urinary tract infection,diabetes,False,0,5,5
+symptom2disease,naive_bayes,vimedical,urinary tract infection,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,urinary tract infection,gastroesophageal reflux disease,False,0,1,1
+symptom2disease,naive_bayes,vimedical,urinary tract infection,typhoid,False,3,3,0
+symptom2disease,naive_bayes,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom2disease,naive_bayes,vimedical,varicose veins,allergy,False,3,2,-1
+symptom2disease,naive_bayes,vimedical,varicose veins,bronchial asthma,False,1,1,0
+symptom2disease,naive_bayes,vimedical,varicose veins,cervical spondylosis,False,1,1,0
+symptom2disease,naive_bayes,vimedical,varicose veins,chicken pox,False,2,0,-2
+symptom2disease,naive_bayes,vimedical,varicose veins,drug reaction,True,1,0,-1
+symptom2disease,naive_bayes,vimedical,varicose veins,fungal infection,False,0,2,2
+symptom2disease,naive_bayes,vimedical,varicose veins,peptic ulcer disease,False,1,2,1
+symptom2disease,naive_bayes,vimedical,varicose veins,pneumonia,False,0,1,1
+symptom2disease,naive_bayes,vimedical,varicose veins,psoriasis,False,1,1,0
+symptom2disease,naive_bayes,vimedical,varicose veins,typhoid,False,1,1,0
+symptom2disease,logistic_regression,val,allergy,bronchial asthma,True,0,0,0
+symptom2disease,logistic_regression,val,allergy,common cold,True,0,0,0
+symptom2disease,logistic_regression,val,allergy,gastroesophageal reflux disease,False,1,1,0
+symptom2disease,logistic_regression,val,allergy,pneumonia,True,0,0,0
+symptom2disease,logistic_regression,val,bronchial asthma,allergy,True,0,0,0
+symptom2disease,logistic_regression,val,bronchial asthma,common cold,True,0,0,0
+symptom2disease,logistic_regression,val,bronchial asthma,impetigo,False,1,0,-1
+symptom2disease,logistic_regression,val,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,logistic_regression,val,chicken pox,dengue,False,1,1,0
+symptom2disease,logistic_regression,val,chicken pox,fungal infection,True,0,0,0
+symptom2disease,logistic_regression,val,chicken pox,impetigo,True,0,0,0
+symptom2disease,logistic_regression,val,chicken pox,psoriasis,True,0,0,0
+symptom2disease,logistic_regression,val,common cold,allergy,True,0,0,0
+symptom2disease,logistic_regression,val,common cold,bronchial asthma,True,0,0,0
+symptom2disease,logistic_regression,val,common cold,pneumonia,True,0,0,0
+symptom2disease,logistic_regression,val,dengue,malaria,True,0,0,0
+symptom2disease,logistic_regression,val,dengue,typhoid,True,1,0,-1
+symptom2disease,logistic_regression,val,fungal infection,chicken pox,True,0,0,0
+symptom2disease,logistic_regression,val,fungal infection,impetigo,True,0,0,0
+symptom2disease,logistic_regression,val,fungal infection,psoriasis,True,0,0,0
+symptom2disease,logistic_regression,val,impetigo,chicken pox,True,0,0,0
+symptom2disease,logistic_regression,val,impetigo,fungal infection,True,0,0,0
+symptom2disease,logistic_regression,val,impetigo,psoriasis,True,0,0,0
+symptom2disease,logistic_regression,val,malaria,dengue,True,0,0,0
+symptom2disease,logistic_regression,val,malaria,typhoid,True,0,0,0
+symptom2disease,logistic_regression,val,migraine,drug reaction,True,1,0,-1
+symptom2disease,logistic_regression,val,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom2disease,logistic_regression,val,pneumonia,allergy,True,0,0,0
+symptom2disease,logistic_regression,val,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,logistic_regression,val,pneumonia,common cold,True,0,0,0
+symptom2disease,logistic_regression,val,psoriasis,chicken pox,True,0,0,0
+symptom2disease,logistic_regression,val,psoriasis,fungal infection,True,0,0,0
+symptom2disease,logistic_regression,val,psoriasis,impetigo,True,0,0,0
+symptom2disease,logistic_regression,val,typhoid,chicken pox,False,1,0,-1
+symptom2disease,logistic_regression,val,typhoid,dengue,True,0,0,0
+symptom2disease,logistic_regression,val,typhoid,malaria,True,0,0,0
+symptom2disease,logistic_regression,test,allergy,bronchial asthma,True,0,0,0
+symptom2disease,logistic_regression,test,allergy,common cold,True,0,0,0
+symptom2disease,logistic_regression,test,allergy,pneumonia,True,0,0,0
+symptom2disease,logistic_regression,test,bronchial asthma,allergy,True,0,0,0
+symptom2disease,logistic_regression,test,bronchial asthma,common cold,True,0,0,0
+symptom2disease,logistic_regression,test,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,logistic_regression,test,chicken pox,dengue,False,1,1,0
+symptom2disease,logistic_regression,test,chicken pox,fungal infection,True,0,0,0
+symptom2disease,logistic_regression,test,chicken pox,impetigo,True,0,0,0
+symptom2disease,logistic_regression,test,chicken pox,psoriasis,True,0,0,0
+symptom2disease,logistic_regression,test,common cold,allergy,True,0,0,0
+symptom2disease,logistic_regression,test,common cold,bronchial asthma,True,0,0,0
+symptom2disease,logistic_regression,test,common cold,pneumonia,True,0,0,0
+symptom2disease,logistic_regression,test,dengue,malaria,True,0,0,0
+symptom2disease,logistic_regression,test,dengue,typhoid,True,0,0,0
+symptom2disease,logistic_regression,test,diabetes,urinary tract infection,False,1,1,0
+symptom2disease,logistic_regression,test,fungal infection,chicken pox,True,1,0,-1
+symptom2disease,logistic_regression,test,fungal infection,impetigo,True,0,0,0
+symptom2disease,logistic_regression,test,fungal infection,psoriasis,True,0,0,0
+symptom2disease,logistic_regression,test,hypertension,drug reaction,True,2,1,-1
+symptom2disease,logistic_regression,test,impetigo,chicken pox,True,0,0,0
+symptom2disease,logistic_regression,test,impetigo,fungal infection,True,0,0,0
+symptom2disease,logistic_regression,test,impetigo,psoriasis,True,0,0,0
+symptom2disease,logistic_regression,test,malaria,dengue,True,0,0,0
+symptom2disease,logistic_regression,test,malaria,typhoid,True,0,0,0
+symptom2disease,logistic_regression,test,migraine,arthritis,False,0,1,1
+symptom2disease,logistic_regression,test,peptic ulcer disease,gastroesophageal reflux disease,False,0,2,2
+symptom2disease,logistic_regression,test,pneumonia,allergy,True,0,0,0
+symptom2disease,logistic_regression,test,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,logistic_regression,test,pneumonia,common cold,True,0,0,0
+symptom2disease,logistic_regression,test,psoriasis,arthritis,False,0,1,1
+symptom2disease,logistic_regression,test,psoriasis,chicken pox,True,0,0,0
+symptom2disease,logistic_regression,test,psoriasis,fungal infection,True,0,0,0
+symptom2disease,logistic_regression,test,psoriasis,impetigo,True,0,0,0
+symptom2disease,logistic_regression,test,typhoid,dengue,True,0,0,0
+symptom2disease,logistic_regression,test,typhoid,malaria,True,0,0,0
+symptom2disease,logistic_regression,test,urinary tract infection,drug reaction,True,1,1,0
+symptom2disease,logistic_regression,vimedical,acne,__rejected__,False,16,16,0
+symptom2disease,logistic_regression,vimedical,allergy,__rejected__,False,14,14,0
+symptom2disease,logistic_regression,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom2disease,logistic_regression,vimedical,allergy,common cold,True,1,0,-1
+symptom2disease,logistic_regression,vimedical,allergy,dengue,False,1,1,0
+symptom2disease,logistic_regression,vimedical,allergy,pneumonia,True,0,0,0
+symptom2disease,logistic_regression,vimedical,arthritis,__rejected__,False,1,1,0
+symptom2disease,logistic_regression,vimedical,arthritis,dengue,False,10,5,-5
+symptom2disease,logistic_regression,vimedical,arthritis,fungal infection,False,0,1,1
+symptom2disease,logistic_regression,vimedical,arthritis,hypertension,False,1,1,0
+symptom2disease,logistic_regression,vimedical,arthritis,migraine,False,1,1,0
+symptom2disease,logistic_regression,vimedical,arthritis,peptic ulcer disease,False,1,2,1
+symptom2disease,logistic_regression,vimedical,arthritis,typhoid,False,1,1,0
+symptom2disease,logistic_regression,vimedical,bronchial asthma,allergy,True,1,1,0
+symptom2disease,logistic_regression,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom2disease,logistic_regression,vimedical,bronchial asthma,pneumonia,True,8,8,0
+symptom2disease,logistic_regression,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom2disease,logistic_regression,vimedical,chicken pox,acne,False,0,1,1
+symptom2disease,logistic_regression,vimedical,chicken pox,allergy,False,3,3,0
+symptom2disease,logistic_regression,vimedical,chicken pox,arthritis,False,0,2,2
+symptom2disease,logistic_regression,vimedical,chicken pox,bronchial asthma,False,2,0,-2
+symptom2disease,logistic_regression,vimedical,chicken pox,dengue,False,4,4,0
+symptom2disease,logistic_regression,vimedical,chicken pox,drug reaction,True,0,1,1
+symptom2disease,logistic_regression,vimedical,chicken pox,fungal infection,True,0,2,2
+symptom2disease,logistic_regression,vimedical,chicken pox,hypertension,False,1,1,0
+symptom2disease,logistic_regression,vimedical,chicken pox,impetigo,True,1,0,-1
+symptom2disease,logistic_regression,vimedical,chicken pox,jaundice,False,1,1,0
+symptom2disease,logistic_regression,vimedical,chicken pox,migraine,False,1,0,-1
+symptom2disease,logistic_regression,vimedical,chicken pox,peptic ulcer disease,False,0,1,1
+symptom2disease,logistic_regression,vimedical,chicken pox,psoriasis,True,4,1,-3
+symptom2disease,logistic_regression,vimedical,dengue,__rejected__,False,5,5,0
+symptom2disease,logistic_regression,vimedical,dengue,allergy,False,1,1,0
+symptom2disease,logistic_regression,vimedical,dengue,bronchial asthma,False,3,0,-3
+symptom2disease,logistic_regression,vimedical,dengue,drug reaction,True,2,0,-2
+symptom2disease,logistic_regression,vimedical,dengue,hypertension,False,1,2,1
+symptom2disease,logistic_regression,vimedical,dengue,jaundice,False,1,1,0
+symptom2disease,logistic_regression,vimedical,dengue,malaria,True,0,0,0
+symptom2disease,logistic_regression,vimedical,dengue,peptic ulcer disease,False,0,1,1
+symptom2disease,logistic_regression,vimedical,dengue,pneumonia,False,0,1,1
+symptom2disease,logistic_regression,vimedical,dengue,psoriasis,False,1,1,0
+symptom2disease,logistic_regression,vimedical,dengue,typhoid,True,2,1,-1
+symptom2disease,logistic_regression,vimedical,dengue,urinary tract infection,False,1,0,-1
+symptom2disease,logistic_regression,vimedical,diabetes,__rejected__,False,8,8,0
+symptom2disease,logistic_regression,vimedical,diabetes,cervical spondylosis,False,0,2,2
+symptom2disease,logistic_regression,vimedical,diabetes,dengue,False,2,2,0
+symptom2disease,logistic_regression,vimedical,diabetes,drug reaction,True,1,0,-1
+symptom2disease,logistic_regression,vimedical,diabetes,fungal infection,False,1,2,1
+symptom2disease,logistic_regression,vimedical,diabetes,hypertension,False,1,1,0
+symptom2disease,logistic_regression,vimedical,diabetes,migraine,False,2,2,0
+symptom2disease,logistic_regression,vimedical,diabetes,peptic ulcer disease,False,2,2,0
+symptom2disease,logistic_regression,vimedical,diabetes,psoriasis,False,1,0,-1
+symptom2disease,logistic_regression,vimedical,dimorphic hemorrhoids,fungal infection,False,2,3,1
+symptom2disease,logistic_regression,vimedical,dimorphic hemorrhoids,peptic ulcer disease,False,4,6,2
+symptom2disease,logistic_regression,vimedical,dimorphic hemorrhoids,psoriasis,False,1,0,-1
+symptom2disease,logistic_regression,vimedical,gastroesophageal reflux disease,allergy,False,2,1,-1
+symptom2disease,logistic_regression,vimedical,gastroesophageal reflux disease,drug reaction,True,1,0,-1
+symptom2disease,logistic_regression,vimedical,gastroesophageal reflux disease,migraine,False,9,9,0
+symptom2disease,logistic_regression,vimedical,gastroesophageal reflux disease,peptic ulcer disease,False,0,1,1
+symptom2disease,logistic_regression,vimedical,gastroesophageal reflux disease,pneumonia,False,0,1,1
+symptom2disease,logistic_regression,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom2disease,logistic_regression,vimedical,hypertension,bronchial asthma,False,1,1,0
+symptom2disease,logistic_regression,vimedical,hypertension,dengue,False,0,1,1
+symptom2disease,logistic_regression,vimedical,hypertension,migraine,False,1,1,0
+symptom2disease,logistic_regression,vimedical,malaria,__rejected__,False,2,2,0
+symptom2disease,logistic_regression,vimedical,malaria,bronchial asthma,False,3,2,-1
+symptom2disease,logistic_regression,vimedical,malaria,cervical spondylosis,False,2,2,0
+symptom2disease,logistic_regression,vimedical,malaria,dengue,True,4,4,0
+symptom2disease,logistic_regression,vimedical,malaria,hypertension,False,1,1,0
+symptom2disease,logistic_regression,vimedical,malaria,jaundice,False,3,3,0
+symptom2disease,logistic_regression,vimedical,malaria,typhoid,True,4,5,1
+symptom2disease,logistic_regression,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom2disease,logistic_regression,vimedical,migraine,hypertension,False,1,1,0
+symptom2disease,logistic_regression,vimedical,migraine,typhoid,False,1,0,-1
+symptom2disease,logistic_regression,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom2disease,logistic_regression,vimedical,peptic ulcer disease,allergy,False,1,0,-1
+symptom2disease,logistic_regression,vimedical,peptic ulcer disease,dengue,False,0,1,1
+symptom2disease,logistic_regression,vimedical,peptic ulcer disease,drug reaction,True,1,0,-1
+symptom2disease,logistic_regression,vimedical,peptic ulcer disease,typhoid,False,2,2,0
+symptom2disease,logistic_regression,vimedical,pneumonia,allergy,True,0,0,0
+symptom2disease,logistic_regression,vimedical,pneumonia,bronchial asthma,True,14,11,-3
+symptom2disease,logistic_regression,vimedical,pneumonia,common cold,True,0,0,0
+symptom2disease,logistic_regression,vimedical,pneumonia,hypertension,False,2,0,-2
+symptom2disease,logistic_regression,vimedical,pneumonia,typhoid,False,1,1,0
+symptom2disease,logistic_regression,vimedical,urinary tract infection,__rejected__,False,6,6,0
+symptom2disease,logistic_regression,vimedical,urinary tract infection,chicken pox,False,1,1,0
+symptom2disease,logistic_regression,vimedical,urinary tract infection,dengue,False,2,1,-1
+symptom2disease,logistic_regression,vimedical,urinary tract infection,peptic ulcer disease,False,0,4,4
+symptom2disease,logistic_regression,vimedical,urinary tract infection,typhoid,False,5,5,0
+symptom2disease,logistic_regression,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom2disease,logistic_regression,vimedical,varicose veins,allergy,False,2,0,-2
+symptom2disease,logistic_regression,vimedical,varicose veins,arthritis,False,0,3,3
+symptom2disease,logistic_regression,vimedical,varicose veins,bronchial asthma,False,1,1,0
+symptom2disease,logistic_regression,vimedical,varicose veins,cervical spondylosis,False,0,1,1
+symptom2disease,logistic_regression,vimedical,varicose veins,dengue,False,1,0,-1
+symptom2disease,logistic_regression,vimedical,varicose veins,drug reaction,True,2,0,-2
+symptom2disease,logistic_regression,vimedical,varicose veins,fungal infection,False,2,2,0
+symptom2disease,logistic_regression,vimedical,varicose veins,pneumonia,False,0,1,1
+symptom2disease,logistic_regression,vimedical,varicose veins,psoriasis,False,1,1,0
+symptom2disease,logistic_regression,vimedical,varicose veins,typhoid,False,1,1,0
+symptom2disease,linear_svc,val,allergy,bronchial asthma,True,0,0,0
+symptom2disease,linear_svc,val,allergy,common cold,True,0,0,0
+symptom2disease,linear_svc,val,allergy,gastroesophageal reflux disease,False,1,1,0
+symptom2disease,linear_svc,val,allergy,pneumonia,True,0,0,0
+symptom2disease,linear_svc,val,bronchial asthma,allergy,True,0,0,0
+symptom2disease,linear_svc,val,bronchial asthma,common cold,True,0,0,0
+symptom2disease,linear_svc,val,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,linear_svc,val,chicken pox,dengue,False,1,1,0
+symptom2disease,linear_svc,val,chicken pox,fungal infection,True,0,0,0
+symptom2disease,linear_svc,val,chicken pox,impetigo,True,0,0,0
+symptom2disease,linear_svc,val,chicken pox,psoriasis,True,0,0,0
+symptom2disease,linear_svc,val,common cold,allergy,True,0,0,0
+symptom2disease,linear_svc,val,common cold,bronchial asthma,True,0,0,0
+symptom2disease,linear_svc,val,common cold,pneumonia,True,0,0,0
+symptom2disease,linear_svc,val,dengue,chicken pox,False,1,0,-1
+symptom2disease,linear_svc,val,dengue,malaria,True,0,0,0
+symptom2disease,linear_svc,val,dengue,typhoid,True,0,0,0
+symptom2disease,linear_svc,val,fungal infection,chicken pox,True,0,0,0
+symptom2disease,linear_svc,val,fungal infection,impetigo,True,0,0,0
+symptom2disease,linear_svc,val,fungal infection,psoriasis,True,0,0,0
+symptom2disease,linear_svc,val,impetigo,chicken pox,True,0,0,0
+symptom2disease,linear_svc,val,impetigo,fungal infection,True,0,0,0
+symptom2disease,linear_svc,val,impetigo,psoriasis,True,0,0,0
+symptom2disease,linear_svc,val,malaria,dengue,True,0,0,0
+symptom2disease,linear_svc,val,malaria,typhoid,True,0,0,0
+symptom2disease,linear_svc,val,pneumonia,allergy,True,0,0,0
+symptom2disease,linear_svc,val,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,linear_svc,val,pneumonia,common cold,True,0,0,0
+symptom2disease,linear_svc,val,psoriasis,chicken pox,True,0,0,0
+symptom2disease,linear_svc,val,psoriasis,fungal infection,True,0,0,0
+symptom2disease,linear_svc,val,psoriasis,impetigo,True,0,0,0
+symptom2disease,linear_svc,val,typhoid,chicken pox,False,1,1,0
+symptom2disease,linear_svc,val,typhoid,dengue,True,0,0,0
+symptom2disease,linear_svc,val,typhoid,malaria,True,0,0,0
+symptom2disease,linear_svc,test,allergy,bronchial asthma,True,0,0,0
+symptom2disease,linear_svc,test,allergy,common cold,True,0,0,0
+symptom2disease,linear_svc,test,allergy,pneumonia,True,0,0,0
+symptom2disease,linear_svc,test,bronchial asthma,allergy,True,0,0,0
+symptom2disease,linear_svc,test,bronchial asthma,common cold,True,0,0,0
+symptom2disease,linear_svc,test,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,linear_svc,test,chicken pox,dengue,False,1,0,-1
+symptom2disease,linear_svc,test,chicken pox,fungal infection,True,0,0,0
+symptom2disease,linear_svc,test,chicken pox,impetigo,True,0,0,0
+symptom2disease,linear_svc,test,chicken pox,psoriasis,True,0,0,0
+symptom2disease,linear_svc,test,common cold,allergy,True,0,0,0
+symptom2disease,linear_svc,test,common cold,bronchial asthma,True,0,0,0
+symptom2disease,linear_svc,test,common cold,pneumonia,True,0,0,0
+symptom2disease,linear_svc,test,dengue,chicken pox,False,0,1,1
+symptom2disease,linear_svc,test,dengue,malaria,True,0,0,0
+symptom2disease,linear_svc,test,dengue,typhoid,True,0,0,0
+symptom2disease,linear_svc,test,diabetes,urinary tract infection,False,1,1,0
+symptom2disease,linear_svc,test,fungal infection,chicken pox,True,1,0,-1
+symptom2disease,linear_svc,test,fungal infection,impetigo,True,0,0,0
+symptom2disease,linear_svc,test,fungal infection,psoriasis,True,0,0,0
+symptom2disease,linear_svc,test,hypertension,drug reaction,True,1,1,0
+symptom2disease,linear_svc,test,impetigo,chicken pox,True,0,0,0
+symptom2disease,linear_svc,test,impetigo,fungal infection,True,0,0,0
+symptom2disease,linear_svc,test,impetigo,psoriasis,True,0,0,0
+symptom2disease,linear_svc,test,malaria,dengue,True,0,0,0
+symptom2disease,linear_svc,test,malaria,typhoid,True,0,0,0
+symptom2disease,linear_svc,test,migraine,arthritis,False,0,1,1
+symptom2disease,linear_svc,test,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom2disease,linear_svc,test,pneumonia,allergy,True,0,0,0
+symptom2disease,linear_svc,test,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,linear_svc,test,pneumonia,common cold,True,0,0,0
+symptom2disease,linear_svc,test,psoriasis,chicken pox,True,0,0,0
+symptom2disease,linear_svc,test,psoriasis,fungal infection,True,0,0,0
+symptom2disease,linear_svc,test,psoriasis,impetigo,True,0,0,0
+symptom2disease,linear_svc,test,typhoid,dengue,True,0,0,0
+symptom2disease,linear_svc,test,typhoid,malaria,True,0,0,0
+symptom2disease,linear_svc,test,urinary tract infection,drug reaction,True,0,1,1
+symptom2disease,linear_svc,vimedical,acne,__rejected__,False,16,16,0
+symptom2disease,linear_svc,vimedical,allergy,__rejected__,False,14,14,0
+symptom2disease,linear_svc,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom2disease,linear_svc,vimedical,allergy,common cold,True,1,0,-1
+symptom2disease,linear_svc,vimedical,allergy,dengue,False,1,1,0
+symptom2disease,linear_svc,vimedical,allergy,pneumonia,True,0,0,0
+symptom2disease,linear_svc,vimedical,arthritis,__rejected__,False,1,1,0
+symptom2disease,linear_svc,vimedical,arthritis,dengue,False,12,7,-5
+symptom2disease,linear_svc,vimedical,arthritis,fungal infection,False,0,1,1
+symptom2disease,linear_svc,vimedical,arthritis,hypertension,False,1,1,0
+symptom2disease,linear_svc,vimedical,arthritis,migraine,False,1,1,0
+symptom2disease,linear_svc,vimedical,arthritis,peptic ulcer disease,False,1,2,1
+symptom2disease,linear_svc,vimedical,arthritis,typhoid,False,1,1,0
+symptom2disease,linear_svc,vimedical,bronchial asthma,allergy,True,1,1,0
+symptom2disease,linear_svc,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom2disease,linear_svc,vimedical,bronchial asthma,pneumonia,True,8,8,0
+symptom2disease,linear_svc,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom2disease,linear_svc,vimedical,chicken pox,allergy,False,3,3,0
+symptom2disease,linear_svc,vimedical,chicken pox,arthritis,False,0,1,1
+symptom2disease,linear_svc,vimedical,chicken pox,dengue,False,6,6,0
+symptom2disease,linear_svc,vimedical,chicken pox,drug reaction,True,0,2,2
+symptom2disease,linear_svc,vimedical,chicken pox,fungal infection,True,1,2,1
+symptom2disease,linear_svc,vimedical,chicken pox,hypertension,False,1,1,0
+symptom2disease,linear_svc,vimedical,chicken pox,impetigo,True,1,0,-1
+symptom2disease,linear_svc,vimedical,chicken pox,jaundice,False,1,1,0
+symptom2disease,linear_svc,vimedical,chicken pox,migraine,False,1,0,-1
+symptom2disease,linear_svc,vimedical,chicken pox,psoriasis,True,3,1,-2
+symptom2disease,linear_svc,vimedical,dengue,__rejected__,False,5,5,0
+symptom2disease,linear_svc,vimedical,dengue,allergy,False,1,1,0
+symptom2disease,linear_svc,vimedical,dengue,bronchial asthma,False,2,0,-2
+symptom2disease,linear_svc,vimedical,dengue,drug reaction,True,2,1,-1
+symptom2disease,linear_svc,vimedical,dengue,hypertension,False,1,2,1
+symptom2disease,linear_svc,vimedical,dengue,jaundice,False,1,1,0
+symptom2disease,linear_svc,vimedical,dengue,malaria,True,0,0,0
+symptom2disease,linear_svc,vimedical,dengue,peptic ulcer disease,False,0,1,1
+symptom2disease,linear_svc,vimedical,dengue,pneumonia,False,0,1,1
+symptom2disease,linear_svc,vimedical,dengue,psoriasis,False,1,0,-1
+symptom2disease,linear_svc,vimedical,dengue,typhoid,True,2,1,-1
+symptom2disease,linear_svc,vimedical,dengue,urinary tract infection,False,1,0,-1
+symptom2disease,linear_svc,vimedical,diabetes,__rejected__,False,8,8,0
+symptom2disease,linear_svc,vimedical,diabetes,cervical spondylosis,False,0,2,2
+symptom2disease,linear_svc,vimedical,diabetes,dengue,False,2,2,0
+symptom2disease,linear_svc,vimedical,diabetes,drug reaction,True,1,0,-1
+symptom2disease,linear_svc,vimedical,diabetes,fungal infection,False,2,2,0
+symptom2disease,linear_svc,vimedical,diabetes,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,linear_svc,vimedical,diabetes,hypertension,False,1,1,0
+symptom2disease,linear_svc,vimedical,diabetes,migraine,False,2,2,0
+symptom2disease,linear_svc,vimedical,diabetes,peptic ulcer disease,False,2,2,0
+symptom2disease,linear_svc,vimedical,dimorphic hemorrhoids,fungal infection,False,1,3,2
+symptom2disease,linear_svc,vimedical,dimorphic hemorrhoids,peptic ulcer disease,False,6,6,0
+symptom2disease,linear_svc,vimedical,dimorphic hemorrhoids,psoriasis,False,1,0,-1
+symptom2disease,linear_svc,vimedical,gastroesophageal reflux disease,drug reaction,True,2,0,-2
+symptom2disease,linear_svc,vimedical,gastroesophageal reflux disease,migraine,False,9,9,0
+symptom2disease,linear_svc,vimedical,gastroesophageal reflux disease,peptic ulcer disease,False,0,1,1
+symptom2disease,linear_svc,vimedical,gastroesophageal reflux disease,pneumonia,False,0,1,1
+symptom2disease,linear_svc,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom2disease,linear_svc,vimedical,hypertension,bronchial asthma,False,1,1,0
+symptom2disease,linear_svc,vimedical,hypertension,dengue,False,0,1,1
+symptom2disease,linear_svc,vimedical,hypertension,migraine,False,1,1,0
+symptom2disease,linear_svc,vimedical,malaria,__rejected__,False,2,2,0
+symptom2disease,linear_svc,vimedical,malaria,bronchial asthma,False,2,2,0
+symptom2disease,linear_svc,vimedical,malaria,cervical spondylosis,False,2,2,0
+symptom2disease,linear_svc,vimedical,malaria,dengue,True,5,4,-1
+symptom2disease,linear_svc,vimedical,malaria,hypertension,False,1,1,0
+symptom2disease,linear_svc,vimedical,malaria,jaundice,False,3,3,0
+symptom2disease,linear_svc,vimedical,malaria,typhoid,True,4,5,1
+symptom2disease,linear_svc,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom2disease,linear_svc,vimedical,migraine,hypertension,False,2,1,-1
+symptom2disease,linear_svc,vimedical,migraine,typhoid,False,1,0,-1
+symptom2disease,linear_svc,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom2disease,linear_svc,vimedical,peptic ulcer disease,dengue,False,0,1,1
+symptom2disease,linear_svc,vimedical,peptic ulcer disease,drug reaction,True,2,0,-2
+symptom2disease,linear_svc,vimedical,peptic ulcer disease,typhoid,False,2,2,0
+symptom2disease,linear_svc,vimedical,pneumonia,allergy,True,0,0,0
+symptom2disease,linear_svc,vimedical,pneumonia,bronchial asthma,True,14,11,-3
+symptom2disease,linear_svc,vimedical,pneumonia,common cold,True,0,0,0
+symptom2disease,linear_svc,vimedical,pneumonia,drug reaction,True,1,0,-1
+symptom2disease,linear_svc,vimedical,pneumonia,typhoid,False,1,1,0
+symptom2disease,linear_svc,vimedical,urinary tract infection,__rejected__,False,6,6,0
+symptom2disease,linear_svc,vimedical,urinary tract infection,chicken pox,False,1,1,0
+symptom2disease,linear_svc,vimedical,urinary tract infection,dengue,False,4,1,-3
+symptom2disease,linear_svc,vimedical,urinary tract infection,diabetes,False,0,1,1
+symptom2disease,linear_svc,vimedical,urinary tract infection,peptic ulcer disease,False,0,4,4
+symptom2disease,linear_svc,vimedical,urinary tract infection,typhoid,False,3,5,2
+symptom2disease,linear_svc,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom2disease,linear_svc,vimedical,varicose veins,allergy,False,2,0,-2
+symptom2disease,linear_svc,vimedical,varicose veins,arthritis,False,0,2,2
+symptom2disease,linear_svc,vimedical,varicose veins,bronchial asthma,False,1,1,0
+symptom2disease,linear_svc,vimedical,varicose veins,cervical spondylosis,False,0,1,1
+symptom2disease,linear_svc,vimedical,varicose veins,dengue,False,1,1,0
+symptom2disease,linear_svc,vimedical,varicose veins,drug reaction,True,1,0,-1
+symptom2disease,linear_svc,vimedical,varicose veins,fungal infection,False,2,2,0
+symptom2disease,linear_svc,vimedical,varicose veins,pneumonia,False,1,1,0
+symptom2disease,linear_svc,vimedical,varicose veins,psoriasis,False,1,1,0
+symptom2disease,linear_svc,vimedical,varicose veins,typhoid,False,1,1,0
+symptom2disease,random_forest,val,allergy,bronchial asthma,True,0,0,0
+symptom2disease,random_forest,val,allergy,common cold,True,0,0,0
+symptom2disease,random_forest,val,allergy,gastroesophageal reflux disease,False,2,1,-1
+symptom2disease,random_forest,val,allergy,pneumonia,True,0,0,0
+symptom2disease,random_forest,val,bronchial asthma,allergy,True,0,0,0
+symptom2disease,random_forest,val,bronchial asthma,common cold,True,2,1,-1
+symptom2disease,random_forest,val,bronchial asthma,impetigo,False,1,1,0
+symptom2disease,random_forest,val,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,random_forest,val,chicken pox,dengue,False,1,2,1
+symptom2disease,random_forest,val,chicken pox,fungal infection,True,0,0,0
+symptom2disease,random_forest,val,chicken pox,impetigo,True,0,0,0
+symptom2disease,random_forest,val,chicken pox,psoriasis,True,0,0,0
+symptom2disease,random_forest,val,common cold,allergy,True,0,0,0
+symptom2disease,random_forest,val,common cold,bronchial asthma,True,0,0,0
+symptom2disease,random_forest,val,common cold,pneumonia,True,0,0,0
+symptom2disease,random_forest,val,dengue,chicken pox,False,1,1,0
+symptom2disease,random_forest,val,dengue,malaria,True,0,0,0
+symptom2disease,random_forest,val,dengue,typhoid,True,0,0,0
+symptom2disease,random_forest,val,drug reaction,psoriasis,True,1,1,0
+symptom2disease,random_forest,val,fungal infection,chicken pox,True,0,0,0
+symptom2disease,random_forest,val,fungal infection,impetigo,True,0,0,0
+symptom2disease,random_forest,val,fungal infection,psoriasis,True,0,0,0
+symptom2disease,random_forest,val,impetigo,chicken pox,True,0,0,0
+symptom2disease,random_forest,val,impetigo,fungal infection,True,0,0,0
+symptom2disease,random_forest,val,impetigo,psoriasis,True,0,0,0
+symptom2disease,random_forest,val,malaria,dengue,True,0,0,0
+symptom2disease,random_forest,val,malaria,typhoid,True,0,0,0
+symptom2disease,random_forest,val,migraine,drug reaction,True,2,2,0
+symptom2disease,random_forest,val,pneumonia,allergy,True,0,0,0
+symptom2disease,random_forest,val,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,random_forest,val,pneumonia,common cold,True,0,0,0
+symptom2disease,random_forest,val,psoriasis,chicken pox,True,0,0,0
+symptom2disease,random_forest,val,psoriasis,fungal infection,True,0,0,0
+symptom2disease,random_forest,val,psoriasis,impetigo,True,0,0,0
+symptom2disease,random_forest,val,typhoid,chicken pox,False,1,0,-1
+symptom2disease,random_forest,val,typhoid,dengue,True,0,0,0
+symptom2disease,random_forest,val,typhoid,malaria,True,0,0,0
+symptom2disease,random_forest,val,typhoid,peptic ulcer disease,False,1,1,0
+symptom2disease,random_forest,test,allergy,bronchial asthma,True,0,0,0
+symptom2disease,random_forest,test,allergy,common cold,True,0,0,0
+symptom2disease,random_forest,test,allergy,pneumonia,True,0,0,0
+symptom2disease,random_forest,test,bronchial asthma,allergy,True,0,0,0
+symptom2disease,random_forest,test,bronchial asthma,common cold,True,1,0,-1
+symptom2disease,random_forest,test,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,random_forest,test,bronchial asthma,typhoid,False,0,1,1
+symptom2disease,random_forest,test,chicken pox,dengue,False,1,2,1
+symptom2disease,random_forest,test,chicken pox,fungal infection,True,0,0,0
+symptom2disease,random_forest,test,chicken pox,impetigo,True,0,0,0
+symptom2disease,random_forest,test,chicken pox,psoriasis,True,0,0,0
+symptom2disease,random_forest,test,common cold,allergy,True,0,0,0
+symptom2disease,random_forest,test,common cold,bronchial asthma,True,0,0,0
+symptom2disease,random_forest,test,common cold,pneumonia,True,0,0,0
+symptom2disease,random_forest,test,dengue,chicken pox,False,1,1,0
+symptom2disease,random_forest,test,dengue,malaria,True,0,0,0
+symptom2disease,random_forest,test,dengue,typhoid,True,0,0,0
+symptom2disease,random_forest,test,diabetes,urinary tract infection,False,1,1,0
+symptom2disease,random_forest,test,drug reaction,diabetes,True,0,1,1
+symptom2disease,random_forest,test,fungal infection,chicken pox,True,1,1,0
+symptom2disease,random_forest,test,fungal infection,impetigo,True,0,0,0
+symptom2disease,random_forest,test,fungal infection,psoriasis,True,0,0,0
+symptom2disease,random_forest,test,hypertension,drug reaction,True,2,2,0
+symptom2disease,random_forest,test,impetigo,acne,False,0,1,1
+symptom2disease,random_forest,test,impetigo,chicken pox,True,0,0,0
+symptom2disease,random_forest,test,impetigo,fungal infection,True,0,0,0
+symptom2disease,random_forest,test,impetigo,psoriasis,True,0,0,0
+symptom2disease,random_forest,test,malaria,dengue,True,0,0,0
+symptom2disease,random_forest,test,malaria,typhoid,True,0,0,0
+symptom2disease,random_forest,test,peptic ulcer disease,typhoid,False,1,0,-1
+symptom2disease,random_forest,test,pneumonia,allergy,True,0,0,0
+symptom2disease,random_forest,test,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,random_forest,test,pneumonia,common cold,True,1,0,-1
+symptom2disease,random_forest,test,psoriasis,chicken pox,True,1,1,0
+symptom2disease,random_forest,test,psoriasis,fungal infection,True,0,1,1
+symptom2disease,random_forest,test,psoriasis,impetigo,True,0,0,0
+symptom2disease,random_forest,test,typhoid,dengue,True,1,0,-1
+symptom2disease,random_forest,test,typhoid,malaria,True,0,0,0
+symptom2disease,random_forest,vimedical,acne,__rejected__,False,16,16,0
+symptom2disease,random_forest,vimedical,allergy,__rejected__,False,14,14,0
+symptom2disease,random_forest,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom2disease,random_forest,vimedical,allergy,common cold,True,0,0,0
+symptom2disease,random_forest,vimedical,allergy,drug reaction,True,3,2,-1
+symptom2disease,random_forest,vimedical,allergy,pneumonia,True,0,0,0
+symptom2disease,random_forest,vimedical,allergy,psoriasis,False,1,0,-1
+symptom2disease,random_forest,vimedical,arthritis,__rejected__,False,1,1,0
+symptom2disease,random_forest,vimedical,arthritis,dengue,False,10,3,-7
+symptom2disease,random_forest,vimedical,arthritis,drug reaction,True,4,3,-1
+symptom2disease,random_forest,vimedical,arthritis,fungal infection,False,0,1,1
+symptom2disease,random_forest,vimedical,arthritis,hypertension,False,0,1,1
+symptom2disease,random_forest,vimedical,arthritis,migraine,False,1,1,0
+symptom2disease,random_forest,vimedical,arthritis,peptic ulcer disease,False,0,3,3
+symptom2disease,random_forest,vimedical,arthritis,typhoid,False,1,2,1
+symptom2disease,random_forest,vimedical,bronchial asthma,allergy,True,1,1,0
+symptom2disease,random_forest,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom2disease,random_forest,vimedical,bronchial asthma,drug reaction,True,13,0,-13
+symptom2disease,random_forest,vimedical,bronchial asthma,pneumonia,True,5,8,3
+symptom2disease,random_forest,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom2disease,random_forest,vimedical,chicken pox,allergy,False,3,3,0
+symptom2disease,random_forest,vimedical,chicken pox,dengue,False,5,6,1
+symptom2disease,random_forest,vimedical,chicken pox,drug reaction,True,1,0,-1
+symptom2disease,random_forest,vimedical,chicken pox,fungal infection,True,0,2,2
+symptom2disease,random_forest,vimedical,chicken pox,hypertension,False,0,1,1
+symptom2disease,random_forest,vimedical,chicken pox,impetigo,True,0,0,0
+symptom2disease,random_forest,vimedical,chicken pox,peptic ulcer disease,False,0,1,1
+symptom2disease,random_forest,vimedical,chicken pox,psoriasis,True,5,4,-1
+symptom2disease,random_forest,vimedical,dengue,__rejected__,False,5,5,0
+symptom2disease,random_forest,vimedical,dengue,allergy,False,1,1,0
+symptom2disease,random_forest,vimedical,dengue,chicken pox,False,2,0,-2
+symptom2disease,random_forest,vimedical,dengue,drug reaction,True,7,3,-4
+symptom2disease,random_forest,vimedical,dengue,hypertension,False,0,2,2
+symptom2disease,random_forest,vimedical,dengue,malaria,True,0,0,0
+symptom2disease,random_forest,vimedical,dengue,peptic ulcer disease,False,0,1,1
+symptom2disease,random_forest,vimedical,dengue,pneumonia,False,0,1,1
+symptom2disease,random_forest,vimedical,dengue,psoriasis,False,2,2,0
+symptom2disease,random_forest,vimedical,dengue,typhoid,True,0,1,1
+symptom2disease,random_forest,vimedical,diabetes,__rejected__,False,8,8,0
+symptom2disease,random_forest,vimedical,diabetes,dengue,False,1,1,0
+symptom2disease,random_forest,vimedical,diabetes,drug reaction,True,6,6,0
+symptom2disease,random_forest,vimedical,diabetes,fungal infection,False,0,2,2
+symptom2disease,random_forest,vimedical,diabetes,migraine,False,2,2,0
+symptom2disease,random_forest,vimedical,diabetes,psoriasis,False,2,0,-2
+symptom2disease,random_forest,vimedical,dimorphic hemorrhoids,dengue,False,4,0,-4
+symptom2disease,random_forest,vimedical,dimorphic hemorrhoids,drug reaction,True,2,0,-2
+symptom2disease,random_forest,vimedical,dimorphic hemorrhoids,fungal infection,False,0,3,3
+symptom2disease,random_forest,vimedical,dimorphic hemorrhoids,peptic ulcer disease,False,0,6,6
+symptom2disease,random_forest,vimedical,dimorphic hemorrhoids,psoriasis,False,3,0,-3
+symptom2disease,random_forest,vimedical,gastroesophageal reflux disease,diabetes,False,1,1,0
+symptom2disease,random_forest,vimedical,gastroesophageal reflux disease,drug reaction,True,2,2,0
+symptom2disease,random_forest,vimedical,gastroesophageal reflux disease,migraine,False,9,9,0
+symptom2disease,random_forest,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom2disease,random_forest,vimedical,hypertension,bronchial asthma,False,0,1,1
+symptom2disease,random_forest,vimedical,hypertension,drug reaction,True,1,1,0
+symptom2disease,random_forest,vimedical,hypertension,migraine,False,1,1,0
+symptom2disease,random_forest,vimedical,malaria,__rejected__,False,2,2,0
+symptom2disease,random_forest,vimedical,malaria,allergy,False,0,1,1
+symptom2disease,random_forest,vimedical,malaria,bronchial asthma,False,0,2,2
+symptom2disease,random_forest,vimedical,malaria,chicken pox,False,1,0,-1
+symptom2disease,random_forest,vimedical,malaria,dengue,True,4,4,0
+symptom2disease,random_forest,vimedical,malaria,drug reaction,True,8,4,-4
+symptom2disease,random_forest,vimedical,malaria,pneumonia,False,0,1,1
+symptom2disease,random_forest,vimedical,malaria,psoriasis,False,3,2,-1
+symptom2disease,random_forest,vimedical,malaria,typhoid,True,1,3,2
+symptom2disease,random_forest,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom2disease,random_forest,vimedical,migraine,dengue,False,3,6,3
+symptom2disease,random_forest,vimedical,migraine,drug reaction,True,14,0,-14
+symptom2disease,random_forest,vimedical,migraine,hypertension,False,1,12,11
+symptom2disease,random_forest,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom2disease,random_forest,vimedical,peptic ulcer disease,drug reaction,True,6,6,0
+symptom2disease,random_forest,vimedical,peptic ulcer disease,typhoid,False,4,0,-4
+symptom2disease,random_forest,vimedical,pneumonia,allergy,True,0,0,0
+symptom2disease,random_forest,vimedical,pneumonia,bronchial asthma,True,12,14,2
+symptom2disease,random_forest,vimedical,pneumonia,common cold,True,0,0,0
+symptom2disease,random_forest,vimedical,pneumonia,dengue,False,2,0,-2
+symptom2disease,random_forest,vimedical,pneumonia,drug reaction,True,2,0,-2
+symptom2disease,random_forest,vimedical,pneumonia,hypertension,False,1,0,-1
+symptom2disease,random_forest,vimedical,pneumonia,typhoid,False,1,1,0
+symptom2disease,random_forest,vimedical,urinary tract infection,__rejected__,False,6,6,0
+symptom2disease,random_forest,vimedical,urinary tract infection,chicken pox,False,1,1,0
+symptom2disease,random_forest,vimedical,urinary tract infection,dengue,False,7,2,-5
+symptom2disease,random_forest,vimedical,urinary tract infection,diabetes,False,0,1,1
+symptom2disease,random_forest,vimedical,urinary tract infection,drug reaction,True,3,2,-1
+symptom2disease,random_forest,vimedical,urinary tract infection,peptic ulcer disease,False,0,4,4
+symptom2disease,random_forest,vimedical,urinary tract infection,typhoid,False,3,4,1
+symptom2disease,random_forest,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom2disease,random_forest,vimedical,varicose veins,bronchial asthma,False,0,1,1
+symptom2disease,random_forest,vimedical,varicose veins,dengue,False,1,0,-1
+symptom2disease,random_forest,vimedical,varicose veins,drug reaction,True,6,5,-1
+symptom2disease,random_forest,vimedical,varicose veins,fungal infection,False,0,2,2
+symptom2disease,random_forest,vimedical,varicose veins,peptic ulcer disease,False,0,2,2
+symptom2disease,random_forest,vimedical,varicose veins,psoriasis,False,3,1,-2
+symptom2disease,random_forest,vimedical,varicose veins,typhoid,False,1,0,-1
+symptom2disease,xgboost,val,allergy,bronchial asthma,True,2,1,-1
+symptom2disease,xgboost,val,allergy,common cold,True,0,0,0
+symptom2disease,xgboost,val,allergy,gastroesophageal reflux disease,False,2,1,-1
+symptom2disease,xgboost,val,allergy,pneumonia,True,0,0,0
+symptom2disease,xgboost,val,arthritis,cervical spondylosis,False,0,2,2
+symptom2disease,xgboost,val,arthritis,migraine,False,1,0,-1
+symptom2disease,xgboost,val,bronchial asthma,allergy,True,0,1,1
+symptom2disease,xgboost,val,bronchial asthma,common cold,True,1,1,0
+symptom2disease,xgboost,val,bronchial asthma,diabetes,False,1,0,-1
+symptom2disease,xgboost,val,bronchial asthma,pneumonia,True,1,0,-1
+symptom2disease,xgboost,val,bronchial asthma,typhoid,False,0,1,1
+symptom2disease,xgboost,val,chicken pox,dengue,False,0,1,1
+symptom2disease,xgboost,val,chicken pox,fungal infection,True,0,0,0
+symptom2disease,xgboost,val,chicken pox,impetigo,True,0,0,0
+symptom2disease,xgboost,val,chicken pox,psoriasis,True,0,0,0
+symptom2disease,xgboost,val,common cold,allergy,True,4,2,-2
+symptom2disease,xgboost,val,common cold,bronchial asthma,True,0,0,0
+symptom2disease,xgboost,val,common cold,drug reaction,True,1,0,-1
+symptom2disease,xgboost,val,common cold,pneumonia,True,0,1,1
+symptom2disease,xgboost,val,dengue,chicken pox,False,3,3,0
+symptom2disease,xgboost,val,dengue,malaria,True,0,0,0
+symptom2disease,xgboost,val,dengue,typhoid,True,0,0,0
+symptom2disease,xgboost,val,diabetes,drug reaction,True,1,0,-1
+symptom2disease,xgboost,val,diabetes,urinary tract infection,False,0,1,1
+symptom2disease,xgboost,val,drug reaction,diabetes,True,1,0,-1
+symptom2disease,xgboost,val,drug reaction,psoriasis,True,4,1,-3
+symptom2disease,xgboost,val,drug reaction,urinary tract infection,True,0,1,1
+symptom2disease,xgboost,val,fungal infection,chicken pox,True,1,0,-1
+symptom2disease,xgboost,val,fungal infection,impetigo,True,0,0,0
+symptom2disease,xgboost,val,fungal infection,psoriasis,True,0,0,0
+symptom2disease,xgboost,val,fungal infection,varicose veins,False,1,1,0
+symptom2disease,xgboost,val,gastroesophageal reflux disease,drug reaction,True,1,0,-1
+symptom2disease,xgboost,val,hypertension,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,xgboost,val,impetigo,chicken pox,True,0,0,0
+symptom2disease,xgboost,val,impetigo,fungal infection,True,0,0,0
+symptom2disease,xgboost,val,impetigo,psoriasis,True,0,0,0
+symptom2disease,xgboost,val,malaria,dengue,True,0,0,0
+symptom2disease,xgboost,val,malaria,typhoid,True,0,0,0
+symptom2disease,xgboost,val,migraine,drug reaction,True,2,2,0
+symptom2disease,xgboost,val,peptic ulcer disease,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,xgboost,val,peptic ulcer disease,varicose veins,False,1,0,-1
+symptom2disease,xgboost,val,pneumonia,allergy,True,3,0,-3
+symptom2disease,xgboost,val,pneumonia,bronchial asthma,True,1,0,-1
+symptom2disease,xgboost,val,pneumonia,common cold,True,0,0,0
+symptom2disease,xgboost,val,pneumonia,drug reaction,True,1,0,-1
+symptom2disease,xgboost,val,psoriasis,chicken pox,True,0,0,0
+symptom2disease,xgboost,val,psoriasis,diabetes,False,1,1,0
+symptom2disease,xgboost,val,psoriasis,fungal infection,True,0,0,0
+symptom2disease,xgboost,val,psoriasis,impetigo,True,0,0,0
+symptom2disease,xgboost,val,typhoid,chicken pox,False,2,3,1
+symptom2disease,xgboost,val,typhoid,dengue,True,1,0,-1
+symptom2disease,xgboost,val,typhoid,malaria,True,0,0,0
+symptom2disease,xgboost,test,allergy,bronchial asthma,True,0,1,1
+symptom2disease,xgboost,test,allergy,common cold,True,0,0,0
+symptom2disease,xgboost,test,allergy,fungal infection,False,0,1,1
+symptom2disease,xgboost,test,allergy,pneumonia,True,0,0,0
+symptom2disease,xgboost,test,allergy,psoriasis,False,1,0,-1
+symptom2disease,xgboost,test,arthritis,cervical spondylosis,False,1,3,2
+symptom2disease,xgboost,test,bronchial asthma,allergy,True,0,0,0
+symptom2disease,xgboost,test,bronchial asthma,common cold,True,1,0,-1
+symptom2disease,xgboost,test,bronchial asthma,pneumonia,True,0,0,0
+symptom2disease,xgboost,test,bronchial asthma,typhoid,False,0,1,1
+symptom2disease,xgboost,test,chicken pox,dengue,False,2,1,-1
+symptom2disease,xgboost,test,chicken pox,fungal infection,True,0,0,0
+symptom2disease,xgboost,test,chicken pox,impetigo,True,0,0,0
+symptom2disease,xgboost,test,chicken pox,malaria,False,0,1,1
+symptom2disease,xgboost,test,chicken pox,psoriasis,True,0,0,0
+symptom2disease,xgboost,test,common cold,allergy,True,2,2,0
+symptom2disease,xgboost,test,common cold,bronchial asthma,True,1,1,0
+symptom2disease,xgboost,test,common cold,chicken pox,False,1,1,0
+symptom2disease,xgboost,test,common cold,dengue,False,1,0,-1
+symptom2disease,xgboost,test,common cold,pneumonia,True,0,0,0
+symptom2disease,xgboost,test,dengue,chicken pox,False,3,3,0
+symptom2disease,xgboost,test,dengue,malaria,True,0,0,0
+symptom2disease,xgboost,test,dengue,typhoid,True,0,0,0
+symptom2disease,xgboost,test,diabetes,urinary tract infection,False,0,1,1
+symptom2disease,xgboost,test,drug reaction,arthritis,True,0,1,1
+symptom2disease,xgboost,test,drug reaction,peptic ulcer disease,True,1,1,0
+symptom2disease,xgboost,test,drug reaction,psoriasis,True,1,0,-1
+symptom2disease,xgboost,test,fungal infection,chicken pox,True,1,1,0
+symptom2disease,xgboost,test,fungal infection,impetigo,True,0,0,0
+symptom2disease,xgboost,test,fungal infection,psoriasis,True,2,0,-2
+symptom2disease,xgboost,test,hypertension,drug reaction,True,1,2,1
+symptom2disease,xgboost,test,hypertension,migraine,False,1,0,-1
+symptom2disease,xgboost,test,impetigo,acne,False,0,1,1
+symptom2disease,xgboost,test,impetigo,chicken pox,True,0,0,0
+symptom2disease,xgboost,test,impetigo,fungal infection,True,0,0,0
+symptom2disease,xgboost,test,impetigo,psoriasis,True,0,0,0
+symptom2disease,xgboost,test,malaria,dengue,True,0,0,0
+symptom2disease,xgboost,test,malaria,typhoid,True,0,0,0
+symptom2disease,xgboost,test,migraine,cervical spondylosis,False,0,1,1
+symptom2disease,xgboost,test,migraine,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,xgboost,test,peptic ulcer disease,gastroesophageal reflux disease,False,2,0,-2
+symptom2disease,xgboost,test,pneumonia,allergy,True,2,0,-2
+symptom2disease,xgboost,test,pneumonia,bronchial asthma,True,0,0,0
+symptom2disease,xgboost,test,pneumonia,common cold,True,0,0,0
+symptom2disease,xgboost,test,pneumonia,malaria,False,1,0,-1
+symptom2disease,xgboost,test,pneumonia,typhoid,False,0,1,1
+symptom2disease,xgboost,test,psoriasis,arthritis,False,0,1,1
+symptom2disease,xgboost,test,psoriasis,chicken pox,True,0,0,0
+symptom2disease,xgboost,test,psoriasis,dengue,False,1,0,-1
+symptom2disease,xgboost,test,psoriasis,fungal infection,True,0,0,0
+symptom2disease,xgboost,test,psoriasis,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,xgboost,test,psoriasis,impetigo,True,0,0,0
+symptom2disease,xgboost,test,psoriasis,varicose veins,False,1,0,-1
+symptom2disease,xgboost,test,typhoid,dengue,True,1,0,-1
+symptom2disease,xgboost,test,typhoid,malaria,True,0,0,0
+symptom2disease,xgboost,vimedical,acne,__rejected__,False,16,16,0
+symptom2disease,xgboost,vimedical,allergy,__rejected__,False,14,14,0
+symptom2disease,xgboost,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom2disease,xgboost,vimedical,allergy,common cold,True,0,0,0
+symptom2disease,xgboost,vimedical,allergy,diabetes,False,0,2,2
+symptom2disease,xgboost,vimedical,allergy,drug reaction,True,3,0,-3
+symptom2disease,xgboost,vimedical,allergy,fungal infection,False,1,0,-1
+symptom2disease,xgboost,vimedical,allergy,pneumonia,True,0,0,0
+symptom2disease,xgboost,vimedical,allergy,psoriasis,False,1,0,-1
+symptom2disease,xgboost,vimedical,arthritis,__rejected__,False,1,1,0
+symptom2disease,xgboost,vimedical,arthritis,dengue,False,9,2,-7
+symptom2disease,xgboost,vimedical,arthritis,diabetes,False,4,3,-1
+symptom2disease,xgboost,vimedical,arthritis,drug reaction,True,1,1,0
+symptom2disease,xgboost,vimedical,arthritis,fungal infection,False,0,1,1
+symptom2disease,xgboost,vimedical,arthritis,migraine,False,1,1,0
+symptom2disease,xgboost,vimedical,arthritis,psoriasis,False,1,0,-1
+symptom2disease,xgboost,vimedical,arthritis,typhoid,False,1,1,0
+symptom2disease,xgboost,vimedical,arthritis,urinary tract infection,False,0,4,4
+symptom2disease,xgboost,vimedical,bronchial asthma,allergy,True,0,1,1
+symptom2disease,xgboost,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom2disease,xgboost,vimedical,bronchial asthma,diabetes,False,0,1,1
+symptom2disease,xgboost,vimedical,bronchial asthma,drug reaction,True,8,3,-5
+symptom2disease,xgboost,vimedical,bronchial asthma,gastroesophageal reflux disease,False,2,0,-2
+symptom2disease,xgboost,vimedical,bronchial asthma,pneumonia,True,0,2,2
+symptom2disease,xgboost,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom2disease,xgboost,vimedical,chicken pox,allergy,False,1,2,1
+symptom2disease,xgboost,vimedical,chicken pox,bronchial asthma,False,1,0,-1
+symptom2disease,xgboost,vimedical,chicken pox,cervical spondylosis,False,0,1,1
+symptom2disease,xgboost,vimedical,chicken pox,dengue,False,3,2,-1
+symptom2disease,xgboost,vimedical,chicken pox,diabetes,False,3,1,-2
+symptom2disease,xgboost,vimedical,chicken pox,drug reaction,True,1,1,0
+symptom2disease,xgboost,vimedical,chicken pox,fungal infection,True,0,1,1
+symptom2disease,xgboost,vimedical,chicken pox,hypertension,False,1,1,0
+symptom2disease,xgboost,vimedical,chicken pox,impetigo,True,1,0,-1
+symptom2disease,xgboost,vimedical,chicken pox,migraine,False,1,0,-1
+symptom2disease,xgboost,vimedical,chicken pox,psoriasis,True,1,4,3
+symptom2disease,xgboost,vimedical,chicken pox,urinary tract infection,False,0,1,1
+symptom2disease,xgboost,vimedical,dengue,__rejected__,False,5,5,0
+symptom2disease,xgboost,vimedical,dengue,bronchial asthma,False,1,1,0
+symptom2disease,xgboost,vimedical,dengue,chicken pox,False,2,2,0
+symptom2disease,xgboost,vimedical,dengue,diabetes,False,2,3,1
+symptom2disease,xgboost,vimedical,dengue,drug reaction,True,4,2,-2
+symptom2disease,xgboost,vimedical,dengue,gastroesophageal reflux disease,False,1,1,0
+symptom2disease,xgboost,vimedical,dengue,hypertension,False,1,1,0
+symptom2disease,xgboost,vimedical,dengue,malaria,True,0,0,0
+symptom2disease,xgboost,vimedical,dengue,psoriasis,False,0,1,1
+symptom2disease,xgboost,vimedical,dengue,typhoid,True,2,2,0
+symptom2disease,xgboost,vimedical,dengue,urinary tract infection,False,1,1,0
+symptom2disease,xgboost,vimedical,diabetes,__rejected__,False,8,8,0
+symptom2disease,xgboost,vimedical,diabetes,chicken pox,False,1,0,-1
+symptom2disease,xgboost,vimedical,diabetes,dengue,False,1,1,0
+symptom2disease,xgboost,vimedical,diabetes,drug reaction,True,5,2,-3
+symptom2disease,xgboost,vimedical,diabetes,fungal infection,False,0,1,1
+symptom2disease,xgboost,vimedical,diabetes,migraine,False,1,1,0
+symptom2disease,xgboost,vimedical,dimorphic hemorrhoids,chicken pox,False,1,0,-1
+symptom2disease,xgboost,vimedical,dimorphic hemorrhoids,diabetes,False,1,3,2
+symptom2disease,xgboost,vimedical,dimorphic hemorrhoids,fungal infection,False,0,7,7
+symptom2disease,xgboost,vimedical,dimorphic hemorrhoids,peptic ulcer disease,False,6,4,-2
+symptom2disease,xgboost,vimedical,dimorphic hemorrhoids,psoriasis,False,1,0,-1
+symptom2disease,xgboost,vimedical,gastroesophageal reflux disease,diabetes,False,0,1,1
+symptom2disease,xgboost,vimedical,gastroesophageal reflux disease,drug reaction,True,1,1,0
+symptom2disease,xgboost,vimedical,gastroesophageal reflux disease,peptic ulcer disease,False,1,0,-1
+symptom2disease,xgboost,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom2disease,xgboost,vimedical,hypertension,diabetes,False,0,2,2
+symptom2disease,xgboost,vimedical,hypertension,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,xgboost,vimedical,hypertension,migraine,False,1,1,0
+symptom2disease,xgboost,vimedical,malaria,__rejected__,False,2,2,0
+symptom2disease,xgboost,vimedical,malaria,bronchial asthma,False,1,1,0
+symptom2disease,xgboost,vimedical,malaria,chicken pox,False,1,1,0
+symptom2disease,xgboost,vimedical,malaria,dengue,True,2,2,0
+symptom2disease,xgboost,vimedical,malaria,diabetes,False,4,8,4
+symptom2disease,xgboost,vimedical,malaria,drug reaction,True,4,1,-3
+symptom2disease,xgboost,vimedical,malaria,gastroesophageal reflux disease,False,2,0,-2
+symptom2disease,xgboost,vimedical,malaria,hypertension,False,2,2,0
+symptom2disease,xgboost,vimedical,malaria,typhoid,True,1,2,1
+symptom2disease,xgboost,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom2disease,xgboost,vimedical,migraine,drug reaction,True,2,0,-2
+symptom2disease,xgboost,vimedical,migraine,hypertension,False,15,19,4
+symptom2disease,xgboost,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom2disease,xgboost,vimedical,peptic ulcer disease,diabetes,False,0,3,3
+symptom2disease,xgboost,vimedical,peptic ulcer disease,drug reaction,True,5,1,-4
+symptom2disease,xgboost,vimedical,peptic ulcer disease,typhoid,False,4,2,-2
+symptom2disease,xgboost,vimedical,pneumonia,allergy,True,0,0,0
+symptom2disease,xgboost,vimedical,pneumonia,bronchial asthma,True,13,16,3
+symptom2disease,xgboost,vimedical,pneumonia,chicken pox,False,1,0,-1
+symptom2disease,xgboost,vimedical,pneumonia,common cold,True,0,0,0
+symptom2disease,xgboost,vimedical,pneumonia,dengue,False,1,0,-1
+symptom2disease,xgboost,vimedical,pneumonia,drug reaction,True,2,0,-2
+symptom2disease,xgboost,vimedical,pneumonia,gastroesophageal reflux disease,False,2,3,1
+symptom2disease,xgboost,vimedical,pneumonia,malaria,False,1,0,-1
+symptom2disease,xgboost,vimedical,urinary tract infection,__rejected__,False,6,6,0
+symptom2disease,xgboost,vimedical,urinary tract infection,chicken pox,False,2,3,1
+symptom2disease,xgboost,vimedical,urinary tract infection,dengue,False,5,0,-5
+symptom2disease,xgboost,vimedical,urinary tract infection,diabetes,False,0,1,1
+symptom2disease,xgboost,vimedical,urinary tract infection,drug reaction,True,3,0,-3
+symptom2disease,xgboost,vimedical,urinary tract infection,hypertension,False,0,1,1
+symptom2disease,xgboost,vimedical,urinary tract infection,malaria,False,3,0,-3
+symptom2disease,xgboost,vimedical,urinary tract infection,typhoid,False,1,3,2
+symptom2disease,xgboost,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom2disease,xgboost,vimedical,varicose veins,dengue,False,1,0,-1
+symptom2disease,xgboost,vimedical,varicose veins,diabetes,False,3,6,3
+symptom2disease,xgboost,vimedical,varicose veins,drug reaction,True,4,1,-3
+symptom2disease,xgboost,vimedical,varicose veins,gastroesophageal reflux disease,False,1,0,-1
+symptom2disease,xgboost,vimedical,varicose veins,psoriasis,False,0,1,1
+symptom2disease,xgboost,vimedical,varicose veins,typhoid,False,1,1,0
+symptom2disease,xgboost,vimedical,varicose veins,urinary tract infection,False,0,1,1
+symptom_to_diagnosis,naive_bayes,val,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,allergy,common cold,True,1,1,0
+symptom_to_diagnosis,naive_bayes,val,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,arthritis,drug reaction,True,1,0,-1
+symptom_to_diagnosis,naive_bayes,val,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,chicken pox,common cold,False,0,1,1
+symptom_to_diagnosis,naive_bayes,val,chicken pox,dengue,False,1,1,0
+symptom_to_diagnosis,naive_bayes,val,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,chicken pox,psoriasis,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,common cold,allergy,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,common cold,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,common cold,dengue,False,2,2,0
+symptom_to_diagnosis,naive_bayes,val,common cold,pneumonia,True,1,1,0
+symptom_to_diagnosis,naive_bayes,val,dengue,chicken pox,False,2,2,0
+symptom_to_diagnosis,naive_bayes,val,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,dengue,typhoid,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,diabetes,drug reaction,True,2,1,-1
+symptom_to_diagnosis,naive_bayes,val,drug reaction,dengue,True,0,2,2
+symptom_to_diagnosis,naive_bayes,val,drug reaction,fungal infection,True,0,2,2
+symptom_to_diagnosis,naive_bayes,val,drug reaction,pneumonia,True,1,1,0
+symptom_to_diagnosis,naive_bayes,val,fungal infection,chicken pox,True,1,0,-1
+symptom_to_diagnosis,naive_bayes,val,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,fungal infection,psoriasis,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,hypertension,cervical spondylosis,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,val,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,migraine,drug reaction,True,1,1,0
+symptom_to_diagnosis,naive_bayes,val,peptic ulcer disease,chicken pox,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,val,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom_to_diagnosis,naive_bayes,val,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,pneumonia,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,psoriasis,chicken pox,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,psoriasis,fungal infection,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,psoriasis,impetigo,True,1,1,0
+symptom_to_diagnosis,naive_bayes,val,typhoid,chicken pox,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,val,typhoid,dengue,True,3,3,0
+symptom_to_diagnosis,naive_bayes,val,typhoid,diabetes,False,0,1,1
+symptom_to_diagnosis,naive_bayes,val,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,naive_bayes,val,urinary tract infection,diabetes,False,0,1,1
+symptom_to_diagnosis,naive_bayes,val,urinary tract infection,gastroesophageal reflux disease,False,0,1,1
+symptom_to_diagnosis,naive_bayes,test,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,allergy,common cold,True,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,allergy,dengue,False,0,1,1
+symptom_to_diagnosis,naive_bayes,test,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,bronchial asthma,typhoid,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,chicken pox,dengue,False,2,2,0
+symptom_to_diagnosis,naive_bayes,test,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,chicken pox,psoriasis,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,common cold,allergy,True,1,2,1
+symptom_to_diagnosis,naive_bayes,test,common cold,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,dengue,chicken pox,False,1,1,0
+symptom_to_diagnosis,naive_bayes,test,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,dengue,typhoid,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,diabetes,urinary tract infection,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,drug reaction,diabetes,True,1,1,0
+symptom_to_diagnosis,naive_bayes,test,fungal infection,chicken pox,True,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,fungal infection,psoriasis,True,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,fungal infection,typhoid,False,1,1,0
+symptom_to_diagnosis,naive_bayes,test,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,naive_bayes,test,hypertension,cervical spondylosis,False,2,2,0
+symptom_to_diagnosis,naive_bayes,test,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,impetigo,dengue,False,1,1,0
+symptom_to_diagnosis,naive_bayes,test,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,migraine,allergy,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,migraine,diabetes,False,0,1,1
+symptom_to_diagnosis,naive_bayes,test,peptic ulcer disease,chicken pox,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,peptic ulcer disease,gastroesophageal reflux disease,False,1,1,0
+symptom_to_diagnosis,naive_bayes,test,peptic ulcer disease,typhoid,False,0,1,1
+symptom_to_diagnosis,naive_bayes,test,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,pneumonia,bronchial asthma,True,2,1,-1
+symptom_to_diagnosis,naive_bayes,test,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,psoriasis,allergy,False,0,1,1
+symptom_to_diagnosis,naive_bayes,test,psoriasis,chicken pox,True,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,psoriasis,fungal infection,True,0,1,1
+symptom_to_diagnosis,naive_bayes,test,psoriasis,impetigo,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,psoriasis,typhoid,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,test,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,naive_bayes,test,typhoid,pneumonia,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,allergy,__rejected__,False,15,14,-1
+symptom_to_diagnosis,naive_bayes,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,naive_bayes,vimedical,allergy,common cold,True,0,0,0
+symptom_to_diagnosis,naive_bayes,vimedical,allergy,dengue,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,__rejected__,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,bronchial asthma,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,chicken pox,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,dengue,False,6,4,-2
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,diabetes,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,fungal infection,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,migraine,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,peptic ulcer disease,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,pneumonia,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,psoriasis,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,typhoid,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,arthritis,urinary tract infection,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,bronchial asthma,allergy,True,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,naive_bayes,vimedical,bronchial asthma,pneumonia,True,19,3,-16
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,allergy,False,3,3,0
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,arthritis,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,dengue,False,7,5,-2
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,fungal infection,True,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,gastroesophageal reflux disease,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,impetigo,True,3,2,-1
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,jaundice,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,pneumonia,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,chicken pox,psoriasis,True,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,__rejected__,False,5,5,0
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,allergy,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,bronchial asthma,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,chicken pox,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,hypertension,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,impetigo,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,jaundice,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,pneumonia,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,dengue,typhoid,True,3,2,-1
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,__rejected__,False,8,8,0
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,cervical spondylosis,False,3,1,-2
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,dengue,False,4,3,-1
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,fungal infection,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,hypertension,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,migraine,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,diabetes,typhoid,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,gastroesophageal reflux disease,dengue,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,gastroesophageal reflux disease,migraine,False,9,9,0
+symptom_to_diagnosis,naive_bayes,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom_to_diagnosis,naive_bayes,vimedical,hypertension,bronchial asthma,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,hypertension,dengue,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,hypertension,migraine,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,hypertension,pneumonia,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,__rejected__,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,bronchial asthma,False,0,2,2
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,cervical spondylosis,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,dengue,True,7,7,0
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,jaundice,False,3,3,0
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,migraine,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,pneumonia,False,2,0,-2
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,typhoid,True,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,malaria,urinary tract infection,False,2,1,-1
+symptom_to_diagnosis,naive_bayes,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom_to_diagnosis,naive_bayes,vimedical,peptic ulcer disease,dengue,False,2,2,0
+symptom_to_diagnosis,naive_bayes,vimedical,peptic ulcer disease,gastroesophageal reflux disease,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,peptic ulcer disease,impetigo,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,peptic ulcer disease,migraine,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,peptic ulcer disease,typhoid,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,naive_bayes,vimedical,pneumonia,bronchial asthma,True,5,16,11
+symptom_to_diagnosis,naive_bayes,vimedical,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,naive_bayes,vimedical,pneumonia,typhoid,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,__rejected__,False,7,6,-1
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,common cold,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,dengue,False,6,4,-2
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,diabetes,False,1,7,6
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,gastroesophageal reflux disease,False,2,0,-2
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,migraine,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,urinary tract infection,peptic ulcer disease,False,3,1,-2
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,arthritis,False,0,2,2
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,bronchial asthma,False,0,1,1
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,cervical spondylosis,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,dengue,False,6,2,-4
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,fungal infection,False,0,2,2
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,peptic ulcer disease,False,1,2,1
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,pneumonia,False,1,0,-1
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,psoriasis,False,1,1,0
+symptom_to_diagnosis,naive_bayes,vimedical,varicose veins,typhoid,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,val,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,allergy,common cold,True,0,1,1
+symptom_to_diagnosis,logistic_regression,val,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,chicken pox,dengue,False,1,2,1
+symptom_to_diagnosis,logistic_regression,val,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,chicken pox,psoriasis,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,chicken pox,typhoid,False,1,1,0
+symptom_to_diagnosis,logistic_regression,val,chicken pox,varicose veins,False,1,1,0
+symptom_to_diagnosis,logistic_regression,val,common cold,allergy,True,1,1,0
+symptom_to_diagnosis,logistic_regression,val,common cold,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,dengue,chicken pox,False,1,1,0
+symptom_to_diagnosis,logistic_regression,val,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,dengue,typhoid,True,0,1,1
+symptom_to_diagnosis,logistic_regression,val,diabetes,drug reaction,True,2,1,-1
+symptom_to_diagnosis,logistic_regression,val,drug reaction,diabetes,True,0,1,1
+symptom_to_diagnosis,logistic_regression,val,drug reaction,fungal infection,True,0,1,1
+symptom_to_diagnosis,logistic_regression,val,drug reaction,hypertension,True,0,1,1
+symptom_to_diagnosis,logistic_regression,val,drug reaction,psoriasis,True,1,0,-1
+symptom_to_diagnosis,logistic_regression,val,fungal infection,chicken pox,True,1,1,0
+symptom_to_diagnosis,logistic_regression,val,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,fungal infection,psoriasis,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,migraine,drug reaction,True,1,1,0
+symptom_to_diagnosis,logistic_regression,val,peptic ulcer disease,gastroesophageal reflux disease,False,1,4,3
+symptom_to_diagnosis,logistic_regression,val,peptic ulcer disease,typhoid,False,0,1,1
+symptom_to_diagnosis,logistic_regression,val,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,pneumonia,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,psoriasis,chicken pox,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,psoriasis,fungal infection,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,psoriasis,impetigo,True,1,1,0
+symptom_to_diagnosis,logistic_regression,val,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,logistic_regression,val,typhoid,peptic ulcer disease,False,0,1,1
+symptom_to_diagnosis,logistic_regression,val,urinary tract infection,dengue,False,0,1,1
+symptom_to_diagnosis,logistic_regression,test,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,allergy,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,chicken pox,dengue,False,2,2,0
+symptom_to_diagnosis,logistic_regression,test,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,chicken pox,psoriasis,True,1,1,0
+symptom_to_diagnosis,logistic_regression,test,common cold,allergy,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,common cold,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,dengue,chicken pox,False,2,1,-1
+symptom_to_diagnosis,logistic_regression,test,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,dengue,typhoid,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,drug reaction,common cold,True,1,0,-1
+symptom_to_diagnosis,logistic_regression,test,drug reaction,hypertension,True,1,1,0
+symptom_to_diagnosis,logistic_regression,test,fungal infection,chicken pox,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,fungal infection,psoriasis,True,1,1,0
+symptom_to_diagnosis,logistic_regression,test,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,logistic_regression,test,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,migraine,arthritis,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,test,migraine,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,logistic_regression,test,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom_to_diagnosis,logistic_regression,test,peptic ulcer disease,typhoid,False,0,1,1
+symptom_to_diagnosis,logistic_regression,test,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,pneumonia,bronchial asthma,True,1,1,0
+symptom_to_diagnosis,logistic_regression,test,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,psoriasis,chicken pox,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,psoriasis,fungal infection,True,0,1,1
+symptom_to_diagnosis,logistic_regression,test,psoriasis,impetigo,True,1,1,0
+symptom_to_diagnosis,logistic_regression,test,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,logistic_regression,test,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,allergy,__rejected__,False,15,14,-1
+symptom_to_diagnosis,logistic_regression,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,allergy,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,allergy,psoriasis,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,__rejected__,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,cervical spondylosis,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,dengue,False,2,2,0
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,drug reaction,True,4,3,-1
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,gastroesophageal reflux disease,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,hypertension,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,migraine,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,peptic ulcer disease,False,0,2,2
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,pneumonia,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,psoriasis,False,3,3,0
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,typhoid,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,arthritis,urinary tract infection,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,bronchial asthma,allergy,True,2,1,-1
+symptom_to_diagnosis,logistic_regression,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,bronchial asthma,diabetes,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,bronchial asthma,drug reaction,True,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,bronchial asthma,gastroesophageal reflux disease,False,2,0,-2
+symptom_to_diagnosis,logistic_regression,vimedical,bronchial asthma,pneumonia,True,13,7,-6
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,allergy,False,3,3,0
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,arthritis,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,dengue,False,4,4,0
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,fungal infection,True,0,2,2
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,hypertension,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,impetigo,True,2,2,0
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,jaundice,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,pneumonia,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,chicken pox,psoriasis,True,5,2,-3
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,__rejected__,False,5,5,0
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,allergy,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,bronchial asthma,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,hypertension,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,jaundice,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,peptic ulcer disease,False,1,2,1
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,pneumonia,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,psoriasis,False,3,2,-1
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,typhoid,True,3,2,-1
+symptom_to_diagnosis,logistic_regression,vimedical,dengue,urinary tract infection,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,__rejected__,False,8,8,0
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,dengue,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,drug reaction,True,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,fungal infection,False,0,2,2
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,hypertension,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,migraine,False,2,2,0
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,peptic ulcer disease,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,psoriasis,False,5,1,-4
+symptom_to_diagnosis,logistic_regression,vimedical,diabetes,typhoid,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,gastroesophageal reflux disease,hypertension,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,gastroesophageal reflux disease,migraine,False,9,9,0
+symptom_to_diagnosis,logistic_regression,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom_to_diagnosis,logistic_regression,vimedical,hypertension,bronchial asthma,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,hypertension,dengue,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,hypertension,drug reaction,True,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,hypertension,migraine,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,__rejected__,False,2,2,0
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,bronchial asthma,False,0,2,2
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,cervical spondylosis,False,1,2,1
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,dengue,True,6,3,-3
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,drug reaction,True,3,0,-3
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,jaundice,False,3,3,0
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,migraine,False,1,2,1
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,psoriasis,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,typhoid,True,2,4,2
+symptom_to_diagnosis,logistic_regression,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom_to_diagnosis,logistic_regression,vimedical,peptic ulcer disease,dengue,False,1,2,1
+symptom_to_diagnosis,logistic_regression,vimedical,peptic ulcer disease,drug reaction,True,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,peptic ulcer disease,gastroesophageal reflux disease,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,peptic ulcer disease,migraine,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,peptic ulcer disease,psoriasis,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,pneumonia,bronchial asthma,True,4,4,0
+symptom_to_diagnosis,logistic_regression,vimedical,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,logistic_regression,vimedical,pneumonia,dengue,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,pneumonia,hypertension,False,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,pneumonia,typhoid,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,__rejected__,False,7,6,-1
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,common cold,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,dengue,False,5,1,-4
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,diabetes,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,gastroesophageal reflux disease,False,2,2,0
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,migraine,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,peptic ulcer disease,False,4,4,0
+symptom_to_diagnosis,logistic_regression,vimedical,urinary tract infection,typhoid,False,0,4,4
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,arthritis,False,0,3,3
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,bronchial asthma,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,cervical spondylosis,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,drug reaction,True,1,0,-1
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,fungal infection,False,0,2,2
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,hypertension,False,1,1,0
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,peptic ulcer disease,False,0,1,1
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,psoriasis,False,4,1,-3
+symptom_to_diagnosis,logistic_regression,vimedical,varicose veins,typhoid,False,1,0,-1
+symptom_to_diagnosis,linear_svc,val,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,allergy,common cold,True,1,1,0
+symptom_to_diagnosis,linear_svc,val,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,chicken pox,common cold,False,1,1,0
+symptom_to_diagnosis,linear_svc,val,chicken pox,dengue,False,2,1,-1
+symptom_to_diagnosis,linear_svc,val,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,chicken pox,psoriasis,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,chicken pox,typhoid,False,0,1,1
+symptom_to_diagnosis,linear_svc,val,chicken pox,varicose veins,False,0,1,1
+symptom_to_diagnosis,linear_svc,val,common cold,allergy,True,1,1,0
+symptom_to_diagnosis,linear_svc,val,common cold,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,common cold,pneumonia,True,1,1,0
+symptom_to_diagnosis,linear_svc,val,dengue,chicken pox,False,1,1,0
+symptom_to_diagnosis,linear_svc,val,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,dengue,typhoid,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,diabetes,drug reaction,True,2,1,-1
+symptom_to_diagnosis,linear_svc,val,drug reaction,fungal infection,True,0,1,1
+symptom_to_diagnosis,linear_svc,val,drug reaction,hypertension,True,0,1,1
+symptom_to_diagnosis,linear_svc,val,fungal infection,chicken pox,True,1,1,0
+symptom_to_diagnosis,linear_svc,val,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,fungal infection,psoriasis,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,migraine,drug reaction,True,1,1,0
+symptom_to_diagnosis,linear_svc,val,peptic ulcer disease,gastroesophageal reflux disease,False,1,1,0
+symptom_to_diagnosis,linear_svc,val,peptic ulcer disease,typhoid,False,0,1,1
+symptom_to_diagnosis,linear_svc,val,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,pneumonia,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,psoriasis,chicken pox,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,psoriasis,fungal infection,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,psoriasis,impetigo,True,1,1,0
+symptom_to_diagnosis,linear_svc,val,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,linear_svc,val,typhoid,peptic ulcer disease,False,1,1,0
+symptom_to_diagnosis,linear_svc,val,urinary tract infection,dengue,False,0,1,1
+symptom_to_diagnosis,linear_svc,test,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,allergy,common cold,True,1,0,-1
+symptom_to_diagnosis,linear_svc,test,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,chicken pox,dengue,False,2,1,-1
+symptom_to_diagnosis,linear_svc,test,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,chicken pox,psoriasis,True,1,1,0
+symptom_to_diagnosis,linear_svc,test,common cold,allergy,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,common cold,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,dengue,chicken pox,False,2,2,0
+symptom_to_diagnosis,linear_svc,test,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,dengue,typhoid,True,1,1,0
+symptom_to_diagnosis,linear_svc,test,drug reaction,hypertension,True,1,1,0
+symptom_to_diagnosis,linear_svc,test,fungal infection,chicken pox,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,fungal infection,psoriasis,True,1,1,0
+symptom_to_diagnosis,linear_svc,test,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,linear_svc,test,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,migraine,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,linear_svc,test,migraine,diabetes,False,1,0,-1
+symptom_to_diagnosis,linear_svc,test,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom_to_diagnosis,linear_svc,test,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,pneumonia,bronchial asthma,True,1,1,0
+symptom_to_diagnosis,linear_svc,test,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,psoriasis,allergy,False,0,1,1
+symptom_to_diagnosis,linear_svc,test,psoriasis,chicken pox,True,1,0,-1
+symptom_to_diagnosis,linear_svc,test,psoriasis,fungal infection,True,0,1,1
+symptom_to_diagnosis,linear_svc,test,psoriasis,impetigo,True,1,0,-1
+symptom_to_diagnosis,linear_svc,test,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,linear_svc,test,typhoid,pneumonia,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,allergy,__rejected__,False,15,14,-1
+symptom_to_diagnosis,linear_svc,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,linear_svc,vimedical,allergy,common cold,True,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,linear_svc,vimedical,allergy,psoriasis,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,__rejected__,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,bronchial asthma,False,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,dengue,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,drug reaction,True,3,2,-1
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,fungal infection,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,gastroesophageal reflux disease,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,migraine,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,peptic ulcer disease,False,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,pneumonia,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,psoriasis,False,5,3,-2
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,typhoid,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,arthritis,urinary tract infection,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,bronchial asthma,allergy,True,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,linear_svc,vimedical,bronchial asthma,pneumonia,True,19,16,-3
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,allergy,False,3,3,0
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,arthritis,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,dengue,False,4,3,-1
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,fungal infection,True,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,impetigo,True,3,2,-1
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,jaundice,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,pneumonia,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,chicken pox,psoriasis,True,4,3,-1
+symptom_to_diagnosis,linear_svc,vimedical,dengue,__rejected__,False,5,5,0
+symptom_to_diagnosis,linear_svc,vimedical,dengue,allergy,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,dengue,bronchial asthma,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,dengue,hypertension,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,dengue,jaundice,False,2,1,-1
+symptom_to_diagnosis,linear_svc,vimedical,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,linear_svc,vimedical,dengue,peptic ulcer disease,False,1,2,1
+symptom_to_diagnosis,linear_svc,vimedical,dengue,pneumonia,False,1,2,1
+symptom_to_diagnosis,linear_svc,vimedical,dengue,psoriasis,False,3,1,-2
+symptom_to_diagnosis,linear_svc,vimedical,dengue,typhoid,True,2,2,0
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,__rejected__,False,8,8,0
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,dengue,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,fungal infection,False,1,2,1
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,hypertension,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,migraine,False,2,2,0
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,peptic ulcer disease,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,psoriasis,False,3,1,-2
+symptom_to_diagnosis,linear_svc,vimedical,diabetes,typhoid,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,gastroesophageal reflux disease,hypertension,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,gastroesophageal reflux disease,migraine,False,9,9,0
+symptom_to_diagnosis,linear_svc,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom_to_diagnosis,linear_svc,vimedical,hypertension,dengue,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,hypertension,migraine,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,hypertension,pneumonia,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,malaria,__rejected__,False,2,2,0
+symptom_to_diagnosis,linear_svc,vimedical,malaria,cervical spondylosis,False,1,2,1
+symptom_to_diagnosis,linear_svc,vimedical,malaria,dengue,True,5,3,-2
+symptom_to_diagnosis,linear_svc,vimedical,malaria,drug reaction,True,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,malaria,jaundice,False,3,3,0
+symptom_to_diagnosis,linear_svc,vimedical,malaria,migraine,False,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,malaria,pneumonia,False,2,2,0
+symptom_to_diagnosis,linear_svc,vimedical,malaria,psoriasis,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,malaria,typhoid,True,3,4,1
+symptom_to_diagnosis,linear_svc,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom_to_diagnosis,linear_svc,vimedical,peptic ulcer disease,dengue,False,1,2,1
+symptom_to_diagnosis,linear_svc,vimedical,peptic ulcer disease,gastroesophageal reflux disease,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,peptic ulcer disease,migraine,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,peptic ulcer disease,psoriasis,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,peptic ulcer disease,typhoid,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,linear_svc,vimedical,pneumonia,bronchial asthma,True,5,3,-2
+symptom_to_diagnosis,linear_svc,vimedical,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,linear_svc,vimedical,pneumonia,typhoid,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,__rejected__,False,7,6,-1
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,common cold,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,dengue,False,5,1,-4
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,diabetes,False,0,3,3
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,gastroesophageal reflux disease,False,2,0,-2
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,migraine,False,0,1,1
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,peptic ulcer disease,False,4,4,0
+symptom_to_diagnosis,linear_svc,vimedical,urinary tract infection,typhoid,False,1,4,3
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,arthritis,False,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,cervical spondylosis,False,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,dengue,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,diabetes,False,1,0,-1
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,fungal infection,False,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,hypertension,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,peptic ulcer disease,False,0,2,2
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,pneumonia,False,1,1,0
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,psoriasis,False,3,1,-2
+symptom_to_diagnosis,linear_svc,vimedical,varicose veins,typhoid,False,1,0,-1
+symptom_to_diagnosis,random_forest,val,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,random_forest,val,allergy,common cold,True,1,1,0
+symptom_to_diagnosis,random_forest,val,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,random_forest,val,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,random_forest,val,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,random_forest,val,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,random_forest,val,chicken pox,dengue,False,1,1,0
+symptom_to_diagnosis,random_forest,val,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,random_forest,val,chicken pox,impetigo,True,1,1,0
+symptom_to_diagnosis,random_forest,val,chicken pox,psoriasis,True,0,0,0
+symptom_to_diagnosis,random_forest,val,chicken pox,typhoid,False,1,1,0
+symptom_to_diagnosis,random_forest,val,chicken pox,varicose veins,False,1,1,0
+symptom_to_diagnosis,random_forest,val,common cold,allergy,True,2,1,-1
+symptom_to_diagnosis,random_forest,val,common cold,bronchial asthma,True,1,1,0
+symptom_to_diagnosis,random_forest,val,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,random_forest,val,dengue,chicken pox,False,1,1,0
+symptom_to_diagnosis,random_forest,val,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,random_forest,val,dengue,typhoid,True,1,2,1
+symptom_to_diagnosis,random_forest,val,diabetes,drug reaction,True,1,1,0
+symptom_to_diagnosis,random_forest,val,diabetes,urinary tract infection,False,1,0,-1
+symptom_to_diagnosis,random_forest,val,drug reaction,chicken pox,True,2,0,-2
+symptom_to_diagnosis,random_forest,val,drug reaction,hypertension,True,0,1,1
+symptom_to_diagnosis,random_forest,val,drug reaction,pneumonia,True,1,1,0
+symptom_to_diagnosis,random_forest,val,fungal infection,chicken pox,True,1,1,0
+symptom_to_diagnosis,random_forest,val,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,random_forest,val,fungal infection,psoriasis,True,1,0,-1
+symptom_to_diagnosis,random_forest,val,impetigo,chicken pox,True,1,0,-1
+symptom_to_diagnosis,random_forest,val,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,random_forest,val,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,random_forest,val,impetigo,typhoid,False,0,1,1
+symptom_to_diagnosis,random_forest,val,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,random_forest,val,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,random_forest,val,migraine,diabetes,False,1,1,0
+symptom_to_diagnosis,random_forest,val,peptic ulcer disease,gastroesophageal reflux disease,False,2,4,2
+symptom_to_diagnosis,random_forest,val,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,random_forest,val,pneumonia,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,random_forest,val,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,random_forest,val,psoriasis,chicken pox,True,0,0,0
+symptom_to_diagnosis,random_forest,val,psoriasis,fungal infection,True,0,0,0
+symptom_to_diagnosis,random_forest,val,psoriasis,impetigo,True,1,1,0
+symptom_to_diagnosis,random_forest,val,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,random_forest,val,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,random_forest,val,typhoid,peptic ulcer disease,False,1,1,0
+symptom_to_diagnosis,random_forest,val,urinary tract infection,typhoid,False,0,1,1
+symptom_to_diagnosis,random_forest,test,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,random_forest,test,allergy,common cold,True,1,0,-1
+symptom_to_diagnosis,random_forest,test,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,random_forest,test,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,random_forest,test,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,random_forest,test,bronchial asthma,diabetes,False,0,1,1
+symptom_to_diagnosis,random_forest,test,bronchial asthma,drug reaction,True,1,0,-1
+symptom_to_diagnosis,random_forest,test,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,random_forest,test,chicken pox,dengue,False,2,2,0
+symptom_to_diagnosis,random_forest,test,chicken pox,diabetes,False,1,0,-1
+symptom_to_diagnosis,random_forest,test,chicken pox,drug reaction,True,0,1,1
+symptom_to_diagnosis,random_forest,test,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,random_forest,test,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,random_forest,test,chicken pox,psoriasis,True,1,1,0
+symptom_to_diagnosis,random_forest,test,common cold,allergy,True,0,0,0
+symptom_to_diagnosis,random_forest,test,common cold,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,random_forest,test,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,random_forest,test,dengue,chicken pox,False,1,1,0
+symptom_to_diagnosis,random_forest,test,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,random_forest,test,dengue,typhoid,True,0,0,0
+symptom_to_diagnosis,random_forest,test,dengue,varicose veins,False,0,1,1
+symptom_to_diagnosis,random_forest,test,diabetes,hypertension,False,0,1,1
+symptom_to_diagnosis,random_forest,test,drug reaction,hypertension,True,1,1,0
+symptom_to_diagnosis,random_forest,test,drug reaction,migraine,True,1,1,0
+symptom_to_diagnosis,random_forest,test,drug reaction,urinary tract infection,True,1,0,-1
+symptom_to_diagnosis,random_forest,test,fungal infection,chicken pox,True,1,0,-1
+symptom_to_diagnosis,random_forest,test,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,random_forest,test,fungal infection,psoriasis,True,2,1,-1
+symptom_to_diagnosis,random_forest,test,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,random_forest,test,hypertension,diabetes,False,1,0,-1
+symptom_to_diagnosis,random_forest,test,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,random_forest,test,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,random_forest,test,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,random_forest,test,malaria,dengue,True,0,1,1
+symptom_to_diagnosis,random_forest,test,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,random_forest,test,migraine,arthritis,False,1,1,0
+symptom_to_diagnosis,random_forest,test,peptic ulcer disease,drug reaction,True,1,0,-1
+symptom_to_diagnosis,random_forest,test,peptic ulcer disease,gastroesophageal reflux disease,False,0,1,1
+symptom_to_diagnosis,random_forest,test,peptic ulcer disease,typhoid,False,0,1,1
+symptom_to_diagnosis,random_forest,test,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,random_forest,test,pneumonia,bronchial asthma,True,1,1,0
+symptom_to_diagnosis,random_forest,test,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,random_forest,test,psoriasis,allergy,False,1,1,0
+symptom_to_diagnosis,random_forest,test,psoriasis,chicken pox,True,1,1,0
+symptom_to_diagnosis,random_forest,test,psoriasis,fungal infection,True,0,0,0
+symptom_to_diagnosis,random_forest,test,psoriasis,impetigo,True,0,0,0
+symptom_to_diagnosis,random_forest,test,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,random_forest,test,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,allergy,__rejected__,False,15,14,-1
+symptom_to_diagnosis,random_forest,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,allergy,common cold,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,allergy,drug reaction,True,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,arthritis,__rejected__,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,arthritis,dengue,False,0,2,2
+symptom_to_diagnosis,random_forest,vimedical,arthritis,drug reaction,True,10,5,-5
+symptom_to_diagnosis,random_forest,vimedical,arthritis,hypertension,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,arthritis,migraine,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,arthritis,peptic ulcer disease,False,0,3,3
+symptom_to_diagnosis,random_forest,vimedical,arthritis,psoriasis,False,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,bronchial asthma,allergy,True,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,bronchial asthma,drug reaction,True,18,0,-18
+symptom_to_diagnosis,random_forest,vimedical,bronchial asthma,pneumonia,True,1,19,18
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,allergy,False,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,arthritis,False,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,dengue,False,5,5,0
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,drug reaction,True,3,4,1
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,fungal infection,True,0,2,2
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,hypertension,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,impetigo,True,2,1,-1
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,jaundice,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,peptic ulcer disease,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,chicken pox,psoriasis,True,4,1,-3
+symptom_to_diagnosis,random_forest,vimedical,dengue,__rejected__,False,5,5,0
+symptom_to_diagnosis,random_forest,vimedical,dengue,allergy,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,dengue,drug reaction,True,8,2,-6
+symptom_to_diagnosis,random_forest,vimedical,dengue,hypertension,False,1,2,1
+symptom_to_diagnosis,random_forest,vimedical,dengue,jaundice,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,dengue,peptic ulcer disease,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,dengue,pneumonia,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,dengue,psoriasis,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,dengue,typhoid,True,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,diabetes,__rejected__,False,8,8,0
+symptom_to_diagnosis,random_forest,vimedical,diabetes,allergy,False,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,diabetes,dengue,False,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,diabetes,drug reaction,True,7,6,-1
+symptom_to_diagnosis,random_forest,vimedical,diabetes,fungal infection,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,diabetes,hypertension,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,diabetes,migraine,False,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,diabetes,psoriasis,False,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,gastroesophageal reflux disease,allergy,False,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,gastroesophageal reflux disease,diabetes,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,gastroesophageal reflux disease,drug reaction,True,11,2,-9
+symptom_to_diagnosis,random_forest,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom_to_diagnosis,random_forest,vimedical,hypertension,drug reaction,True,2,1,-1
+symptom_to_diagnosis,random_forest,vimedical,hypertension,migraine,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,hypertension,pneumonia,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,malaria,__rejected__,False,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,malaria,allergy,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,malaria,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,malaria,dengue,True,3,5,2
+symptom_to_diagnosis,random_forest,vimedical,malaria,drug reaction,True,11,3,-8
+symptom_to_diagnosis,random_forest,vimedical,malaria,jaundice,False,2,2,0
+symptom_to_diagnosis,random_forest,vimedical,malaria,pneumonia,False,0,2,2
+symptom_to_diagnosis,random_forest,vimedical,malaria,typhoid,True,1,3,2
+symptom_to_diagnosis,random_forest,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom_to_diagnosis,random_forest,vimedical,migraine,arthritis,False,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,migraine,dengue,False,1,2,1
+symptom_to_diagnosis,random_forest,vimedical,migraine,drug reaction,True,15,0,-15
+symptom_to_diagnosis,random_forest,vimedical,migraine,hypertension,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom_to_diagnosis,random_forest,vimedical,peptic ulcer disease,drug reaction,True,6,6,0
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,bronchial asthma,True,12,3,-9
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,dengue,False,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,drug reaction,True,1,0,-1
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,hypertension,False,3,0,-3
+symptom_to_diagnosis,random_forest,vimedical,pneumonia,typhoid,False,2,1,-1
+symptom_to_diagnosis,random_forest,vimedical,urinary tract infection,__rejected__,False,7,6,-1
+symptom_to_diagnosis,random_forest,vimedical,urinary tract infection,dengue,False,5,3,-2
+symptom_to_diagnosis,random_forest,vimedical,urinary tract infection,drug reaction,True,5,3,-2
+symptom_to_diagnosis,random_forest,vimedical,urinary tract infection,peptic ulcer disease,False,2,5,3
+symptom_to_diagnosis,random_forest,vimedical,urinary tract infection,typhoid,False,1,3,2
+symptom_to_diagnosis,random_forest,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom_to_diagnosis,random_forest,vimedical,varicose veins,drug reaction,True,8,7,-1
+symptom_to_diagnosis,random_forest,vimedical,varicose veins,peptic ulcer disease,False,0,2,2
+symptom_to_diagnosis,random_forest,vimedical,varicose veins,pneumonia,False,0,1,1
+symptom_to_diagnosis,random_forest,vimedical,varicose veins,psoriasis,False,3,1,-2
+symptom_to_diagnosis,xgboost,val,allergy,bronchial asthma,True,0,1,1
+symptom_to_diagnosis,xgboost,val,allergy,chicken pox,False,1,0,-1
+symptom_to_diagnosis,xgboost,val,allergy,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,val,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,xgboost,val,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,xgboost,val,bronchial asthma,chicken pox,False,1,0,-1
+symptom_to_diagnosis,xgboost,val,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,val,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,xgboost,val,chicken pox,dengue,False,3,1,-2
+symptom_to_diagnosis,xgboost,val,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,xgboost,val,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,xgboost,val,chicken pox,psoriasis,True,0,1,1
+symptom_to_diagnosis,xgboost,val,chicken pox,typhoid,False,0,1,1
+symptom_to_diagnosis,xgboost,val,chicken pox,varicose veins,False,0,1,1
+symptom_to_diagnosis,xgboost,val,common cold,allergy,True,3,3,0
+symptom_to_diagnosis,xgboost,val,common cold,bronchial asthma,True,2,2,0
+symptom_to_diagnosis,xgboost,val,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,xgboost,val,dengue,arthritis,False,0,1,1
+symptom_to_diagnosis,xgboost,val,dengue,cervical spondylosis,False,0,1,1
+symptom_to_diagnosis,xgboost,val,dengue,chicken pox,False,1,1,0
+symptom_to_diagnosis,xgboost,val,dengue,diabetes,False,1,0,-1
+symptom_to_diagnosis,xgboost,val,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,xgboost,val,dengue,peptic ulcer disease,False,1,1,0
+symptom_to_diagnosis,xgboost,val,dengue,psoriasis,False,1,0,-1
+symptom_to_diagnosis,xgboost,val,dengue,typhoid,True,1,2,1
+symptom_to_diagnosis,xgboost,val,diabetes,drug reaction,True,1,1,0
+symptom_to_diagnosis,xgboost,val,diabetes,urinary tract infection,False,1,0,-1
+symptom_to_diagnosis,xgboost,val,drug reaction,chicken pox,True,2,2,0
+symptom_to_diagnosis,xgboost,val,drug reaction,dengue,True,3,1,-2
+symptom_to_diagnosis,xgboost,val,drug reaction,hypertension,True,0,1,1
+symptom_to_diagnosis,xgboost,val,fungal infection,chicken pox,True,1,1,0
+symptom_to_diagnosis,xgboost,val,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,xgboost,val,fungal infection,psoriasis,True,0,0,0
+symptom_to_diagnosis,xgboost,val,gastroesophageal reflux disease,allergy,False,0,1,1
+symptom_to_diagnosis,xgboost,val,gastroesophageal reflux disease,cervical spondylosis,False,1,2,1
+symptom_to_diagnosis,xgboost,val,impetigo,chicken pox,True,1,1,0
+symptom_to_diagnosis,xgboost,val,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,xgboost,val,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,xgboost,val,jaundice,dengue,False,1,2,1
+symptom_to_diagnosis,xgboost,val,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,xgboost,val,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,xgboost,val,migraine,diabetes,False,2,1,-1
+symptom_to_diagnosis,xgboost,val,migraine,hypertension,False,0,1,1
+symptom_to_diagnosis,xgboost,val,peptic ulcer disease,chicken pox,False,1,0,-1
+symptom_to_diagnosis,xgboost,val,peptic ulcer disease,gastroesophageal reflux disease,False,4,3,-1
+symptom_to_diagnosis,xgboost,val,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,xgboost,val,pneumonia,bronchial asthma,True,1,1,0
+symptom_to_diagnosis,xgboost,val,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,val,psoriasis,chicken pox,True,0,0,0
+symptom_to_diagnosis,xgboost,val,psoriasis,fungal infection,True,0,0,0
+symptom_to_diagnosis,xgboost,val,psoriasis,impetigo,True,1,1,0
+symptom_to_diagnosis,xgboost,val,typhoid,dengue,True,3,1,-2
+symptom_to_diagnosis,xgboost,val,typhoid,malaria,True,2,0,-2
+symptom_to_diagnosis,xgboost,val,urinary tract infection,typhoid,False,0,1,1
+symptom_to_diagnosis,xgboost,test,allergy,bronchial asthma,True,0,2,2
+symptom_to_diagnosis,xgboost,test,allergy,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,test,allergy,drug reaction,True,1,0,-1
+symptom_to_diagnosis,xgboost,test,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,xgboost,test,arthritis,hypertension,False,0,1,1
+symptom_to_diagnosis,xgboost,test,bronchial asthma,allergy,True,0,0,0
+symptom_to_diagnosis,xgboost,test,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,test,bronchial asthma,drug reaction,True,1,0,-1
+symptom_to_diagnosis,xgboost,test,bronchial asthma,pneumonia,True,0,0,0
+symptom_to_diagnosis,xgboost,test,chicken pox,dengue,False,3,3,0
+symptom_to_diagnosis,xgboost,test,chicken pox,drug reaction,True,1,1,0
+symptom_to_diagnosis,xgboost,test,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,xgboost,test,chicken pox,impetigo,True,0,0,0
+symptom_to_diagnosis,xgboost,test,chicken pox,psoriasis,True,0,0,0
+symptom_to_diagnosis,xgboost,test,common cold,allergy,True,0,1,1
+symptom_to_diagnosis,xgboost,test,common cold,bronchial asthma,True,2,1,-1
+symptom_to_diagnosis,xgboost,test,common cold,pneumonia,True,0,0,0
+symptom_to_diagnosis,xgboost,test,dengue,chicken pox,False,1,3,2
+symptom_to_diagnosis,xgboost,test,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,xgboost,test,dengue,typhoid,True,0,0,0
+symptom_to_diagnosis,xgboost,test,diabetes,drug reaction,True,1,1,0
+symptom_to_diagnosis,xgboost,test,diabetes,migraine,False,1,0,-1
+symptom_to_diagnosis,xgboost,test,drug reaction,diabetes,True,1,0,-1
+symptom_to_diagnosis,xgboost,test,drug reaction,hypertension,True,2,2,0
+symptom_to_diagnosis,xgboost,test,drug reaction,migraine,True,1,1,0
+symptom_to_diagnosis,xgboost,test,fungal infection,chicken pox,True,1,1,0
+symptom_to_diagnosis,xgboost,test,fungal infection,impetigo,True,0,0,0
+symptom_to_diagnosis,xgboost,test,fungal infection,psoriasis,True,1,1,0
+symptom_to_diagnosis,xgboost,test,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,xgboost,test,gastroesophageal reflux disease,typhoid,False,0,1,1
+symptom_to_diagnosis,xgboost,test,hypertension,diabetes,False,1,0,-1
+symptom_to_diagnosis,xgboost,test,impetigo,chicken pox,True,0,0,0
+symptom_to_diagnosis,xgboost,test,impetigo,fungal infection,True,0,0,0
+symptom_to_diagnosis,xgboost,test,impetigo,psoriasis,True,0,0,0
+symptom_to_diagnosis,xgboost,test,jaundice,urinary tract infection,False,1,1,0
+symptom_to_diagnosis,xgboost,test,malaria,dengue,True,0,0,0
+symptom_to_diagnosis,xgboost,test,malaria,typhoid,True,0,0,0
+symptom_to_diagnosis,xgboost,test,migraine,cervical spondylosis,False,1,1,0
+symptom_to_diagnosis,xgboost,test,peptic ulcer disease,drug reaction,True,1,2,1
+symptom_to_diagnosis,xgboost,test,peptic ulcer disease,gastroesophageal reflux disease,False,1,1,0
+symptom_to_diagnosis,xgboost,test,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,xgboost,test,pneumonia,bronchial asthma,True,1,1,0
+symptom_to_diagnosis,xgboost,test,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,test,psoriasis,allergy,False,0,1,1
+symptom_to_diagnosis,xgboost,test,psoriasis,chicken pox,True,2,1,-1
+symptom_to_diagnosis,xgboost,test,psoriasis,fungal infection,True,0,0,0
+symptom_to_diagnosis,xgboost,test,psoriasis,impetigo,True,0,0,0
+symptom_to_diagnosis,xgboost,test,typhoid,chicken pox,False,1,0,-1
+symptom_to_diagnosis,xgboost,test,typhoid,dengue,True,0,0,0
+symptom_to_diagnosis,xgboost,test,typhoid,malaria,True,0,0,0
+symptom_to_diagnosis,xgboost,test,typhoid,peptic ulcer disease,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,allergy,__rejected__,False,15,14,-1
+symptom_to_diagnosis,xgboost,vimedical,allergy,bronchial asthma,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,allergy,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,allergy,drug reaction,True,2,0,-2
+symptom_to_diagnosis,xgboost,vimedical,allergy,pneumonia,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,allergy,psoriasis,False,1,2,1
+symptom_to_diagnosis,xgboost,vimedical,arthritis,__rejected__,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,arthritis,chicken pox,False,2,0,-2
+symptom_to_diagnosis,xgboost,vimedical,arthritis,drug reaction,True,10,6,-4
+symptom_to_diagnosis,xgboost,vimedical,arthritis,migraine,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,arthritis,psoriasis,False,2,7,5
+symptom_to_diagnosis,xgboost,vimedical,bronchial asthma,allergy,True,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,bronchial asthma,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,bronchial asthma,drug reaction,True,10,2,-8
+symptom_to_diagnosis,xgboost,vimedical,bronchial asthma,pneumonia,True,0,2,2
+symptom_to_diagnosis,xgboost,vimedical,bronchial asthma,psoriasis,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,__rejected__,False,2,2,0
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,allergy,False,2,2,0
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,cervical spondylosis,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,dengue,False,2,1,-1
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,drug reaction,True,3,2,-1
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,fungal infection,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,impetigo,True,4,2,-2
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,peptic ulcer disease,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,psoriasis,True,3,6,3
+symptom_to_diagnosis,xgboost,vimedical,chicken pox,typhoid,False,0,3,3
+symptom_to_diagnosis,xgboost,vimedical,dengue,__rejected__,False,5,5,0
+symptom_to_diagnosis,xgboost,vimedical,dengue,allergy,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,dengue,bronchial asthma,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,dengue,chicken pox,False,2,0,-2
+symptom_to_diagnosis,xgboost,vimedical,dengue,drug reaction,True,7,2,-5
+symptom_to_diagnosis,xgboost,vimedical,dengue,malaria,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,dengue,peptic ulcer disease,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,dengue,psoriasis,False,1,5,4
+symptom_to_diagnosis,xgboost,vimedical,dengue,typhoid,True,1,4,3
+symptom_to_diagnosis,xgboost,vimedical,dengue,varicose veins,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,diabetes,__rejected__,False,8,8,0
+symptom_to_diagnosis,xgboost,vimedical,diabetes,allergy,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,diabetes,dengue,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,diabetes,drug reaction,True,6,0,-6
+symptom_to_diagnosis,xgboost,vimedical,diabetes,fungal infection,False,1,0,-1
+symptom_to_diagnosis,xgboost,vimedical,diabetes,migraine,False,0,2,2
+symptom_to_diagnosis,xgboost,vimedical,diabetes,peptic ulcer disease,False,0,2,2
+symptom_to_diagnosis,xgboost,vimedical,diabetes,psoriasis,False,1,5,4
+symptom_to_diagnosis,xgboost,vimedical,gastroesophageal reflux disease,allergy,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,gastroesophageal reflux disease,drug reaction,True,11,1,-10
+symptom_to_diagnosis,xgboost,vimedical,gastroesophageal reflux disease,psoriasis,False,0,10,10
+symptom_to_diagnosis,xgboost,vimedical,hypertension,__rejected__,False,17,16,-1
+symptom_to_diagnosis,xgboost,vimedical,hypertension,diabetes,False,1,0,-1
+symptom_to_diagnosis,xgboost,vimedical,hypertension,drug reaction,True,2,0,-2
+symptom_to_diagnosis,xgboost,vimedical,hypertension,migraine,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,hypertension,psoriasis,False,0,2,2
+symptom_to_diagnosis,xgboost,vimedical,malaria,__rejected__,False,2,2,0
+symptom_to_diagnosis,xgboost,vimedical,malaria,allergy,False,1,0,-1
+symptom_to_diagnosis,xgboost,vimedical,malaria,bronchial asthma,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,malaria,chicken pox,False,2,0,-2
+symptom_to_diagnosis,xgboost,vimedical,malaria,dengue,True,2,0,-2
+symptom_to_diagnosis,xgboost,vimedical,malaria,drug reaction,True,9,0,-9
+symptom_to_diagnosis,xgboost,vimedical,malaria,psoriasis,False,2,12,10
+symptom_to_diagnosis,xgboost,vimedical,malaria,typhoid,True,1,4,3
+symptom_to_diagnosis,xgboost,vimedical,malaria,urinary tract infection,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,migraine,cervical spondylosis,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,migraine,drug reaction,True,16,0,-16
+symptom_to_diagnosis,xgboost,vimedical,migraine,hypertension,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,migraine,malaria,False,0,1,1
+symptom_to_diagnosis,xgboost,vimedical,migraine,psoriasis,False,0,14,14
+symptom_to_diagnosis,xgboost,vimedical,migraine,typhoid,False,1,1,0
+symptom_to_diagnosis,xgboost,vimedical,peptic ulcer disease,__rejected__,False,10,10,0
+symptom_to_diagnosis,xgboost,vimedical,peptic ulcer disease,drug reaction,True,6,0,-6
+symptom_to_diagnosis,xgboost,vimedical,peptic ulcer disease,psoriasis,False,0,5,5
+symptom_to_diagnosis,xgboost,vimedical,pneumonia,allergy,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,pneumonia,bronchial asthma,True,14,19,5
+symptom_to_diagnosis,xgboost,vimedical,pneumonia,chicken pox,False,1,0,-1
+symptom_to_diagnosis,xgboost,vimedical,pneumonia,common cold,True,0,0,0
+symptom_to_diagnosis,xgboost,vimedical,pneumonia,drug reaction,True,5,0,-5
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,__rejected__,False,7,6,-1
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,chicken pox,False,5,0,-5
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,drug reaction,True,6,0,-6
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,impetigo,False,1,0,-1
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,peptic ulcer disease,False,1,6,5
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,psoriasis,False,0,5,5
+symptom_to_diagnosis,xgboost,vimedical,urinary tract infection,typhoid,False,0,3,3
+symptom_to_diagnosis,xgboost,vimedical,varicose veins,__rejected__,False,9,9,0
+symptom_to_diagnosis,xgboost,vimedical,varicose veins,drug reaction,True,7,3,-4
+symptom_to_diagnosis,xgboost,vimedical,varicose veins,psoriasis,False,3,7,4
