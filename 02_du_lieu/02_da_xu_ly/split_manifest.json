@@ -1,5 +1,5 @@
 {
-  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6",
+  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42",
   "random_state": 42,
   "created_at": "2026-12-11T09:47:55",
   "datasets": [
@@ -10,7 +10,7 @@
       },
       "split_hashes": {
         "clean_full_hash": "db9607b994a1bc5f",
-        "train_hash": "003c5ef6cbfdb4d3",
+        "train_hash": "d805ab42d7951884",
         "val_hash": "98135004e360d35d",
         "test_hash": "a4211c2a0cfeae9c"
       },
@@ -127,5 +127,9 @@
   "hf_train_augmentation": {
     "base_split_run_id": "split_20261211_094709_textaug_3d67fa3c",
     "audit_path": "09_ket_qua/nghiem_thu_bo_sung_hf_20261212/loc_du_lieu.json"
+  },
+  "ood_train_augmentation": {
+    "base_split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6",
+    "directory": "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/bo_sung_ood_20261212"
   }
 }

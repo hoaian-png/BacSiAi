@@ -1,0 +1,116 @@
+{
+  "run": "run_20261212_165559",
+  "model_path": "03_mo_hinh/runs/run_20261212_165559/symptom2disease/linear_svc.joblib",
+  "threshold": 2,
+  "calibration": {
+    "1": {
+      "id_n": 164,
+      "ood_n": 29,
+      "ood_rejected": 26,
+      "id_correct": 151,
+      "extra_id_reject": 1,
+      "by_category": {
+        "chan_thuong": {
+          "n": 7,
+          "rejected": 5
+        },
+        "rang_ham_mat": {
+          "n": 18,
+          "rejected": 17
+        },
+        "tai_mui_hong": {
+          "n": 4,
+          "rejected": 4
+        }
+      }
+    },
+    "2": {
+      "id_n": 164,
+      "ood_n": 29,
+      "ood_rejected": 19,
+      "id_correct": 152,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 7,
+          "rejected": 3
+        },
+        "rang_ham_mat": {
+          "n": 18,
+          "rejected": 13
+        },
+        "tai_mui_hong": {
+          "n": 4,
+          "rejected": 3
+        }
+      }
+    },
+    "3": {
+      "id_n": 164,
+      "ood_n": 29,
+      "ood_rejected": 5,
+      "id_correct": 152,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 7,
+          "rejected": 2
+        },
+        "rang_ham_mat": {
+          "n": 18,
+          "rejected": 3
+        },
+        "tai_mui_hong": {
+          "n": 4,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "test": {
+    "without_scope_filter": {
+      "id_n": 174,
+      "ood_n": 14,
+      "ood_rejected": 1,
+      "id_correct": 161,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 4,
+          "rejected": 0
+        },
+        "rang_ham_mat": {
+          "n": 8,
+          "rejected": 1
+        },
+        "tai_mui_hong": {
+          "n": 2,
+          "rejected": 0
+        }
+      }
+    },
+    "with_scope_filter": {
+      "id_n": 174,
+      "ood_n": 14,
+      "ood_rejected": 8,
+      "id_correct": 161,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 4,
+          "rejected": 2
+        },
+        "rang_ham_mat": {
+          "n": 8,
+          "rejected": 6
+        },
+        "tai_mui_hong": {
+          "n": 2,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "sha256_before": "d5a4c17957b311d42cf91f655100a70307de1556a65c0cc0312e52766b447272",
+  "sha256_after": "e0d4e534f45f4c81564601f166e2c669ff19fa58e20db04760ca07e53063cf5a"
+}

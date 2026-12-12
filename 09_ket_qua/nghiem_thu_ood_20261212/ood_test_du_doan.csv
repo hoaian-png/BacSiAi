@@ -1,0 +1,15 @@
+label,category,source_row,score,rejected,prediction
+,chan_thuong,22085,1,False,Hypertension
+,chan_thuong,23646,2,False,Arthritis
+,rang_ham_mat,40569,2,False,peptic ulcer disease
+,rang_ham_mat,41072,2,False,peptic ulcer disease
+,rang_ham_mat,48437,2,False,diabetes
+,rang_ham_mat,54855,2,False,peptic ulcer disease
+,chan_thuong,56457,2,False,peptic ulcer disease
+,chan_thuong,63030,1,False,peptic ulcer disease
+,rang_ham_mat,64374,1,True,
+,rang_ham_mat,64405,1,False,Arthritis
+,rang_ham_mat,72799,1,False,peptic ulcer disease
+,rang_ham_mat,111859,2,False,urinary tract infection
+,tai_mui_hong,61030,1,False,peptic ulcer disease
+,tai_mui_hong,79492,1,False,urinary tract infection

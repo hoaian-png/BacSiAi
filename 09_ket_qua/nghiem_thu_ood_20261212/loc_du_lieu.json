@@ -1,0 +1,116 @@
+{
+  "scanned": {
+    "chatdoctor_scanned": 112165,
+    "prognosis_scanned": 10110,
+    "prognosis_target": 2886,
+    "dux_scanned": 5634,
+    "dux_target": 3174
+  },
+  "source_sha256": {
+    "02_du_lieu/01_goc/nhom_text/huggingface/chatdoctor/train-00000-of-00001-5e7cb295b9cff0bf.parquet": "8a7c2759464574b93a5a3ec1458760ebcd459d328d3b595f10ae29f05cb04f8c",
+    "02_du_lieu/01_goc/nhom_text/huggingface/prognosis/combined_disease_prediction_symptom.json": "972ce3b34169c246edab7ca38aa5952e764caa477aa29408a4fd73397666d31e",
+    "02_du_lieu/01_goc/nhom_text/huggingface/dux-tecblic/mapping.json": "d1ba75902cd2326139cf05a9fd4f85571c9f4ab2c8d4176f9838dbcf7f037028",
+    "02_du_lieu/01_goc/nhom_text/huggingface/dux-tecblic/symptom-disease-test-dataset.csv": "5d100f42be52c3749a6209f8b21630332f5e1af22e0ba271d906b69665dd9482",
+    "02_du_lieu/01_goc/nhom_text/huggingface/dux-tecblic/symptom-disease-train-dataset.csv": "d093e01c76d82d78cab8325adb72668f1565dfb55f3582ef1ff761694657839e"
+  },
+  "protected_sha256": {
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/val.csv": "0c900fa45d95ed574262fdc460f8e854043e99cb5fe9de215e9854a0a0e1db8e",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/test.csv": "0cb21228f2cb1340568a192ad470d322c22c3af360b2d026803273d64b7722f9",
+    "02_du_lieu/03_du_lieu_app/vimedical_external_test.csv": "ea03d0d435bb4d2f672a49fcc066630167003f170a4bfd05fa82ef94a3d2dcd1"
+  },
+  "before": {
+    "peptic ulcer disease": 53,
+    "Arthritis": 52,
+    "Pneumonia": 52,
+    "Hypertension": 52,
+    "Fungal infection": 51,
+    "Dengue": 51,
+    "Typhoid": 51,
+    "allergy": 48,
+    "Bronchial Asthma": 47,
+    "diabetes": 46,
+    "Acne": 43,
+    "gastroesophageal reflux disease": 43,
+    "Cervical spondylosis": 40,
+    "Varicose Veins": 40,
+    "Common Cold": 40,
+    "drug reaction": 39,
+    "Impetigo": 38,
+    "Chicken pox": 38,
+    "Psoriasis": 37,
+    "Malaria": 37,
+    "urinary tract infection": 35,
+    "Migraine": 33,
+    "Dimorphic Hemorrhoids": 29,
+    "Jaundice": 26
+  },
+  "after": {
+    "peptic ulcer disease": 66,
+    "Hypertension": 66,
+    "Typhoid": 57,
+    "Arthritis": 56,
+    "Acne": 56,
+    "Pneumonia": 56,
+    "urinary tract infection": 56,
+    "diabetes": 56,
+    "Fungal infection": 55,
+    "allergy": 55,
+    "Bronchial Asthma": 54,
+    "Dengue": 53,
+    "gastroesophageal reflux disease": 52,
+    "Common Cold": 45,
+    "Chicken pox": 44,
+    "Migraine": 44,
+    "Cervical spondylosis": 43,
+    "Impetigo": 41,
+    "Varicose Veins": 41,
+    "Malaria": 40,
+    "drug reaction": 39,
+    "Psoriasis": 39,
+    "Jaundice": 34,
+    "Dimorphic Hemorrhoids": 29
+  },
+  "added_per_source": {
+    "chatdoctor": 154,
+    "prognosis": 2
+  },
+  "added_per_label": {
+    "urinary tract infection": 21,
+    "Hypertension": 14,
+    "peptic ulcer disease": 13,
+    "Acne": 13,
+    "Migraine": 11,
+    "diabetes": 10,
+    "gastroesophageal reflux disease": 9,
+    "Jaundice": 8,
+    "allergy": 7,
+    "Bronchial Asthma": 7,
+    "Typhoid": 6,
+    "Chicken pox": 6,
+    "Common Cold": 5,
+    "Arthritis": 4,
+    "Pneumonia": 4,
+    "Fungal infection": 4,
+    "Cervical spondylosis": 3,
+    "Malaria": 3,
+    "Impetigo": 3,
+    "Dengue": 2,
+    "Psoriasis": 2,
+    "Varicose Veins": 1
+  },
+  "ood_by_split": {
+    "calibration": {
+      "rang_ham_mat": 18,
+      "chan_thuong": 7,
+      "tai_mui_hong": 4
+    },
+    "test": {
+      "rang_ham_mat": 8,
+      "chan_thuong": 4,
+      "tai_mui_hong": 2
+    }
+  },
+  "train_sha256": "b0176e30af88560e97bc082f752b476c543c0168b07e043bb477ed5e682bd529",
+  "sha256_before": "d25ef7b546ca6db75fef309c5aa9498d1e0a3c6e7e24b9337ff620ffae48d1e4",
+  "ood_ent_followup_added": 5
+}

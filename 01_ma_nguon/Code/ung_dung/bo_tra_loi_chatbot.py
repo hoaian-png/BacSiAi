@@ -20,6 +20,7 @@ import numpy as np
 import pandas as pd
 
 from ung_dung.cau_hinh import MODEL_DIR
+from ung_dung.ood_van_ban import scope_score
 from ung_dung.nlp_offline import (
     has_vietnamese_diacritics,
     semantic_match_tabular_features,
@@ -711,6 +712,13 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             uncertain_symptoms=uncertain_syms,
         )
 
+    threshold = bundle.get("ood_scope_threshold")
+    if threshold is not None and scope_score(positive_only) >= threshold:
+        return _rejected_result(
+            "out_of_scope_specialty", t0, flags=flags,
+            past_resolved_symptoms=past_resolved, uncertain_symptoms=uncertain_syms,
+        )
+
     ds_type = bundle["dataset_type"]
     model = bundle["model"]
     le = bundle["label_encoder"]
@@ -1334,6 +1342,12 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
             "- **Gợi ý:** Bạn có thể bổ sung thêm triệu chứng đi kèm khác hoặc chuyển sang bộ **`symptom2disease`** / **`symptom_to_diagnosis`** để phân tích văn bản tự nhiên.",
         ]
         return "\n".join(lines)
+
+    if reason == "out_of_scope_specialty":
+        return "\n".join(prefix_lines + [
+            "### Mô tả có dấu hiệu ngoài phạm vi của mô hình này",
+            "- Hệ thống chưa có lớp bệnh phù hợp để đưa ra dự đoán từ mô tả này.",
+        ])
 
     if reason == "out_of_scope_low_confidence":
         lines = prefix_lines + [
