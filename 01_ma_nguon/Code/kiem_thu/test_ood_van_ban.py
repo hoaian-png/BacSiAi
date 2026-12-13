@@ -6,6 +6,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from ung_dung.bo_tra_loi_chatbot import map_vietnamese_to_english, parse_symptom_clauses, predict_top_k
+from ung_dung.bo_nap_tai_nguyen import load_model_bundle
 from ung_dung.ood_van_ban import scope_score
 
 
@@ -91,3 +92,31 @@ def test_specialty_scope_refuses_without_prediction(text):
 
 def test_scope_does_not_confuse_accented_prepositions():
     assert scope_score("Tôi cho rằng đau tại cổ sau khi ngủ") < 2
+
+
+@pytest.fixture(scope="module")
+def official_text_svc():
+    return load_model_bundle("symptom2disease", "linear_svc")
+
+
+@pytest.mark.parametrize(("query", "expected"), [
+    ("Hôm nay tôi rát họng, nghẹt mũi, hắt hơi và người mệt rũ.", "Common Cold"),
+    ("Cứ dọn phòng nhiều bụi là tôi ngứa mắt, ngứa mũi và hắt hơi.", "allergy"),
+    ("Da giữa các ngón chân bị ngứa, nứt và bong da.", "Fungal infection"),
+    ("Hai đầu gối có mảng vảy trắng dày, móng tay có vết rỗ.", "Psoriasis"),
+])
+def test_distinctive_symptoms_keep_their_context(official_text_svc, query, expected):
+    result = predict_top_k(official_text_svc, query)
+    assert result["status"] == "ok"
+    assert result["predictions"][0]["disease"] == expected
+
+
+def test_translation_preserves_context_without_inventing_symptoms():
+    _, matches = map_vietnamese_to_english(
+        "Tôi hắt hơi, chảy nước mắt, đau phía sau mắt và chán ăn."
+    )
+    terms = " ".join(match.split("→")[1] for match in matches)
+    assert "sneezing" in terms and "continuous sneezing" not in terms
+    assert "watery eyes" in terms and "itchy eyes" not in terms
+    assert "pain behind the eyes" in terms
+    assert "loss of appetite" in terms and "fatigued" not in terms

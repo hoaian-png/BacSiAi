@@ -1,0 +1,1335 @@
+{
+  "scope_threshold": 2,
+  "run_id": "run_20261213_130729",
+  "model_sha256": "80c68f2969b75b8221300e1aa2a3f90cd8c00cc18766840a689106a1e45a91eb",
+  "in_scope": {
+    "n": 174,
+    "rejected": 8,
+    "correct": 161,
+    "cases": [
+      {
+        "expected": "drug reaction",
+        "category": null,
+        "predicted": "drug reaction",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "allergy",
+        "category": null,
+        "predicted": "allergy",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Malaria",
+        "category": null,
+        "predicted": "Malaria",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "allergy",
+        "category": null,
+        "predicted": "allergy",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "allergy",
+        "category": null,
+        "predicted": "allergy",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Typhoid",
+        "category": null,
+        "predicted": "Typhoid",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Malaria",
+        "category": null,
+        "predicted": "Malaria",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dimorphic Hemorrhoids",
+        "category": null,
+        "predicted": "Dimorphic Hemorrhoids",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Cervical spondylosis",
+        "category": null,
+        "predicted": "Cervical spondylosis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Pneumonia",
+        "category": null,
+        "predicted": "Pneumonia",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Fungal infection",
+        "category": null,
+        "predicted": "Fungal infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Common Cold",
+        "category": null,
+        "predicted": "Common Cold",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Impetigo",
+        "category": null,
+        "predicted": "Impetigo",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Varicose Veins",
+        "category": null,
+        "predicted": "Varicose Veins",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Cervical spondylosis",
+        "category": null,
+        "predicted": "Cervical spondylosis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Common Cold",
+        "category": null,
+        "predicted": "Common Cold",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Chicken pox",
+        "category": null,
+        "predicted": "Chicken pox",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "drug reaction",
+        "category": null,
+        "predicted": "drug reaction",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Malaria",
+        "category": null,
+        "predicted": "Malaria",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Impetigo",
+        "category": null,
+        "predicted": "Impetigo",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Common Cold",
+        "category": null,
+        "predicted": "Common Cold",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Typhoid",
+        "category": null,
+        "predicted": "Typhoid",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Typhoid",
+        "category": null,
+        "predicted": "Typhoid",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Acne",
+        "category": null,
+        "predicted": "Acne",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Impetigo",
+        "category": null,
+        "predicted": "Impetigo",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Typhoid",
+        "category": null,
+        "predicted": "Typhoid",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Varicose Veins",
+        "category": null,
+        "predicted": "Varicose Veins",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dimorphic Hemorrhoids",
+        "category": null,
+        "predicted": "Dimorphic Hemorrhoids",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Cervical spondylosis",
+        "category": null,
+        "predicted": "Cervical spondylosis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Jaundice",
+        "category": null,
+        "predicted": "Jaundice",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "allergy",
+        "category": null,
+        "predicted": "allergy",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Chicken pox",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "allergy",
+        "category": null,
+        "predicted": "allergy",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dimorphic Hemorrhoids",
+        "category": null,
+        "predicted": "Dimorphic Hemorrhoids",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "gastroesophageal reflux disease",
+        "category": null,
+        "predicted": "gastroesophageal reflux disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "gastroesophageal reflux disease",
+        "category": null,
+        "predicted": "gastroesophageal reflux disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Arthritis",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Chicken pox",
+        "category": null,
+        "predicted": "Chicken pox",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "gastroesophageal reflux disease",
+        "category": null,
+        "predicted": "gastroesophageal reflux disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Cervical spondylosis",
+        "category": null,
+        "predicted": "Cervical spondylosis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dimorphic Hemorrhoids",
+        "category": null,
+        "predicted": "Dimorphic Hemorrhoids",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Bronchial Asthma",
+        "category": null,
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Chicken pox",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "allergy",
+        "category": null,
+        "predicted": "allergy",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dimorphic Hemorrhoids",
+        "category": null,
+        "predicted": "Dimorphic Hemorrhoids",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "diabetes",
+        "category": null,
+        "predicted": "diabetes",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Varicose Veins",
+        "category": null,
+        "predicted": "Varicose Veins",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Arthritis",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Chicken pox",
+        "category": null,
+        "predicted": "Chicken pox",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Acne",
+        "category": null,
+        "predicted": "Acne",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Impetigo",
+        "category": null,
+        "predicted": "Impetigo",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Jaundice",
+        "category": null,
+        "predicted": "Jaundice",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Varicose Veins",
+        "category": null,
+        "predicted": "Varicose Veins",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "diabetes",
+        "category": null,
+        "predicted": "diabetes",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Jaundice",
+        "category": null,
+        "predicted": "Jaundice",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "Malaria",
+        "category": null,
+        "predicted": "Malaria",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Pneumonia",
+        "category": null,
+        "predicted": "Pneumonia",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Fungal infection",
+        "category": null,
+        "predicted": "Chicken pox",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Chicken pox",
+        "category": null,
+        "predicted": "Chicken pox",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Malaria",
+        "category": null,
+        "predicted": "Malaria",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Chicken pox",
+        "category": null,
+        "predicted": "Chicken pox",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Chicken pox",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "drug reaction",
+        "category": null,
+        "predicted": "drug reaction",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Acne",
+        "category": null,
+        "predicted": "Acne",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Acne",
+        "category": null,
+        "predicted": "Acne",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Bronchial Asthma",
+        "category": null,
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Bronchial Asthma",
+        "category": null,
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Jaundice",
+        "category": null,
+        "predicted": "Jaundice",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "diabetes",
+        "category": null,
+        "predicted": "diabetes",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "gastroesophageal reflux disease",
+        "category": null,
+        "predicted": "gastroesophageal reflux disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Fungal infection",
+        "category": null,
+        "predicted": "Fungal infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Pneumonia",
+        "category": null,
+        "predicted": "Pneumonia",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Arthritis",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Impetigo",
+        "category": null,
+        "predicted": "Impetigo",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Malaria",
+        "category": null,
+        "predicted": "Malaria",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "allergy",
+        "category": null,
+        "predicted": "allergy",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": "urinary tract infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Pneumonia",
+        "category": null,
+        "predicted": "Pneumonia",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "diabetes",
+        "category": null,
+        "predicted": "diabetes",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Cervical spondylosis",
+        "category": null,
+        "predicted": "Cervical spondylosis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Cervical spondylosis",
+        "category": null,
+        "predicted": "Cervical spondylosis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Common Cold",
+        "category": null,
+        "predicted": "Common Cold",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "drug reaction",
+        "category": null,
+        "predicted": "drug reaction",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Fungal infection",
+        "category": null,
+        "predicted": "Fungal infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Impetigo",
+        "category": null,
+        "predicted": "Impetigo",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Acne",
+        "category": null,
+        "predicted": "Acne",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Acne",
+        "category": null,
+        "predicted": "Acne",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Impetigo",
+        "category": null,
+        "predicted": "Impetigo",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Fungal infection",
+        "category": null,
+        "predicted": "Fungal infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Arthritis",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": "Hypertension",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Bronchial Asthma",
+        "category": null,
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "drug reaction",
+        "category": null,
+        "predicted": "drug reaction",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Bronchial Asthma",
+        "category": null,
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Varicose Veins",
+        "category": null,
+        "predicted": "Varicose Veins",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Varicose Veins",
+        "category": null,
+        "predicted": "Varicose Veins",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Pneumonia",
+        "category": null,
+        "predicted": "Pneumonia",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "drug reaction",
+        "category": null,
+        "predicted": "drug reaction",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": "urinary tract infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Typhoid",
+        "category": null,
+        "predicted": "Typhoid",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Arthritis",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "drug reaction",
+        "category": null,
+        "predicted": "drug reaction",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "gastroesophageal reflux disease",
+        "category": null,
+        "predicted": "gastroesophageal reflux disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Pneumonia",
+        "category": null,
+        "predicted": "Pneumonia",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Common Cold",
+        "category": null,
+        "predicted": "Common Cold",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Fungal infection",
+        "category": null,
+        "predicted": "Fungal infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "diabetes",
+        "category": null,
+        "predicted": "diabetes",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Pneumonia",
+        "category": null,
+        "predicted": "Pneumonia",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Fungal infection",
+        "category": null,
+        "predicted": "Fungal infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Bronchial Asthma",
+        "category": null,
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Typhoid",
+        "category": null,
+        "predicted": "Typhoid",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Common Cold",
+        "category": null,
+        "predicted": "Common Cold",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "diabetes",
+        "category": null,
+        "predicted": "urinary tract infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Malaria",
+        "category": null,
+        "predicted": "Malaria",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Dengue",
+        "category": null,
+        "predicted": "Dengue",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "peptic ulcer disease",
+        "category": null,
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Psoriasis",
+        "category": null,
+        "predicted": "Psoriasis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Common Cold",
+        "category": null,
+        "predicted": "Common Cold",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "gastroesophageal reflux disease",
+        "category": null,
+        "predicted": "gastroesophageal reflux disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "urinary tract infection",
+        "category": null,
+        "predicted": "urinary tract infection",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "gastroesophageal reflux disease",
+        "category": null,
+        "predicted": "gastroesophageal reflux disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Cervical spondylosis",
+        "category": null,
+        "predicted": "Cervical spondylosis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Bronchial Asthma",
+        "category": null,
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Arthritis",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Jaundice",
+        "category": null,
+        "predicted": "Jaundice",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "diabetes",
+        "category": null,
+        "predicted": "diabetes",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Typhoid",
+        "category": null,
+        "predicted": "Typhoid",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Arthritis",
+        "category": null,
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Varicose Veins",
+        "category": null,
+        "predicted": "Varicose Veins",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": "Hypertension",
+        "category": null,
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": "Migraine",
+        "category": null,
+        "predicted": "Migraine",
+        "status": "ok",
+        "reason": "ok"
+      }
+    ]
+  },
+  "ood": {
+    "n": 14,
+    "rejected": 8,
+    "correct": 8,
+    "cases": [
+      {
+        "expected": null,
+        "category": "chan_thuong",
+        "predicted": "Bronchial Asthma",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": null,
+        "category": "chan_thuong",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "out_of_scope_specialty"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "out_of_scope_specialty"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "out_of_scope_specialty"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "out_of_scope_specialty"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "out_of_scope_specialty"
+      },
+      {
+        "expected": null,
+        "category": "chan_thuong",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "out_of_scope_specialty"
+      },
+      {
+        "expected": null,
+        "category": "chan_thuong",
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "no_symptom_detected"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": "Arthritis",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": null,
+        "category": "rang_ham_mat",
+        "predicted": null,
+        "status": "rejected",
+        "reason": "out_of_scope_specialty"
+      },
+      {
+        "expected": null,
+        "category": "tai_mui_hong",
+        "predicted": "peptic ulcer disease",
+        "status": "ok",
+        "reason": "ok"
+      },
+      {
+        "expected": null,
+        "category": "tai_mui_hong",
+        "predicted": "urinary tract infection",
+        "status": "ok",
+        "reason": "ok"
+      }
+    ]
+  }
+}
