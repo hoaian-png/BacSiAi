@@ -1,0 +1,177 @@
+{
+  "run": "run_20261213_130729",
+  "protected_sha256": {
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/val.csv": "0c900fa45d95ed574262fdc460f8e854043e99cb5fe9de215e9854a0a0e1db8e",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/test.csv": "0cb21228f2cb1340568a192ad470d322c22c3af360b2d026803273d64b7722f9",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom_to_diagnosis/val.csv": "1d40aa42ac752d75c79f2226ad7bde6321a8e05b01dfbb600285e7f7fd8c8935",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom_to_diagnosis/test.csv": "8ceb4f3a7e0a2a0810af539ede162995e386985b94a62e39d74eb8eeec7da652",
+    "02_du_lieu/03_du_lieu_app/vimedical_external_test.csv": "ea03d0d435bb4d2f672a49fcc066630167003f170a4bfd05fa82ef94a3d2dcd1",
+    "02_du_lieu/02_da_xu_ly/nhom_tabular/disease_symptom_extensive/val.csv": "6d815df010ee21f5743976b3f261f7552ef65268c0a7b8bcd9541da4e0bcae35",
+    "02_du_lieu/02_da_xu_ly/nhom_tabular/disease_symptom_extensive/test.csv": "d0a78af05facfeb24db0edb88c5b435f8cb0bc106c3faf0d0d15ca6051a7cea8"
+  },
+  "review": {
+    "val": {
+      "n": 164,
+      "errors": 5,
+      "pairs": [
+        {
+          "left": "common cold",
+          "right": "allergy",
+          "left_support": 7,
+          "right_support": 7,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "bronchial asthma",
+          "right": "allergy",
+          "left_support": 8,
+          "right_support": 7,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "fungal infection",
+          "right": "psoriasis",
+          "left_support": 7,
+          "right_support": 8,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "impetigo",
+          "right": "psoriasis",
+          "left_support": 7,
+          "right_support": 8,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "malaria",
+          "right": "dengue",
+          "left_support": 5,
+          "right_support": 8,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "typhoid",
+          "right": "peptic ulcer disease",
+          "left_support": 7,
+          "right_support": 7,
+          "left_to_right": 0,
+          "right_to_left": 0
+        }
+      ],
+      "confusions": [
+        {
+          "actual": "allergy",
+          "predicted": "gastroesophageal reflux disease",
+          "count": 1
+        },
+        {
+          "actual": "dengue",
+          "predicted": "typhoid",
+          "count": 1
+        },
+        {
+          "actual": "chicken pox",
+          "predicted": "dengue",
+          "count": 1
+        },
+        {
+          "actual": "diabetes",
+          "predicted": "urinary tract infection",
+          "count": 1
+        },
+        {
+          "actual": "typhoid",
+          "predicted": "chicken pox",
+          "count": 1
+        }
+      ]
+    },
+    "test": {
+      "n": 174,
+      "errors": 5,
+      "pairs": [
+        {
+          "left": "common cold",
+          "right": "allergy",
+          "left_support": 7,
+          "right_support": 7,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "bronchial asthma",
+          "right": "allergy",
+          "left_support": 7,
+          "right_support": 7,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "fungal infection",
+          "right": "psoriasis",
+          "left_support": 7,
+          "right_support": 8,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "impetigo",
+          "right": "psoriasis",
+          "left_support": 7,
+          "right_support": 8,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "malaria",
+          "right": "dengue",
+          "left_support": 7,
+          "right_support": 8,
+          "left_to_right": 0,
+          "right_to_left": 0
+        },
+        {
+          "left": "typhoid",
+          "right": "peptic ulcer disease",
+          "left_support": 7,
+          "right_support": 8,
+          "left_to_right": 0,
+          "right_to_left": 0
+        }
+      ],
+      "confusions": [
+        {
+          "actual": "dengue",
+          "predicted": "chicken pox",
+          "count": 1
+        },
+        {
+          "actual": "fungal infection",
+          "predicted": "chicken pox",
+          "count": 1
+        },
+        {
+          "actual": "chicken pox",
+          "predicted": "dengue",
+          "count": 1
+        },
+        {
+          "actual": "migraine",
+          "predicted": "arthritis",
+          "count": 1
+        },
+        {
+          "actual": "diabetes",
+          "predicted": "urinary tract infection",
+          "count": 1
+        }
+      ]
+    }
+  },
+  "retrained": false
+}

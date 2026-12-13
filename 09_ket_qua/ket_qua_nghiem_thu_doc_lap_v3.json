@@ -13,11 +13,11 @@
   "label_type": "nhãn QA kỹ thuật nội bộ (chưa thẩm định lâm sàng)",
   "extraction_prf": {
     "tp": 11,
-    "fp": 1,
+    "fp": 0,
     "fn": 0,
-    "precision": 0.9167,
+    "precision": 1.0,
     "recall": 1.0,
-    "f1": 0.9565
+    "f1": 1.0
   },
   "status_accuracy": 1.0,
   "flag_accuracy": 1.0,

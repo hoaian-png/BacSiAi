@@ -37,7 +37,7 @@ def tabular_nb():
 def test_csv_binary_zero_train_feature_only_is_rejected(tabular_nb) -> None:
     feat_cols = tabular_nb["feature_cols"]
     row = {c: 0 for c in feat_cols}
-    row["hoarse voice"] = 1
+    row[tabular_nb["zero_train_feature_cols"][0]] = 1
     df_in = pd.DataFrame([row])
     out = predict_batch_dataframe(tabular_nb, df_in, allow_partial_rejection=True)
     assert out.loc[0, "status"] == "rejected"
@@ -47,12 +47,12 @@ def test_csv_binary_zero_train_feature_only_is_rejected(tabular_nb) -> None:
 
 def test_mixed_supported_and_unsupported_excludes_from_vector(tabular_nb) -> None:
     res_only_cough = predict_top_k(tabular_nb, "Tôi bị ho.")
-    res_cough_and_hoarse = predict_top_k(tabular_nb, "Tôi bị ho và khàn tiếng.")
+    res_with_unsupported = predict_top_k(tabular_nb, "Tôi bị ho và sưng khớp.")
     assert res_only_cough["status"] == "ok"
-    assert res_cough_and_hoarse["status"] == "ok"
-    assert "hoarse voice" in res_cough_and_hoarse["unsupported_features"]
-    assert "hoarse voice" not in res_cough_and_hoarse["matched_tabular_features"]
-    assert res_cough_and_hoarse["predictions"] == res_only_cough["predictions"]
+    assert res_with_unsupported["status"] == "ok"
+    assert "joint swelling" in res_with_unsupported["unsupported_features"]
+    assert "joint swelling" not in res_with_unsupported["matched_tabular_features"]
+    assert res_with_unsupported["predictions"] == res_only_cough["predictions"]
 
 
 def test_missing_or_mismatched_scope_metadata_raises(tabular_nb) -> None:

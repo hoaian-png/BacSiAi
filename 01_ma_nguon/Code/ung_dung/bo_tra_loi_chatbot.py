@@ -236,13 +236,16 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         r"(?<!\w)(?:chua ro|khong ro|chua chac(?: chan)?|khong chac(?: chan)?|chua biet|khong biet|chua de y|khong de y|chua nho|khong nho|not sure|unsure|uncertain)(?!\w)"
     )
     neg_cue = re.compile(
-        r"(?<!\w)(?:khong(?: con| bi)?(?!\s+(?:dut|ngot|ha|giam|do|muon an)\b)|ko|chu chua|chua\s+(?:bi|co|thay|tung|oi|non|sot|ho|dau|chong\s+mat|tieu|tieu\s+chay)|chang|ngung)(?!\w)"
+        r"(?<!\w)(?:khong(?: con| bi)?(?!\s+(?:dut|ngot|ngung|ha|giam|do|muon an)\b)"
+        r"|ko|chu chua|chua\s+(?:bi|co|thay|tung|oi|non|sot|ho|dau|chong\s+mat|tieu|tieu\s+chay)"
+        r"|chang|(?<!khong )ngung)(?!\w)"
     )
     ongoing_cue = re.compile(
-        r"(?<!\w)(?:van con|van|lien tuc|chua het|chua khoi|den gio|den nay|tro lai|tai phat)(?!\w)"
+        r"(?<!\w)(?:van con|van|lien tuc|chua het|chua khoi|den gio|den nay|tro lai|tai phat"
+        r"|khong (?:dut|ngot|ngung|ha|giam|do))(?!\w)"
     )
     resolved_cue = re.compile(
-        r"(?<!\w)(?:da het|het ca|het roi|resolved|may hom truoc|hom qua|toi qua|truoc day|truoc co|truoc kia"
+        r"(?<!\w)(?:da het|het ca|het roi|khoi roi|resolved|tuan truoc|thang truoc|may hom truoc|hom qua|toi qua|truoc day|truoc co|truoc kia"
         r"|het(?!\s+(?:suc|co|muc|cho\s+noi)))(?!\w)"
     )
     question_clause_cue = re.compile(

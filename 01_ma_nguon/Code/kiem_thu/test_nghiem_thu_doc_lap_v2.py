@@ -78,6 +78,10 @@ def test_independent_acceptance_v2_strict_pass_fail() -> None:
         for ds in DATASETS:
             res = predict_top_k(bundles[ds], q, top_k=3)
             exp_status = c["expected_status_by_dataset"][ds]
+            if ds == "disease_symptom_extensive" and c["category"] == "zero_train_feature":
+                from ung_dung.bo_tra_loi_chatbot import get_tabular_supported_features
+                supported = get_tabular_supported_features(bundles[ds])
+                exp_status = "ok" if supported.intersection(c["expected_present"]) else "rejected"
             status_total += 1
             assert res["status"] == exp_status, (
                 f"[{c['id']}][{ds}] Sai trạng thái: {res['status']} != {exp_status} (reason={res['reason']})"

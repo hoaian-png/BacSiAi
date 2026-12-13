@@ -8,11 +8,11 @@
   "label_type": "nhãn QA kỹ thuật nội bộ (chưa thẩm định lâm sàng)",
   "extraction_prf": {
     "tp": 14,
-    "fp": 3,
+    "fp": 2,
     "fn": 0,
-    "precision": 0.8235,
+    "precision": 0.875,
     "recall": 1.0,
-    "f1": 0.9032
+    "f1": 0.9333
   },
   "status_accuracy": 1.0,
   "flag_accuracy": 1.0,
@@ -28,8 +28,8 @@
       "id": "V2-01",
       "extracted": [
         "lower abdominal pain pelvic pain",
-        "frequent urination",
-        "frequent urination burning sensation when urinating"
+        "frequent urination burning sensation when urinating",
+        "frequent urination"
       ],
       "datasets": {
         "symptom2disease": {
@@ -38,15 +38,15 @@
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 55.4
+              "confidence": 64.8
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 10.68
+              "confidence": 21.91
             },
             {
-              "disease": "Typhoid",
-              "confidence": 9.31
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 3.31
             }
           ]
         },
@@ -56,15 +56,15 @@
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 31.12
+              "confidence": 57.15
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 24.33
+              "confidence": 20.15
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 14.21
+              "confidence": 10.56
             }
           ]
         },
@@ -73,16 +73,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "vulvodynia",
-              "confidence": 48.92
-            },
-            {
-              "disease": "cystitis",
-              "confidence": 45.52
+              "disease": "endometriosis",
+              "confidence": 39.09
             },
             {
               "disease": "spontaneous abortion",
-              "confidence": 3.65
+              "confidence": 29.89
+            },
+            {
+              "disease": "cystitis",
+              "confidence": 16.14
             }
           ]
         }
@@ -91,8 +91,8 @@
     {
       "id": "V2-02",
       "extracted": [
-        "nausea",
-        "abdominal pain"
+        "abdominal pain",
+        "nausea"
       ],
       "datasets": {
         "symptom2disease": {
@@ -100,16 +100,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "Typhoid",
-              "confidence": 56.32
+              "disease": "peptic ulcer disease",
+              "confidence": 57.68
             },
             {
               "disease": "Jaundice",
-              "confidence": 7.11
+              "confidence": 16.4
             },
             {
-              "disease": "drug reaction",
-              "confidence": 6.61
+              "disease": "Typhoid",
+              "confidence": 8.87
             }
           ]
         },
@@ -118,16 +118,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "typhoid",
-              "confidence": 17.74
+              "disease": "peptic ulcer disease",
+              "confidence": 60.48
             },
             {
               "disease": "jaundice",
-              "confidence": 17.49
+              "confidence": 20.8
             },
             {
-              "disease": "peptic ulcer disease",
-              "confidence": 12.4
+              "disease": "typhoid",
+              "confidence": 4.25
             }
           ]
         },
@@ -136,16 +136,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "hypoglycemia",
-              "confidence": 12.06
+              "disease": "pituitary adenoma",
+              "confidence": 12.47
             },
             {
-              "disease": "concussion",
-              "confidence": 6.96
+              "disease": "tietze syndrome",
+              "confidence": 4.07
             },
             {
-              "disease": "liver disease",
-              "confidence": 5.43
+              "disease": "kidney failure",
+              "confidence": 4.06
             }
           ]
         }
@@ -154,8 +154,8 @@
     {
       "id": "V2-03",
       "extracted": [
-        "sore throat throat irritation",
-        "dry cough"
+        "dry cough",
+        "sore throat throat irritation"
       ],
       "datasets": {
         "symptom2disease": {
@@ -164,15 +164,15 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 55.07
+              "confidence": 35.65
+            },
+            {
+              "disease": "Common Cold",
+              "confidence": 20.9
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 19.98
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 15.06
+              "confidence": 18.62
             }
           ]
         },
@@ -182,15 +182,15 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 75.65
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 6.55
+              "confidence": 54.65
             },
             {
               "disease": "common cold",
-              "confidence": 6.43
+              "confidence": 14.37
+            },
+            {
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 9.72
             }
           ]
         },
@@ -199,16 +199,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "esophagitis",
-              "confidence": 26.52
+              "disease": "salivary gland disorder",
+              "confidence": 23.58
             },
             {
-              "disease": "seasonal allergies (hay fever)",
-              "confidence": 12.57
+              "disease": "allergy to animals",
+              "confidence": 14.24
             },
             {
-              "disease": "nose disorder",
-              "confidence": 10.62
+              "disease": "oral mucosal lesion",
+              "confidence": 10.9
             }
           ]
         }
@@ -217,8 +217,8 @@
     {
       "id": "V2-04",
       "extracted": [
-        "skin rash",
-        "itching of skin"
+        "itching of skin",
+        "skin rash"
       ],
       "datasets": {
         "symptom2disease": {
@@ -227,15 +227,15 @@
           "top3": [
             {
               "disease": "Fungal infection",
-              "confidence": 31.93
+              "confidence": 44.46
             },
             {
               "disease": "Psoriasis",
-              "confidence": 25.72
+              "confidence": 26.18
             },
             {
-              "disease": "Chicken pox",
-              "confidence": 14.34
+              "disease": "Acne",
+              "confidence": 10.81
             }
           ]
         },
@@ -245,15 +245,15 @@
           "top3": [
             {
               "disease": "fungal infection",
-              "confidence": 32.38
-            },
-            {
-              "disease": "varicose veins",
-              "confidence": 17.22
+              "confidence": 48.1
             },
             {
               "disease": "psoriasis",
-              "confidence": 13.59
+              "confidence": 32.55
+            },
+            {
+              "disease": "jaundice",
+              "confidence": 3.88
             }
           ]
         },
@@ -262,16 +262,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "psoriasis",
-              "confidence": 28.61
+              "disease": "pityriasis rosea",
+              "confidence": 11.1
             },
             {
-              "disease": "eczema",
-              "confidence": 22.94
+              "disease": "seborrheic keratosis",
+              "confidence": 6.66
             },
             {
-              "disease": "fungal infection of the hair",
-              "confidence": 19.29
+              "disease": "allergy",
+              "confidence": 6.62
             }
           ]
         }
@@ -289,15 +289,15 @@
           "top3": [
             {
               "disease": "Hypertension",
-              "confidence": 53.81
-            },
-            {
-              "disease": "drug reaction",
-              "confidence": 11.51
+              "confidence": 71.25
             },
             {
               "disease": "Cervical spondylosis",
-              "confidence": 7.82
+              "confidence": 7.87
+            },
+            {
+              "disease": "Dengue",
+              "confidence": 2.94
             }
           ]
         },
@@ -307,15 +307,15 @@
           "top3": [
             {
               "disease": "hypertension",
-              "confidence": 55.49
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 10.88
+              "confidence": 57.0
             },
             {
               "disease": "cervical spondylosis",
-              "confidence": 6.58
+              "confidence": 7.84
+            },
+            {
+              "disease": "arthritis",
+              "confidence": 5.28
             }
           ]
         },
@@ -324,16 +324,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "hypoglycemia",
-              "confidence": 14.75
+              "disease": "somatization disorder",
+              "confidence": 6.55
             },
             {
-              "disease": "gastrointestinal hemorrhage",
-              "confidence": 13.63
+              "disease": "hydatidiform mole",
+              "confidence": 6.42
             },
             {
-              "disease": "peripheral nerve disorder",
-              "confidence": 12.22
+              "disease": "anemia of chronic disease",
+              "confidence": 4.56
             }
           ]
         }
@@ -363,8 +363,8 @@
     {
       "id": "V2-07",
       "extracted": [
-        "weakness focal weakness",
-        "focal weakness facial drooping"
+        "focal weakness facial drooping",
+        "weakness focal weakness"
       ],
       "datasets": {
         "symptom2disease": {
@@ -373,15 +373,15 @@
           "top3": [
             {
               "disease": "Cervical spondylosis",
-              "confidence": 43.67
-            },
-            {
-              "disease": "peptic ulcer disease",
-              "confidence": 11.51
+              "confidence": 54.0
             },
             {
               "disease": "Arthritis",
-              "confidence": 8.78
+              "confidence": 19.67
+            },
+            {
+              "disease": "peptic ulcer disease",
+              "confidence": 4.09
             }
           ]
         },
@@ -391,15 +391,15 @@
           "top3": [
             {
               "disease": "cervical spondylosis",
-              "confidence": 43.67
+              "confidence": 44.24
             },
             {
-              "disease": "drug reaction",
-              "confidence": 7.43
+              "disease": "arthritis",
+              "confidence": 10.33
             },
             {
-              "disease": "peptic ulcer disease",
-              "confidence": 7.02
+              "disease": "diabetes",
+              "confidence": 5.75
             }
           ]
         },
@@ -408,16 +408,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "pneumonia",
-              "confidence": 22.57
+              "disease": "bell palsy",
+              "confidence": 34.43
             },
             {
-              "disease": "hypoglycemia",
-              "confidence": 12.96
+              "disease": "brain cancer",
+              "confidence": 27.68
             },
             {
-              "disease": "liver disease",
-              "confidence": 11.85
+              "disease": "transient ischemic attack",
+              "confidence": 13.68
             }
           ]
         }
@@ -434,16 +434,16 @@
           "reason": "ok",
           "top3": [
             {
+              "disease": "peptic ulcer disease",
+              "confidence": 11.16
+            },
+            {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 26.51
+              "confidence": 11.09
             },
             {
               "disease": "drug reaction",
-              "confidence": 18.95
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 6.89
+              "confidence": 9.56
             }
           ]
         },
@@ -453,30 +453,43 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 19.17
+              "confidence": 22.46
             },
             {
-              "disease": "drug reaction",
-              "confidence": 16.51
+              "disease": "arthritis",
+              "confidence": 9.04
             },
             {
-              "disease": "diabetes",
-              "confidence": 7.76
+              "disease": "peptic ulcer disease",
+              "confidence": 5.8
             }
           ]
         },
         "disease_symptom_extensive": {
-          "status": "rejected",
-          "reason": "unsupported_zero_train_features",
-          "top3": []
+          "status": "ok",
+          "reason": "ok",
+          "top3": [
+            {
+              "disease": "essential tremor",
+              "confidence": 22.87
+            },
+            {
+              "disease": "lymphoma",
+              "confidence": 12.42
+            },
+            {
+              "disease": "sensorineural hearing loss",
+              "confidence": 8.26
+            }
+          ]
         }
       }
     },
     {
       "id": "V2-09",
       "extracted": [
-        "heartburn burning chest pain",
-        "heartburn acid reflux sour taste"
+        "heartburn acid reflux sour taste",
+        "heartburn burning chest pain"
       ],
       "datasets": {
         "symptom2disease": {
@@ -485,15 +498,15 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 73.35
-            },
-            {
-              "disease": "peptic ulcer disease",
-              "confidence": 7.67
+              "confidence": 70.1
             },
             {
               "disease": "Migraine",
-              "confidence": 6.71
+              "confidence": 15.11
+            },
+            {
+              "disease": "Hypertension",
+              "confidence": 4.18
             }
           ]
         },
@@ -503,15 +516,15 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 72.6
+              "confidence": 77.44
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 18.35
+              "confidence": 6.59
             },
             {
               "disease": "migraine",
-              "confidence": 2.16
+              "confidence": 6.08
             }
           ]
         },
@@ -520,16 +533,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "liver disease",
-              "confidence": 20.62
+              "disease": "coronary atherosclerosis",
+              "confidence": 28.32
             },
             {
-              "disease": "esophagitis",
-              "confidence": 14.86
+              "disease": "iron deficiency anemia",
+              "confidence": 16.92
             },
             {
-              "disease": "dental caries",
-              "confidence": 2.81
+              "disease": "hemorrhoids",
+              "confidence": 8.98
             }
           ]
         }

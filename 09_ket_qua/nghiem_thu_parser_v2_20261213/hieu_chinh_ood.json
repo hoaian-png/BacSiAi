@@ -1,0 +1,116 @@
+{
+  "run": "run_20261213_130729",
+  "model_path": "03_mo_hinh/symptom2disease/linear_svc.joblib",
+  "threshold": 2,
+  "calibration": {
+    "1": {
+      "id_n": 164,
+      "ood_n": 29,
+      "ood_rejected": 25,
+      "id_correct": 150,
+      "extra_id_reject": 1,
+      "by_category": {
+        "chan_thuong": {
+          "n": 7,
+          "rejected": 5
+        },
+        "rang_ham_mat": {
+          "n": 18,
+          "rejected": 16
+        },
+        "tai_mui_hong": {
+          "n": 4,
+          "rejected": 4
+        }
+      }
+    },
+    "2": {
+      "id_n": 164,
+      "ood_n": 29,
+      "ood_rejected": 18,
+      "id_correct": 151,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 7,
+          "rejected": 3
+        },
+        "rang_ham_mat": {
+          "n": 18,
+          "rejected": 12
+        },
+        "tai_mui_hong": {
+          "n": 4,
+          "rejected": 3
+        }
+      }
+    },
+    "3": {
+      "id_n": 164,
+      "ood_n": 29,
+      "ood_rejected": 4,
+      "id_correct": 151,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 7,
+          "rejected": 2
+        },
+        "rang_ham_mat": {
+          "n": 18,
+          "rejected": 2
+        },
+        "tai_mui_hong": {
+          "n": 4,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "test": {
+    "without_scope_filter": {
+      "id_n": 174,
+      "ood_n": 14,
+      "ood_rejected": 1,
+      "id_correct": 161,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 4,
+          "rejected": 0
+        },
+        "rang_ham_mat": {
+          "n": 8,
+          "rejected": 1
+        },
+        "tai_mui_hong": {
+          "n": 2,
+          "rejected": 0
+        }
+      }
+    },
+    "with_scope_filter": {
+      "id_n": 174,
+      "ood_n": 14,
+      "ood_rejected": 8,
+      "id_correct": 161,
+      "extra_id_reject": 0,
+      "by_category": {
+        "chan_thuong": {
+          "n": 4,
+          "rejected": 2
+        },
+        "rang_ham_mat": {
+          "n": 8,
+          "rejected": 6
+        },
+        "tai_mui_hong": {
+          "n": 2,
+          "rejected": 0
+        }
+      }
+    }
+  },
+  "sha256_before": "80c68f2969b75b8221300e1aa2a3f90cd8c00cc18766840a689106a1e45a91eb",
+  "sha256_after": "80c68f2969b75b8221300e1aa2a3f90cd8c00cc18766840a689106a1e45a91eb"
+}

@@ -96,9 +96,9 @@ def test_negation_khong_chi_affirmative_preserved(tabular_lr) -> None:
 
 
 def test_zero_in_train_tabular_feature_warns_user(tabular_lr) -> None:
-    # 'hoarse voice' thuộc 193 cột luôn = 0 trong train của Top 50 bệnh
-    res = predict_top_k(tabular_lr, "Tôi bị khàn tiếng")
-    assert res["unsupported_features"] == ["hoarse voice"]
+    # Kiểm tra đặc trưng có 0 mẫu dương trong nhánh bảng hiện hành.
+    res = predict_top_k(tabular_lr, "Tôi bị sưng khớp")
+    assert res["unsupported_features"] == ["joint swelling"]
     reply = format_chatbot_reply(res, "disease_symptom_extensive", "logistic_regression")
     assert "chưa có dữ liệu huấn luyện" in reply.lower() or "không có dữ liệu" in reply.lower()
 

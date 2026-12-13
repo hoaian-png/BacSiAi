@@ -54,7 +54,8 @@ def test_csv_upload_predicts_and_preserves_rejected_rows(monkeypatch, dataset):
     else:
         frame = pd.DataFrame(0, index=range(2), columns=bundle["feature_cols"])
         frame.loc[0, "cough"] = 1
-        frame.loc[1, "hoarse voice"] = 1
+        zero_feature = bundle["zero_train_feature_cols"][0]
+        frame.loc[1, zero_feature] = 1
     csv_text = frame.to_csv(index=False)
     monkeypatch.setattr(khu_vuc_hang_loat.st, "file_uploader",
                         lambda *args, **kwargs: io.StringIO(csv_text))

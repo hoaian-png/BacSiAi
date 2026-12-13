@@ -182,9 +182,11 @@ def test_partial_dataset_run_preserves_main_artifacts_and_failure_safety(tmp_pat
     monkeypatch.setattr(sys, "argv", ["train_15_to_hop.py", "--dataset", "all"])
     def _boom(*args, **kwargs):
         raise RuntimeError("Simulated mid-run crash")
-    monkeypatch.setattr(tr, "save_comparison_chart", _boom)
+    monkeypatch.setattr(tr, "save_confusion_matrix_plot", _boom)
     with pytest.raises(RuntimeError, match="Simulated mid-run crash"):
         tr.main()
+    staged_models = list(fake_model_dir.glob("_staging_*/*/*.joblib"))
+    assert len(staged_models) == 1
     after_crash_df = pd.read_csv(fake_res_dir / "ket_qua_15_to_hop.csv")
     assert len(after_crash_df) == 18
     assert set(after_crash_df["run_id"]) == {"run_orig"}

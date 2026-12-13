@@ -44,3 +44,50 @@ def test_longest_phrase_in_unaccented_text():
         _, matches = map_vietnamese_to_english(text)
         assert any("diarrhea" in match for match in matches)
         assert not any("retention of urine" in match for match in matches)
+
+
+@pytest.mark.parametrize("intensity", ["không dứt", "không ngớt", "không ngừng", "không đỡ", "không giảm", "không hạ"])
+def test_persistent_symptoms_are_current(intensity):
+    parsed = parse_symptom_clauses(f"Tôi sốt 39 độ {intensity} kèm đau đầu, không ho.")
+    assert "đau đầu" in parsed["current_text"]
+    assert parsed["negated_text"] == "không ho"
+
+
+def test_resolved_previous_week_is_not_translated():
+    text = "Tuần trước tôi tiêu chảy nhưng nay đã hết hẳn rồi, giờ đang sốt và khó thở."
+    parsed = parse_symptom_clauses(text)
+    _, matches = map_vietnamese_to_english(text)
+    assert "tiêu chảy" in parsed["past_resolved_text"]
+    assert "tiêu chảy" not in parsed["current_text"]
+    assert not any("diarrhea" in match for match in matches)
+    assert any("fever" in match for match in matches)
+
+
+def test_honey_crust_and_ankle_do_not_match_face_or_eyes():
+    _, matches = map_vietnamese_to_english("Vảy màu vàng mật ong và phù mắt cá chân.")
+    joined = " ".join(matches)
+    assert "honey colored crust" in joined
+    assert "ankle swelling" in joined
+    assert "yellowing of eyes" not in joined and "my face" not in joined
+
+
+def test_unaccented_colloquial_endocrine_symptoms():
+    _, matches = map_vietnamese_to_english("Toi an nhiu, khac nuoc, di dai, sut ki, nuoc tieu co kien no bu.")
+    joined = " ".join(matches)
+    assert all(term in joined for term in ("hunger", "thirst", "urination", "weight loss"))
+
+
+@pytest.mark.parametrize("text", [
+    "Tôi chảy dịch tai và nghe kém",
+    "Tôi bị nhức răng, ê buốt lúc nhai",
+    "Tôi té xe và trật khớp vai",
+])
+def test_specialty_scope_refuses_without_prediction(text):
+    bundle = {"dataset_type": "text", "ood_scope_threshold": 2}
+    result = predict_top_k(bundle, text)
+    assert result["reason"] == "out_of_scope_specialty"
+    assert result["predictions"] == []
+
+
+def test_scope_does_not_confuse_accented_prepositions():
+    assert scope_score("Tôi cho rằng đau tại cổ sau khi ngủ") < 2

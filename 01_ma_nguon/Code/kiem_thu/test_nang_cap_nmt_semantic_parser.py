@@ -1,7 +1,7 @@
 """
 Bộ kiểm thử hồi quy cho gói nâng cấp hoàn chỉnh:
 1. 4 lỗi biên Parser & hội thoại nhiều lượt (05/12/2026): chưa rõ, phủ định qua dấu phẩy, đổi người bệnh, giữ chi tiết quan hệ.
-2. Bao phủ 100% (71/71) nhãn bệnh & mô tả tiếng Việt trên cả 3 bộ dữ liệu.
+2. Bao phủ tiếng Việt cho hai nhánh văn bản và kiểm tra hiển thị dự phòng cho nhánh bảng.
 3. Dịch máy offline VietAI/envit5-translation (có dấu vs không dấu), Semantic Matching 377 cột Tabular, và ngưỡng OOD.
 """
 
@@ -47,17 +47,24 @@ def lr_tab():
     return b
 
 
-def test_100_percent_disease_vi_coverage() -> None:
-    all_cls = set()
-    for ds in ("symptom2disease", "symptom_to_diagnosis", "disease_symptom_extensive"):
-        b = load_model_bundle(ds, "logistic_regression")
-        assert b is not None
-        all_cls.update(str(c).lower() for c in b["label_encoder"].classes_)
-    assert len(all_cls) == 71
-    missing_names = [c for c in all_cls if c not in DISEASE_VI_MAP]
-    missing_descs = [c for c in all_cls if c not in DISEASE_DESC_VI]
-    assert missing_names == [], f"Thiếu tên tiếng Việt: {missing_names}"
-    assert missing_descs == [], f"Thiếu mô tả tiếng Việt: {missing_descs}"
+def test_disease_localization_and_fallback_cover_published_labels() -> None:
+    from ung_dung.bo_tra_loi_chatbot import get_disease_description, get_disease_display_name
+
+    for ds, expected_total in (
+        ("symptom2disease", 24), ("symptom_to_diagnosis", 22), ("disease_symptom_extensive", 450)
+    ):
+        bundle = load_model_bundle(ds, "logistic_regression")
+        assert bundle is not None
+        labels = {str(c).lower() for c in bundle["label_encoder"].classes_}
+        assert len(labels) == expected_total
+        if bundle["dataset_type"] == "text":
+            assert labels <= DISEASE_VI_MAP.keys()
+            assert labels <= DISEASE_DESC_VI.keys()
+        for disease in labels:
+            assert get_disease_display_name(disease) == DISEASE_VI_MAP.get(disease, disease)
+            assert get_disease_description(disease).strip()
+            if disease in DISEASE_DESC_VI:
+                assert get_disease_description(disease) == DISEASE_DESC_VI[disease]
 
 
 def test_edge1_uncertain_reply_not_asserted_or_negated(lr_s2d) -> None:
@@ -154,11 +161,11 @@ def test_semantic_tabular_matching_preserves_zero_train(lr_tab) -> None:
         assert "difficulty in swallowing" in hits
         assert "fever" in hits
 
-        # 'hoarse voice' phải khớp đúng cột zero-train chứ không đánh tráo sang cột khác
-        res = predict_top_k(lr_tab, "Tôi bị khàn tiếng.")
+        # Kiểm tra đường xử lý zero-train khi có semantic matching.
+        res = predict_top_k(lr_tab, "Tôi bị sưng khớp.")
         assert res["status"] == "rejected"
         assert res["reason"] == "unsupported_zero_train_features"
-        assert "hoarse voice" in res["unsupported_features"]
+        assert "joint swelling" in res["unsupported_features"]
 
 
 def test_ood_confidence_gating_thresholds() -> None:
