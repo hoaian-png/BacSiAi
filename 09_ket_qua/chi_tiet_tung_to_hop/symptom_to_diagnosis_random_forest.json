@@ -1,6 +1,6 @@
 {
-  "run_id": "run_20261211_123742",
-  "split_run_id": "split_20261211_094709",
+  "run_id": "run_20261213_130729",
+  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
   "dataset": "symptom_to_diagnosis",
   "model": "random_forest",
   "class_names": [
@@ -36,51 +36,51 @@
     },
     {
       "bin": "[0.1, 0.2]",
-      "count": 2,
-      "mean_confidence": 0.1647,
-      "empirical_accuracy": 0.0
+      "count": 3,
+      "mean_confidence": 0.1737,
+      "empirical_accuracy": 0.3333
     },
     {
       "bin": "[0.2, 0.3]",
-      "count": 7,
-      "mean_confidence": 0.2589,
-      "empirical_accuracy": 0.2857
+      "count": 12,
+      "mean_confidence": 0.2704,
+      "empirical_accuracy": 0.3333
     },
     {
       "bin": "[0.3, 0.4]",
-      "count": 14,
-      "mean_confidence": 0.3609,
-      "empirical_accuracy": 0.6429
+      "count": 11,
+      "mean_confidence": 0.3453,
+      "empirical_accuracy": 0.6364
     },
     {
       "bin": "[0.4, 0.5]",
-      "count": 11,
-      "mean_confidence": 0.4515,
-      "empirical_accuracy": 0.8182
+      "count": 17,
+      "mean_confidence": 0.4562,
+      "empirical_accuracy": 0.7059
     },
     {
       "bin": "[0.5, 0.6]",
-      "count": 10,
-      "mean_confidence": 0.544,
-      "empirical_accuracy": 0.8
+      "count": 17,
+      "mean_confidence": 0.54,
+      "empirical_accuracy": 0.7647
     },
     {
       "bin": "[0.6, 0.7]",
-      "count": 19,
-      "mean_confidence": 0.6509,
-      "empirical_accuracy": 0.8947
+      "count": 10,
+      "mean_confidence": 0.666,
+      "empirical_accuracy": 0.8
     },
     {
       "bin": "[0.7, 0.8]",
-      "count": 24,
-      "mean_confidence": 0.7587,
-      "empirical_accuracy": 0.9583
+      "count": 35,
+      "mean_confidence": 0.7433,
+      "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.8, 0.9]",
-      "count": 61,
-      "mean_confidence": 0.8527,
-      "empirical_accuracy": 0.9836
+      "count": 43,
+      "mean_confidence": 0.8397,
+      "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.9, 1.0]",
@@ -91,15 +91,15 @@
   ],
   "classification_report": {
     "allergy": {
-      "precision": 0.75,
-      "recall": 0.8571428571428571,
-      "f1-score": 0.8,
+      "precision": 0.625,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.6666666666666666,
       "support": 7.0
     },
     "arthritis": {
-      "precision": 0.8571428571428571,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1-score": 0.9230769230769231,
+      "f1-score": 1.0,
       "support": 6.0
     },
     "bronchial asthma": {
@@ -121,27 +121,27 @@
       "support": 8.0
     },
     "common cold": {
-      "precision": 0.875,
-      "recall": 1.0,
-      "f1-score": 0.9333333333333333,
+      "precision": 0.75,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.8,
       "support": 7.0
     },
     "dengue": {
-      "precision": 0.7777777777777778,
-      "recall": 0.875,
-      "f1-score": 0.8235294117647058,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
       "support": 8.0
     },
     "diabetes": {
-      "precision": 0.75,
-      "recall": 1.0,
-      "f1-score": 0.8571428571428571,
+      "precision": 0.6666666666666666,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6666666666666666,
       "support": 6.0
     },
     "drug reaction": {
-      "precision": 0.6666666666666666,
+      "precision": 1.0,
       "recall": 0.5714285714285714,
-      "f1-score": 0.6153846153846154,
+      "f1-score": 0.7272727272727273,
       "support": 7.0
     },
     "fungal infection": {
@@ -151,15 +151,15 @@
       "support": 7.0
     },
     "gastroesophageal reflux disease": {
-      "precision": 1.0,
+      "precision": 0.8333333333333334,
       "recall": 0.8333333333333334,
-      "f1-score": 0.9090909090909091,
+      "f1-score": 0.8333333333333334,
       "support": 6.0
     },
     "hypertension": {
-      "precision": 0.8571428571428571,
-      "recall": 0.8571428571428571,
-      "f1-score": 0.8571428571428571,
+      "precision": 0.7,
+      "recall": 1.0,
+      "f1-score": 0.8235294117647058,
       "support": 7.0
     },
     "impetigo": {
@@ -187,9 +187,9 @@
       "support": 5.0
     },
     "peptic ulcer disease": {
-      "precision": 1.0,
-      "recall": 0.8571428571428571,
-      "f1-score": 0.9230769230769231,
+      "precision": 0.8333333333333334,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7692307692307693,
       "support": 7.0
     },
     "pneumonia": {
@@ -205,9 +205,9 @@
       "support": 8.0
     },
     "typhoid": {
-      "precision": 1.0,
+      "precision": 0.875,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.9333333333333333,
       "support": 7.0
     },
     "urinary tract infection": {
@@ -217,57 +217,33 @@
       "support": 7.0
     },
     "varicose veins": {
-      "precision": 1.0,
+      "precision": 0.8888888888888888,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.9411764705882353,
       "support": 8.0
     },
-    "accuracy": 0.8648648648648649,
+    "accuracy": 0.831081081081081,
     "macro avg": {
-      "precision": 0.8774531024531025,
-      "recall": 0.8710497835497836,
-      "f1-score": 0.8685378792330664,
+      "precision": 0.8496572871572873,
+      "recall": 0.8372294372294372,
+      "f1-score": 0.8353302223623079,
       "support": 148.0
     },
     "weighted avg": {
-      "precision": 0.8711926211926213,
-      "recall": 0.8648648648648649,
-      "f1-score": 0.8622917358211476,
+      "precision": 0.8420554483054482,
+      "recall": 0.831081081081081,
+      "f1-score": 0.8281226722403192,
       "support": 148.0
     }
   },
   "confusion_matrix": [
     [
-      6,
+      5,
       0,
       0,
       0,
       0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      6,
-      0,
-      0,
-      0,
-      0,
+      2,
       0,
       0,
       0,
@@ -287,14 +263,38 @@
     ],
     [
       0,
-      0,
       6,
       0,
       0,
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
       1,
+      0,
       0,
       0,
       0,
@@ -341,16 +341,16 @@
       4,
       0,
       2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       1,
       0,
@@ -358,57 +358,7 @@
       0
     ],
     [
-      0,
-      0,
-      0,
-      0,
-      0,
-      7,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
       1,
-      0,
-      7,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -427,6 +377,56 @@
       0,
       0,
       0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
       0
     ],
     [
@@ -441,7 +441,7 @@
       4,
       0,
       0,
-      1,
+      2,
       0,
       0,
       0,
@@ -450,7 +450,7 @@
       0,
       0,
       0,
-      1,
+      0,
       0
     ],
     [
@@ -509,11 +509,11 @@
       0,
       0,
       0,
-      1,
       0,
       0,
       0,
-      6,
+      0,
+      7,
       0,
       0,
       0,
@@ -599,13 +599,13 @@
     ],
     [
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -630,18 +630,18 @@
       0,
       0,
       0,
+      0,
+      0,
       1,
       0,
       0,
       0,
       0,
       0,
+      5,
       0,
       0,
-      6,
-      0,
-      0,
-      0,
+      1,
       0,
       0
     ],

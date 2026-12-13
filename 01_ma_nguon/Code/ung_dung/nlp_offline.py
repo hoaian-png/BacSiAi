@@ -67,6 +67,14 @@ def has_vietnamese_diacritics(text: str) -> bool:
     return bool(text and _VI_ACCENT_RE.search(text))
 
 
+def uses_vietnamese_negation_context(text: str, folded: str) -> bool:
+    """Recognize Vietnamese context before interpreting an English negator."""
+    return has_vietnamese_diacritics(text) or bool(re.search(
+        r"\b(?:an no|no bung|no bu|toi|minh|khong|dau bung|dau hong|buon non|kho tho)\b",
+        folded,
+    ))
+
+
 def is_nmt_available() -> bool:
     return ENVIT5_DIR.exists() and (ENVIT5_DIR / "config.json").exists()
 

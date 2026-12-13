@@ -1,6 +1,6 @@
 {
-  "run_id": "run_20261211_123742",
-  "split_run_id": "split_20261211_094709",
+  "run_id": "run_20261213_130729",
+  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
   "dataset": "symptom2disease",
   "model": "linear_svc",
   "class_names": [
@@ -44,51 +44,51 @@
     },
     {
       "bin": "[0.2, 0.3]",
-      "count": 1,
-      "mean_confidence": 0.2975,
-      "empirical_accuracy": 1.0
+      "count": 0,
+      "mean_confidence": 0.0,
+      "empirical_accuracy": 0.0
     },
     {
       "bin": "[0.3, 0.4]",
-      "count": 2,
-      "mean_confidence": 0.3691,
-      "empirical_accuracy": 0.5
+      "count": 5,
+      "mean_confidence": 0.3384,
+      "empirical_accuracy": 0.6
     },
     {
       "bin": "[0.4, 0.5]",
-      "count": 6,
-      "mean_confidence": 0.4304,
-      "empirical_accuracy": 0.6667
+      "count": 16,
+      "mean_confidence": 0.4527,
+      "empirical_accuracy": 0.875
     },
     {
       "bin": "[0.5, 0.6]",
-      "count": 13,
-      "mean_confidence": 0.5486,
-      "empirical_accuracy": 0.9231
-    },
-    {
-      "bin": "[0.6, 0.7]",
-      "count": 23,
-      "mean_confidence": 0.6535,
+      "count": 16,
+      "mean_confidence": 0.5471,
       "empirical_accuracy": 1.0
     },
     {
+      "bin": "[0.6, 0.7]",
+      "count": 17,
+      "mean_confidence": 0.6445,
+      "empirical_accuracy": 0.9412
+    },
+    {
       "bin": "[0.7, 0.8]",
-      "count": 18,
-      "mean_confidence": 0.767,
+      "count": 32,
+      "mean_confidence": 0.7617,
       "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.8, 0.9]",
-      "count": 101,
-      "mean_confidence": 0.8605,
+      "count": 88,
+      "mean_confidence": 0.8497,
       "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.9, 1.0]",
-      "count": 10,
-      "mean_confidence": 0.903,
-      "empirical_accuracy": 1.0
+      "count": 0,
+      "mean_confidence": 0.0,
+      "empirical_accuracy": 0.0
     }
   ],
   "classification_report": {
@@ -99,9 +99,9 @@
       "support": 6.0
     },
     "Arthritis": {
-      "precision": 1.0,
+      "precision": 0.875,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.9333333333333333,
       "support": 7.0
     },
     "Bronchial Asthma": {
@@ -117,9 +117,9 @@
       "support": 7.0
     },
     "Chicken pox": {
-      "precision": 0.8571428571428571,
+      "precision": 0.75,
       "recall": 0.8571428571428571,
-      "f1-score": 0.8571428571428571,
+      "f1-score": 0.8,
       "support": 7.0
     },
     "Common Cold": {
@@ -129,9 +129,9 @@
       "support": 7.0
     },
     "Dengue": {
-      "precision": 0.8888888888888888,
-      "recall": 1.0,
-      "f1-score": 0.9411764705882353,
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1-score": 0.875,
       "support": 8.0
     },
     "Dimorphic Hemorrhoids": {
@@ -148,8 +148,8 @@
     },
     "Hypertension": {
       "precision": 1.0,
-      "recall": 0.8888888888888888,
-      "f1-score": 0.9411764705882353,
+      "recall": 1.0,
+      "f1-score": 1.0,
       "support": 9.0
     },
     "Impetigo": {
@@ -172,8 +172,8 @@
     },
     "Migraine": {
       "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
+      "recall": 0.9166666666666666,
+      "f1-score": 0.9565217391304348,
       "support": 12.0
     },
     "Pneumonia": {
@@ -213,9 +213,9 @@
       "support": 7.0
     },
     "drug reaction": {
-      "precision": 0.875,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1-score": 0.9333333333333333,
+      "f1-score": 1.0,
       "support": 7.0
     },
     "gastroesophageal reflux disease": {
@@ -236,17 +236,17 @@
       "f1-score": 0.9411764705882353,
       "support": 8.0
     },
-    "accuracy": 0.9770114942528736,
+    "accuracy": 0.9712643678160919,
     "macro avg": {
-      "precision": 0.9795800264550265,
-      "recall": 0.9775132275132276,
-      "f1-score": 0.9775066436831144,
+      "precision": 0.9745370370370371,
+      "recall": 0.9734623015873017,
+      "f1-score": 0.9730077245502438,
       "support": 174.0
     },
     "weighted avg": {
-      "precision": 0.979007024265645,
-      "recall": 0.9770114942528736,
-      "f1-score": 0.9769300116156099,
+      "precision": 0.9740581098339719,
+      "recall": 0.9712643678160919,
+      "f1-score": 0.971632660291272,
       "support": 174.0
     }
   },
@@ -412,9 +412,9 @@
       0,
       0,
       0,
+      1,
       0,
-      0,
-      8,
+      7,
       0,
       0,
       0,
@@ -495,7 +495,7 @@
       0,
       0,
       0,
-      8,
+      9,
       0,
       0,
       0,
@@ -506,7 +506,7 @@
       0,
       0,
       0,
-      1,
+      0,
       0,
       0,
       0
@@ -591,6 +591,7 @@
     ],
     [
       0,
+      1,
       0,
       0,
       0,
@@ -602,8 +603,7 @@
       0,
       0,
       0,
-      0,
-      12,
+      11,
       0,
       0,
       0,

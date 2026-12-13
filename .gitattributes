@@ -4,3 +4,4 @@
 02_du_lieu/01_goc/nhom_text/huggingface/prognosis/combined_disease_prediction_symptom.json -text
 02_du_lieu/01_goc/nhom_text/huggingface/chatdoctor/*.parquet filter=lfs diff=lfs merge=lfs -text
 02_du_lieu/01_goc/nhom_text/huggingface/dux-tecblic/* -text
+02_du_lieu/01_goc/nhom_text/huggingface/QuyenAnhDE/Diseases_Symptoms.csv -text

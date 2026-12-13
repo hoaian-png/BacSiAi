@@ -1,6 +1,6 @@
 {
-  "run_id": "run_20261211_123742",
-  "split_run_id": "split_20261211_094709",
+  "run_id": "run_20261213_130729",
+  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
   "dataset": "disease_symptom_extensive",
   "model": "linear_svc",
   "class_names": [

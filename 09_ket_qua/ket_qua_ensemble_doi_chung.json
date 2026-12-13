@@ -1,44 +1,44 @@
 [
   {
-    "run_id": "run_20261211_123742",
+    "run_id": "run_20261213_130729",
     "dataset": "symptom2disease",
     "weights_selected_on_val": {
       "logistic_regression": 0.0,
       "linear_svc": 1.0,
       "naive_bayes": 0.0
     },
-    "val_log_loss": 0.3202,
-    "best_single_model": "linear_svc",
-    "best_single_test_macro_f1": 0.9775,
-    "best_single_test_log_loss": 0.2798,
-    "ensemble_test_macro_f1": 0.9775,
-    "ensemble_test_accuracy": 0.977,
-    "ensemble_test_log_loss": 0.2798,
-    "ensemble_test_brier_score": 0.0894,
-    "ensemble_test_ece_10bins": 0.1981,
-    "note": "Tương đương mô hình đơn (linear_svc)"
+    "val_log_loss": 0.3689,
+    "best_single_model": "logistic_regression",
+    "best_single_test_macro_f1": 0.9671,
+    "best_single_test_log_loss": 0.3847,
+    "ensemble_test_macro_f1": 0.973,
+    "ensemble_test_accuracy": 0.9713,
+    "ensemble_test_log_loss": 0.3474,
+    "ensemble_test_brier_score": 0.1244,
+    "ensemble_test_ece_10bins": 0.2368,
+    "note": "Ensemble tốt hơn cả Macro F1 và LogLoss"
   },
   {
-    "run_id": "run_20261211_123742",
+    "run_id": "run_20261213_130729",
     "dataset": "symptom_to_diagnosis",
     "weights_selected_on_val": {
       "logistic_regression": 0.0,
       "linear_svc": 1.0,
       "naive_bayes": 0.0
     },
-    "val_log_loss": 0.427,
-    "best_single_model": "logistic_regression",
-    "best_single_test_macro_f1": 0.9224,
-    "best_single_test_log_loss": 0.4835,
-    "ensemble_test_macro_f1": 0.9041,
-    "ensemble_test_accuracy": 0.8986,
-    "ensemble_test_log_loss": 0.4711,
-    "ensemble_test_brier_score": 0.1763,
-    "ensemble_test_ece_10bins": 0.181,
-    "note": "Ensemble không vượt toàn diện so với mô hình đơn tốt nhất (xem chi tiết F1 vs LogLoss)"
+    "val_log_loss": 0.477,
+    "best_single_model": "linear_svc",
+    "best_single_test_macro_f1": 0.9086,
+    "best_single_test_log_loss": 0.5182,
+    "ensemble_test_macro_f1": 0.9086,
+    "ensemble_test_accuracy": 0.9054,
+    "ensemble_test_log_loss": 0.5182,
+    "ensemble_test_brier_score": 0.1973,
+    "ensemble_test_ece_10bins": 0.2176,
+    "note": "Tương đương mô hình đơn (linear_svc)"
   },
   {
-    "run_id": "run_20261211_123742",
+    "run_id": "run_20261213_130729",
     "dataset": "disease_symptom_extensive",
     "weights_selected_on_val": {
       "logistic_regression": 0.7,

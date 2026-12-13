@@ -1,0 +1,247 @@
+{
+  "protected_sha256": {
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/val.csv": "0c900fa45d95ed574262fdc460f8e854043e99cb5fe9de215e9854a0a0e1db8e",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/test.csv": "0cb21228f2cb1340568a192ad470d322c22c3af360b2d026803273d64b7722f9",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom_to_diagnosis/val.csv": "1d40aa42ac752d75c79f2226ad7bde6321a8e05b01dfbb600285e7f7fd8c8935",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom_to_diagnosis/test.csv": "8ceb4f3a7e0a2a0810af539ede162995e386985b94a62e39d74eb8eeec7da652",
+    "02_du_lieu/03_du_lieu_app/vimedical_external_test.csv": "ea03d0d435bb4d2f672a49fcc066630167003f170a4bfd05fa82ef94a3d2dcd1",
+    "02_du_lieu/02_da_xu_ly/nhom_tabular/disease_symptom_extensive/val.csv": "6d815df010ee21f5743976b3f261f7552ef65268c0a7b8bcd9541da4e0bcae35",
+    "02_du_lieu/02_da_xu_ly/nhom_tabular/disease_symptom_extensive/test.csv": "d0a78af05facfeb24db0edb88c5b435f8cb0bc106c3faf0d0d15ca6051a7cea8"
+  },
+  "sources": {
+    "QuyenAnhDE/Diseases_Symptoms": "6313d3f0537cf6e143d5a60cb47ab8892258797674fcaca2e9c64050ed709f7f",
+    "notlath/eng_dataset": "47986f64bdd9b0ffaaf0f2455c9987c580c357eca2c0e39dbb8d26346559e432",
+    "lavita/ChatDoctor-HealthCareMagic-100k": "8a7c2759464574b93a5a3ec1458760ebcd459d328d3b595f10ae29f05cb04f8c",
+    "prognosis/symptoms_disease_v1": "972ce3b34169c246edab7ca38aa5952e764caa477aa29408a4fd73397666d31e"
+  },
+  "branches": {
+    "symptom2disease": {
+      "old_rows": 1177,
+      "new_rows": 1183,
+      "source_counts": {
+        "QuyenAnhDE/Diseases_Symptoms": 4,
+        "notlath/eng_dataset": 2
+      },
+      "added_by_label": {
+        "Dengue": 2,
+        "Varicose Veins": 1,
+        "Bronchial Asthma": 1,
+        "Migraine": 1,
+        "Psoriasis": 1
+      },
+      "added_source_label": [
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "Bronchial Asthma",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "Migraine",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "Psoriasis",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "Varicose Veins",
+          "n": 1
+        },
+        {
+          "source": "notlath/eng_dataset",
+          "label": "Dengue",
+          "n": 2
+        }
+      ],
+      "leakage_overlap_rows": 0,
+      "train_sha256": "954794fd5c6033b7e70f41381337eb0dbf7133c522849472838d9fa101499a28",
+      "max_similarity_to_frozen_or_existing": 0.5452379000602422
+    },
+    "symptom_to_diagnosis": {
+      "old_rows": 906,
+      "new_rows": 1046,
+      "source_counts": {
+        "chatdoctor": 130,
+        "QuyenAnhDE/Diseases_Symptoms": 6,
+        "notlath/eng_dataset": 3,
+        "prognosis": 1
+      },
+      "added_by_label": {
+        "urinary tract infection": 21,
+        "migraine": 12,
+        "peptic ulcer disease": 12,
+        "diabetes": 10,
+        "gastroesophageal reflux disease": 9,
+        "jaundice": 8,
+        "bronchial asthma": 7,
+        "allergy": 7,
+        "chicken pox": 6,
+        "pneumonia": 5,
+        "arthritis": 5,
+        "hypertension": 5,
+        "typhoid": 5,
+        "dengue": 5,
+        "common cold": 5,
+        "fungal infection": 4,
+        "psoriasis": 3,
+        "cervical spondylosis": 3,
+        "malaria": 3,
+        "impetigo": 3,
+        "varicose veins": 2
+      },
+      "added_source_label": [
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "arthritis",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "bronchial asthma",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "migraine",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "pneumonia",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "psoriasis",
+          "n": 1
+        },
+        {
+          "source": "QuyenAnhDE/Diseases_Symptoms",
+          "label": "varicose veins",
+          "n": 1
+        },
+        {
+          "source": "chatdoctor",
+          "label": "allergy",
+          "n": 7
+        },
+        {
+          "source": "chatdoctor",
+          "label": "arthritis",
+          "n": 4
+        },
+        {
+          "source": "chatdoctor",
+          "label": "bronchial asthma",
+          "n": 6
+        },
+        {
+          "source": "chatdoctor",
+          "label": "cervical spondylosis",
+          "n": 3
+        },
+        {
+          "source": "chatdoctor",
+          "label": "chicken pox",
+          "n": 6
+        },
+        {
+          "source": "chatdoctor",
+          "label": "common cold",
+          "n": 5
+        },
+        {
+          "source": "chatdoctor",
+          "label": "dengue",
+          "n": 2
+        },
+        {
+          "source": "chatdoctor",
+          "label": "diabetes",
+          "n": 10
+        },
+        {
+          "source": "chatdoctor",
+          "label": "fungal infection",
+          "n": 4
+        },
+        {
+          "source": "chatdoctor",
+          "label": "gastroesophageal reflux disease",
+          "n": 9
+        },
+        {
+          "source": "chatdoctor",
+          "label": "hypertension",
+          "n": 5
+        },
+        {
+          "source": "chatdoctor",
+          "label": "impetigo",
+          "n": 2
+        },
+        {
+          "source": "chatdoctor",
+          "label": "jaundice",
+          "n": 8
+        },
+        {
+          "source": "chatdoctor",
+          "label": "malaria",
+          "n": 3
+        },
+        {
+          "source": "chatdoctor",
+          "label": "migraine",
+          "n": 11
+        },
+        {
+          "source": "chatdoctor",
+          "label": "peptic ulcer disease",
+          "n": 12
+        },
+        {
+          "source": "chatdoctor",
+          "label": "pneumonia",
+          "n": 4
+        },
+        {
+          "source": "chatdoctor",
+          "label": "psoriasis",
+          "n": 2
+        },
+        {
+          "source": "chatdoctor",
+          "label": "typhoid",
+          "n": 5
+        },
+        {
+          "source": "chatdoctor",
+          "label": "urinary tract infection",
+          "n": 21
+        },
+        {
+          "source": "chatdoctor",
+          "label": "varicose veins",
+          "n": 1
+        },
+        {
+          "source": "notlath/eng_dataset",
+          "label": "dengue",
+          "n": 3
+        },
+        {
+          "source": "prognosis",
+          "label": "impetigo",
+          "n": 1
+        }
+      ],
+      "leakage_overlap_rows": 0,
+      "train_sha256": "60630170e5c1705e14f3d4e44c65506af174d055e6bf44affa4c1e7184154497",
+      "max_similarity_to_frozen_or_existing": 0.5656937481146878
+    }
+  }
+}

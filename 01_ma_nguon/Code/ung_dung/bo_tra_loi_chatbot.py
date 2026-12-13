@@ -25,6 +25,7 @@ from ung_dung.nlp_offline import (
     has_vietnamese_diacritics,
     semantic_match_tabular_features,
     translate_vi_to_en_offline,
+    uses_vietnamese_negation_context,
 )
 from ung_dung.tu_dien_benh_hoc import (  # noqa: F401
     DISEASE_DESC_VI,
@@ -144,27 +145,43 @@ def _detect_patient_subject(text: str) -> str | None:
     return None
 
 
+def _compile_symptom_pattern(terms, *, overlapping: bool = False) -> re.Pattern[str]:
+    phrase = r"(?<!\w)(" + "|".join(
+        re.escape(term) for term in sorted(terms, key=len, reverse=True)
+    ) + r")(?!\w)"
+    return re.compile(f"(?={phrase})" if overlapping else phrase)
+
+
+_EXACT_SYMPTOM_PATTERN = _compile_symptom_pattern(VI_TO_EN_SYMPTOMS)
+_UNACCENTED_SYMPTOMS = {
+    _strip_vi_accents(term): term for term in VI_TO_EN_SYMPTOMS if " " in term
+}
+_UNACCENTED_SYMPTOM_PATTERN = _compile_symptom_pattern(_UNACCENTED_SYMPTOMS, overlapping=True)
+
+
+def _match_vietnamese_symptoms(text: str) -> List[Tuple[str, str]]:
+    normalized = unicodedata.normalize("NFC", normalize_vietnamese_text(text))
+    exact = [(m.start(), m.end(), m[0], True) for m in _EXACT_SYMPTOM_PATTERN.finditer(normalized)]
+    unaccented = [
+        (m.start(1), m.end(1), _UNACCENTED_SYMPTOMS[m[1]], False)
+        for m in _UNACCENTED_SYMPTOM_PATTERN.finditer(_strip_vi_accents(normalized))
+        if all(
+            actual == expected or actual == plain
+            for actual, expected, plain in zip(
+                normalized[m.start(1):m.end(1)], _UNACCENTED_SYMPTOMS[m[1]], m[1]
+            )
+        )
+    ]
+    chosen: List[Tuple[int, int, str]] = []
+    for start, stop, term, _ in sorted(exact + unaccented, key=lambda m: (m[0] - m[1], not m[3], m[0])):
+        if all(stop <= left or start >= right for left, right, _ in chosen):
+            chosen.append((start, stop, term))
+    return list(dict.fromkeys((term, VI_TO_EN_SYMPTOMS[term]) for _, _, term in sorted(chosen)))
+
+
 def _extract_symptom_ids_from_raw(raw_text: str) -> List[str]:
-    """Trích xuất symptom ID từ đoạn văn bản đã được tách riêng (không gọi lại strip_negated_clauses)."""
-    if not raw_text.strip():
-        return []
-    normalized = normalize_vietnamese_text(raw_text)
-    ids: List[str] = []
-    for vi_term, en_term in sorted(VI_TO_EN_SYMPTOMS.items(), key=lambda x: -len(x[0])):
-        pattern = rf"(?<!\w){re.escape(vi_term)}(?!\w)"
-        if re.search(pattern, normalized):
-            ids.append(en_term)
-            normalized = re.sub(pattern, " ", normalized)
-    if normalized.strip():
-        unaccented_norm = _strip_vi_accents(normalized)
-        for vi_term, en_term in sorted(VI_TO_EN_SYMPTOMS.items(), key=lambda x: -len(x[0])):
-            if len(vi_term.split()) < 2:
-                continue
-            vi_no_acc = _strip_vi_accents(vi_term)
-            pattern_no_acc = rf"(?<!\w){re.escape(vi_no_acc)}(?!\w)"
-            if re.search(pattern_no_acc, unaccented_norm):
-                ids.append(en_term)
-                unaccented_norm = re.sub(pattern_no_acc, " ", unaccented_norm)
+    """Extract symptom IDs from text whose clause scope is already known."""
+    ids = [label for _, label in _match_vietnamese_symptoms(raw_text)]
     norm_en = re.sub(r"[^a-z0-9\s]", " ", raw_text.lower())
     for anchor in EN_SYMPTOM_ANCHORS:
         if re.search(rf"\b{re.escape(anchor)}\b", norm_en) and anchor not in " ".join(ids):
@@ -219,7 +236,7 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         r"(?<!\w)(?:chua ro|khong ro|chua chac(?: chan)?|khong chac(?: chan)?|chua biet|khong biet|chua de y|khong de y|chua nho|khong nho|not sure|unsure|uncertain)(?!\w)"
     )
     neg_cue = re.compile(
-        r"(?<!\w)(?:khong con|khong bi|khong|ko|chu chua|chua\s+(?:bi|co|thay|tung|oi|non|sot|ho|dau|chong\s+mat|tieu|tieu\s+chay)|chang|ngung|no|not|without|never|denies)(?!\w)"
+        r"(?<!\w)(?:khong(?: con| bi)?(?!\s+(?:dut|ngot|ha|giam|do|muon an)\b)|ko|chu chua|chua\s+(?:bi|co|thay|tung|oi|non|sot|ho|dau|chong\s+mat|tieu|tieu\s+chay)|chang|ngung)(?!\w)"
     )
     ongoing_cue = re.compile(
         r"(?<!\w)(?:van con|van|lien tuc|chua het|chua khoi|den gio|den nay|tro lai|tai phat)(?!\w)"
@@ -233,56 +250,25 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         r"|co nhung nguyen nhan nao|nguyen nhan nao|khi nao can (?:di )?cap cuu)"
     )
 
-    # Giữ danh sách phủ định; tách tại dấu phẩy khi đổi mốc thời gian, sau "chứ chưa",
-    # khi vế sau mở ngữ cảnh mới ("mỗi khi đứng dậy", "đứng dậy thì..."), hoặc sau cụm "chưa <động từ>" đơn lẻ.
-    new_context_cue = re.compile(r"^\s*(?:dung day|khi dung|nam xuong|sau an|luc |sang |chieu |toi )")
-    situational_context_cue = re.compile(
-        r"\b(?:moi khi|khi dung|khi nam|khi an|khi nuot|sau an|sau khi|vao buoi|buoi sang|buoi toi|buoi chieu|ban dem|ban ngay)\b"
-    )
-
+    english_negation = re.compile(r"\b(?:no|not|without|never|denies)\b")
     scoped_clauses: List[str] = []
     for clause in clauses:
-        parts = clause.split(",")
-        pending = parts[0]
-        for part in parts[1:]:
-            pending_fold = _strip_vi_accents(pending)
-            part_fold = _strip_vi_accents(part)
-            part_has_sym = bool(_extract_symptom_ids_from_raw(part))
-
-            split_for_timeline = (
-                resolved_cue.search(pending_fold)
-                and not neg_cue.search(pending_fold)
-                and not ongoing_cue.search(pending_fold)
-                and ongoing_cue.search(part_fold)
-                and part_has_sym
-            )
-            split_after_local_contrast = bool(
-                re.search(r"\bchu\s+chua\b", pending_fold) and part_has_sym
-            )
-            split_for_new_context = bool(
-                (new_context_cue.search(part_fold) or situational_context_cue.search(part_fold))
-                and part_has_sym
-            )
-            split_after_single_chua = bool(
-                re.match(r"^\s*(?:chu\s+)?chua\s+[a-z]+\s*$", pending_fold)
-                and not re.search(r"\b(?:hay|hoac|or)\b", part_fold)
-                and part_has_sym
-            )
-            split_for_uncertain = bool(
-                uncertain_cue.search(pending_fold) or uncertain_cue.search(part_fold)
-            )
-            if (
-                split_for_timeline
-                or split_after_local_contrast
-                or split_for_new_context
-                or split_after_single_chua
-                or split_for_uncertain
-            ):
-                scoped_clauses.append(pending)
-                pending = part
-            else:
-                pending += "," + part
-        scoped_clauses.append(pending)
+        scoped_parts: List[str] = []
+        for part in clause.split(","):
+            folded = _strip_vi_accents(part)
+            if scoped_parts:
+                previous = _strip_vi_accents(scoped_parts[-1])
+                continuing_timeline = re.search(r"\btu\b", previous) and ongoing_cue.search(folded)
+                continuing_negated_list = (
+                    (neg_cue.search(previous) or english_negation.search(previous))
+                    and re.search(r"\b(?:hay|hoac|or)\b", folded)
+                    and not neg_cue.search(folded)
+                )
+                if continuing_timeline or continuing_negated_list:
+                    scoped_parts[-1] += "," + part
+                    continue
+            scoped_parts.append(part)
+        scoped_clauses.extend(scoped_parts)
 
     current_clauses: List[str] = []
     past_resolved_clauses: List[str] = []
@@ -301,7 +287,12 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         if question_match:
             prefix = c_raw[: question_match.start()].strip(" ,")
             question_clauses.append(c_raw[question_match.start() :])
-            if not prefix or not active_subject_pattern.search(_strip_vi_accents(prefix)):
+            if not prefix or not (
+                active_subject_pattern.search(_strip_vi_accents(prefix))
+                or (has_active_subject and not question_clause_cue.match(c_fold)
+                    and not re.search(r"\bmuon hoi\b", _strip_vi_accents(prefix))
+                    and _extract_symptom_ids_from_raw(prefix))
+            ):
                 continue
             c_raw = prefix
             c_fold = _strip_vi_accents(c_raw)
@@ -316,6 +307,8 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
             continue
 
         m_neg = neg_cue.search(c_fold)
+        if not m_neg and not uses_vietnamese_negation_context(c_raw, c_fold):
+            m_neg = english_negation.search(c_fold)
         if m_neg:
             prefix = c_raw[: m_neg.start()].strip(" ,")
             if prefix:
@@ -412,28 +405,9 @@ def strip_negated_clauses(text: str) -> str:
 def map_vietnamese_to_english(text: str) -> Tuple[str, List[str]]:
     """Ánh xạ cụm từ triệu chứng tiếng Việt sang tiếng Anh theo ranh giới từ (không rò rỉ nhãn bệnh)."""
     positive_only = strip_negated_clauses(text)
-    normalized = normalize_vietnamese_text(positive_only)
-    matched_pairs: List[str] = []
-    extracted_en: List[str] = []
-
-    for vi_term, en_term in sorted(VI_TO_EN_SYMPTOMS.items(), key=lambda x: -len(x[0])):
-        pattern = rf"(?<!\w){re.escape(vi_term)}(?!\w)"
-        if re.search(pattern, normalized):
-            matched_pairs.append(f"{vi_term} → {en_term}")
-            extracted_en.append(en_term)
-            normalized = re.sub(pattern, " ", normalized)
-
-    if normalized.strip():
-        unaccented_norm = _strip_vi_accents(normalized)
-        for vi_term, en_term in sorted(VI_TO_EN_SYMPTOMS.items(), key=lambda x: -len(x[0])):
-            if len(vi_term.split()) < 2:
-                continue
-            vi_no_acc = _strip_vi_accents(vi_term)
-            pattern_no_acc = rf"(?<!\w){re.escape(vi_no_acc)}(?!\w)"
-            if re.search(pattern_no_acc, unaccented_norm):
-                matched_pairs.append(f"{vi_term} → {en_term}")
-                extracted_en.append(en_term)
-                unaccented_norm = re.sub(pattern_no_acc, " ", unaccented_norm)
+    matches = _match_vietnamese_symptoms(positive_only)
+    matched_pairs = [f"{term} → {label}" for term, label in matches]
+    extracted_en = [label for _, label in matches]
 
     if extracted_en:
         combined = f"{positive_only} " + " ".join(extracted_en)

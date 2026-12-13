@@ -1,0 +1,31 @@
+{
+  "models_sha256": {
+    "03_mo_hinh/disease_symptom_extensive/linear_svc.joblib": "1167f3222872a90d97f15f928df145d8fcf6e7ef45b466c590a9bb342dd4bc7a",
+    "03_mo_hinh/disease_symptom_extensive/logistic_regression.joblib": "df4a93a6946d7a54d273f4601c3998d6c3a5a1ab0ad742a4369ce3132fcab2d8",
+    "03_mo_hinh/disease_symptom_extensive/naive_bayes.joblib": "d33207cd714d325534e4bcf9376ce8c294e4aef23fce738189186751aa9daa18",
+    "03_mo_hinh/disease_symptom_extensive/random_forest.joblib": "39ec6365070edc03399e5b58d212ad9d6b2ccbf1df0cf48264eef26b4feea609",
+    "03_mo_hinh/disease_symptom_extensive/xgboost.joblib": "8a63e544a37e8cc10e94e9213e3380e9c9efeafc141554881e4c4b735cb7b806",
+    "03_mo_hinh/symptom2disease/linear_svc.joblib": "80c68f2969b75b8221300e1aa2a3f90cd8c00cc18766840a689106a1e45a91eb",
+    "03_mo_hinh/symptom2disease/logistic_regression.joblib": "f0a2ea8580bcebfd11621741cd9bdc7d481ef733db7c7603175fd35aae82dd7d",
+    "03_mo_hinh/symptom2disease/naive_bayes.joblib": "7cd19a31c163e2388039a2ffb33a27d687d87eb6180c67b2f4eed5e6bf97c0b8",
+    "03_mo_hinh/symptom2disease/random_forest.joblib": "c2aad29059d4648c7d100e0110ff4a0a09a7930e2146de3ae2f1c382f887b56b",
+    "03_mo_hinh/symptom2disease/xgboost.joblib": "42f3cc00074d8e7a2e01b8404052fffe6c528c021483f96a3d038c2975d4cae5",
+    "03_mo_hinh/symptom_to_diagnosis/linear_svc.joblib": "4a2f260e3e43028abb4bf26b4c58639a94d31457ca5ebb58b1287b48ee8bff24",
+    "03_mo_hinh/symptom_to_diagnosis/logistic_regression.joblib": "00083fd5189b18748d883d8d263619e86b44d1c7cdba3c781660469dafacbf27",
+    "03_mo_hinh/symptom_to_diagnosis/naive_bayes.joblib": "a21b299ac7dd3f79ad4d15b6e2dd1a1006d63ea13ca6e922647e6b48fe9693a5",
+    "03_mo_hinh/symptom_to_diagnosis/random_forest.joblib": "12f8a1ee529ba683c4c5792f3bc24dfc9df28d811674a886f99ff3ef9327b0e5",
+    "03_mo_hinh/symptom_to_diagnosis/xgboost.joblib": "1551f8e5ac9f38576a0393ce09fdd3c5228979937b389043c8785077fba24a4e"
+  },
+  "source_hash_at_train_start": "72bfef6bb3d32d2d",
+  "source_hash_at_acceptance": "ae29c7fdc075201f",
+  "run_id": "run_20261213_130729",
+  "protected_sha256": {
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/val.csv": "0c900fa45d95ed574262fdc460f8e854043e99cb5fe9de215e9854a0a0e1db8e",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom2disease/test.csv": "0cb21228f2cb1340568a192ad470d322c22c3af360b2d026803273d64b7722f9",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom_to_diagnosis/val.csv": "1d40aa42ac752d75c79f2226ad7bde6321a8e05b01dfbb600285e7f7fd8c8935",
+    "02_du_lieu/02_da_xu_ly/nhom_text/symptom_to_diagnosis/test.csv": "8ceb4f3a7e0a2a0810af539ede162995e386985b94a62e39d74eb8eeec7da652",
+    "02_du_lieu/03_du_lieu_app/vimedical_external_test.csv": "ea03d0d435bb4d2f672a49fcc066630167003f170a4bfd05fa82ef94a3d2dcd1",
+    "02_du_lieu/02_da_xu_ly/nhom_tabular/disease_symptom_extensive/val.csv": "6d815df010ee21f5743976b3f261f7552ef65268c0a7b8bcd9541da4e0bcae35",
+    "02_du_lieu/02_da_xu_ly/nhom_tabular/disease_symptom_extensive/test.csv": "d0a78af05facfeb24db0edb88c5b435f8cb0bc106c3faf0d0d15ca6051a7cea8"
+  }
+}

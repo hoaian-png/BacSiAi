@@ -1,6 +1,6 @@
 {
-  "run_id": "run_20261211_123742",
-  "split_run_id": "split_20261211_094709",
+  "run_id": "run_20261213_130729",
+  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
   "dataset": "symptom2disease",
   "model": "random_forest",
   "class_names": [
@@ -44,58 +44,58 @@
     },
     {
       "bin": "[0.2, 0.3]",
-      "count": 3,
-      "mean_confidence": 0.23,
-      "empirical_accuracy": 0.6667
+      "count": 2,
+      "mean_confidence": 0.2455,
+      "empirical_accuracy": 0.5
     },
     {
       "bin": "[0.3, 0.4]",
       "count": 9,
-      "mean_confidence": 0.3599,
-      "empirical_accuracy": 0.7778
+      "mean_confidence": 0.353,
+      "empirical_accuracy": 0.4444
     },
     {
       "bin": "[0.4, 0.5]",
-      "count": 9,
-      "mean_confidence": 0.4658,
-      "empirical_accuracy": 0.8889
+      "count": 16,
+      "mean_confidence": 0.444,
+      "empirical_accuracy": 0.75
     },
     {
       "bin": "[0.5, 0.6]",
-      "count": 10,
-      "mean_confidence": 0.552,
-      "empirical_accuracy": 0.6
+      "count": 14,
+      "mean_confidence": 0.5574,
+      "empirical_accuracy": 0.8571
     },
     {
       "bin": "[0.6, 0.7]",
-      "count": 21,
-      "mean_confidence": 0.6541,
-      "empirical_accuracy": 0.9048
+      "count": 17,
+      "mean_confidence": 0.6482,
+      "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.7, 0.8]",
-      "count": 26,
-      "mean_confidence": 0.7558,
-      "empirical_accuracy": 0.9615
+      "count": 39,
+      "mean_confidence": 0.7607,
+      "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.8, 0.9]",
-      "count": 88,
-      "mean_confidence": 0.8593,
+      "count": 77,
+      "mean_confidence": 0.853,
       "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.9, 1.0]",
-      "count": 8,
-      "mean_confidence": 0.905,
-      "empirical_accuracy": 1.0
+      "count": 0,
+      "mean_confidence": 0.0,
+      "empirical_accuracy": 0.0
     }
   ],
   "classification_report": {
     "Acne": {
-      "precision": 1.0,
+      "precision": 0.8571428571428571,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.9230769230769231,
       "support": 6.0
     },
     "Arthritis": {
@@ -117,21 +117,21 @@
       "support": 7.0
     },
     "Chicken pox": {
-      "precision": 0.6666666666666666,
-      "recall": 0.8571428571428571,
-      "f1-score": 0.75,
+      "precision": 0.625,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.6666666666666666,
       "support": 7.0
     },
     "Common Cold": {
-      "precision": 0.7777777777777778,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1-score": 0.875,
+      "f1-score": 1.0,
       "support": 7.0
     },
     "Dengue": {
-      "precision": 0.7777777777777778,
-      "recall": 0.875,
-      "f1-score": 0.8235294117647058,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
       "support": 8.0
     },
     "Dimorphic Hemorrhoids": {
@@ -141,9 +141,9 @@
       "support": 5.0
     },
     "Fungal infection": {
-      "precision": 1.0,
+      "precision": 0.8571428571428571,
       "recall": 0.8571428571428571,
-      "f1-score": 0.9230769230769231,
+      "f1-score": 0.8571428571428571,
       "support": 7.0
     },
     "Hypertension": {
@@ -154,8 +154,8 @@
     },
     "Impetigo": {
       "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
+      "recall": 0.8571428571428571,
+      "f1-score": 0.9230769230769231,
       "support": 7.0
     },
     "Jaundice": {
@@ -178,8 +178,8 @@
     },
     "Pneumonia": {
       "precision": 1.0,
-      "recall": 0.8571428571428571,
-      "f1-score": 0.9230769230769231,
+      "recall": 1.0,
+      "f1-score": 1.0,
       "support": 7.0
     },
     "Psoriasis": {
@@ -225,9 +225,9 @@
       "support": 7.0
     },
     "peptic ulcer disease": {
-      "precision": 1.0,
-      "recall": 0.875,
-      "f1-score": 0.9333333333333333,
+      "precision": 0.8888888888888888,
+      "recall": 1.0,
+      "f1-score": 0.9411764705882353,
       "support": 8.0
     },
     "urinary tract infection": {
@@ -236,17 +236,17 @@
       "f1-score": 0.9411764705882353,
       "support": 8.0
     },
-    "accuracy": 0.9367816091954023,
+    "accuracy": 0.9310344827586207,
     "macro avg": {
-      "precision": 0.9477513227513228,
-      "recall": 0.939401455026455,
-      "f1-score": 0.9398259624362565,
+      "precision": 0.937582671957672,
+      "recall": 0.9334490740740741,
+      "f1-score": 0.9328727644904116,
       "support": 174.0
     },
     "weighted avg": {
-      "precision": 0.9476372924648786,
-      "recall": 0.9367816091954023,
-      "f1-score": 0.9383455990707512,
+      "precision": 0.9378420908593321,
+      "recall": 0.9310344827586207,
+      "f1-score": 0.9316967458955289,
       "support": 174.0
     }
   },
@@ -309,18 +309,18 @@
       6,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
       1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -359,62 +359,62 @@
       0,
       0,
       0,
+      0,
+      5,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      2,
       0,
       6,
-      0,
-      1,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      0,
-      7,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
-    ],
-    [
-      0,
-      0,
-      0,
-      0,
-      1,
-      0,
-      7,
       0,
       0,
       0,
@@ -512,6 +512,7 @@
       0
     ],
     [
+      1,
       0,
       0,
       0,
@@ -521,8 +522,7 @@
       0,
       0,
       0,
-      0,
-      7,
+      6,
       0,
       0,
       0,
@@ -621,7 +621,6 @@
       0,
       0,
       0,
-      1,
       0,
       0,
       0,
@@ -630,7 +629,8 @@
       0,
       0,
       0,
-      6,
+      0,
+      7,
       0,
       0,
       0,
@@ -646,11 +646,11 @@
       0,
       0,
       0,
+      0,
+      0,
+      0,
+      0,
       1,
-      0,
-      0,
-      0,
-      0,
       0,
       0,
       0,
@@ -674,7 +674,7 @@
       0,
       0,
       0,
-      1,
+      0,
       0,
       0,
       0,
@@ -690,7 +690,7 @@
       0,
       0,
       0,
-      0,
+      1,
       0
     ],
     [
@@ -840,13 +840,13 @@
       0,
       0,
       0,
-      1,
       0,
       0,
       0,
       0,
       0,
-      7,
+      0,
+      8,
       0
     ],
     [

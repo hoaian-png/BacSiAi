@@ -1,6 +1,6 @@
 {
-  "run_id": "run_20261211_123742",
-  "split_run_id": "split_20261211_094709",
+  "run_id": "run_20261213_130729",
+  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
   "dataset": "symptom_to_diagnosis",
   "model": "logistic_regression",
   "class_names": [
@@ -42,51 +42,51 @@
     },
     {
       "bin": "[0.2, 0.3]",
-      "count": 10,
-      "mean_confidence": 0.2516,
+      "count": 5,
+      "mean_confidence": 0.2571,
       "empirical_accuracy": 0.6
     },
     {
       "bin": "[0.3, 0.4]",
       "count": 6,
-      "mean_confidence": 0.379,
-      "empirical_accuracy": 0.8333
+      "mean_confidence": 0.3641,
+      "empirical_accuracy": 0.3333
     },
     {
       "bin": "[0.4, 0.5]",
-      "count": 7,
-      "mean_confidence": 0.4569,
-      "empirical_accuracy": 0.7143
+      "count": 19,
+      "mean_confidence": 0.46,
+      "empirical_accuracy": 0.8947
     },
     {
       "bin": "[0.5, 0.6]",
-      "count": 13,
-      "mean_confidence": 0.5496,
-      "empirical_accuracy": 0.8462
+      "count": 21,
+      "mean_confidence": 0.5516,
+      "empirical_accuracy": 0.8095
     },
     {
       "bin": "[0.6, 0.7]",
-      "count": 17,
-      "mean_confidence": 0.6573,
-      "empirical_accuracy": 0.8824
+      "count": 27,
+      "mean_confidence": 0.6492,
+      "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.7, 0.8]",
-      "count": 33,
-      "mean_confidence": 0.7516,
-      "empirical_accuracy": 0.9697
+      "count": 34,
+      "mean_confidence": 0.759,
+      "empirical_accuracy": 0.9706
     },
     {
       "bin": "[0.8, 0.9]",
-      "count": 59,
-      "mean_confidence": 0.8527,
+      "count": 36,
+      "mean_confidence": 0.8274,
       "empirical_accuracy": 1.0
     },
     {
       "bin": "[0.9, 1.0]",
-      "count": 3,
-      "mean_confidence": 0.903,
-      "empirical_accuracy": 1.0
+      "count": 0,
+      "mean_confidence": 0.0,
+      "empirical_accuracy": 0.0
     }
   ],
   "classification_report": {
@@ -97,9 +97,9 @@
       "support": 7.0
     },
     "arthritis": {
-      "precision": 0.8571428571428571,
+      "precision": 1.0,
       "recall": 1.0,
-      "f1-score": 0.9230769230769231,
+      "f1-score": 1.0,
       "support": 6.0
     },
     "bronchial asthma": {
@@ -109,15 +109,15 @@
       "support": 7.0
     },
     "cervical spondylosis": {
-      "precision": 1.0,
+      "precision": 0.875,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.9333333333333333,
       "support": 7.0
     },
     "chicken pox": {
-      "precision": 0.7142857142857143,
-      "recall": 0.625,
-      "f1-score": 0.6666666666666666,
+      "precision": 0.8571428571428571,
+      "recall": 0.75,
+      "f1-score": 0.8,
       "support": 8.0
     },
     "common cold": {
@@ -127,9 +127,9 @@
       "support": 7.0
     },
     "dengue": {
-      "precision": 0.75,
-      "recall": 0.75,
-      "f1-score": 0.75,
+      "precision": 0.875,
+      "recall": 0.875,
+      "f1-score": 0.875,
       "support": 8.0
     },
     "diabetes": {
@@ -145,15 +145,15 @@
       "support": 7.0
     },
     "fungal infection": {
-      "precision": 1.0,
+      "precision": 0.8571428571428571,
       "recall": 0.8571428571428571,
-      "f1-score": 0.9230769230769231,
+      "f1-score": 0.8571428571428571,
       "support": 7.0
     },
     "gastroesophageal reflux disease": {
-      "precision": 1.0,
+      "precision": 0.8333333333333334,
       "recall": 0.8333333333333334,
-      "f1-score": 0.9090909090909091,
+      "f1-score": 0.8333333333333334,
       "support": 6.0
     },
     "hypertension": {
@@ -188,8 +188,8 @@
     },
     "peptic ulcer disease": {
       "precision": 1.0,
-      "recall": 1.0,
-      "f1-score": 1.0,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.8333333333333334,
       "support": 7.0
     },
     "pneumonia": {
@@ -199,15 +199,15 @@
       "support": 6.0
     },
     "psoriasis": {
-      "precision": 0.7777777777777778,
-      "recall": 0.875,
-      "f1-score": 0.8235294117647058,
+      "precision": 0.75,
+      "recall": 0.75,
+      "f1-score": 0.75,
       "support": 8.0
     },
     "typhoid": {
-      "precision": 1.0,
+      "precision": 0.875,
       "recall": 1.0,
-      "f1-score": 1.0,
+      "f1-score": 0.9333333333333333,
       "support": 7.0
     },
     "urinary tract infection": {
@@ -222,17 +222,17 @@
       "f1-score": 1.0,
       "support": 8.0
     },
-    "accuracy": 0.918918918918919,
+    "accuracy": 0.9121621621621622,
     "macro avg": {
-      "precision": 0.9306457431457432,
-      "recall": 0.9221861471861472,
-      "f1-score": 0.9224282105298148,
+      "precision": 0.9226190476190476,
+      "recall": 0.9148809523809525,
+      "f1-score": 0.9142479994752722,
       "support": 148.0
     },
     "weighted avg": {
-      "precision": 0.9236781424281425,
-      "recall": 0.918918918918919,
-      "f1-score": 0.9173993512228806,
+      "precision": 0.9171090733590734,
+      "recall": 0.9121621621621622,
+      "f1-score": 0.9101283101283102,
       "support": 148.0
     }
   },
@@ -338,9 +338,9 @@
       0,
       0,
       0,
-      5,
+      6,
       0,
-      2,
+      1,
       0,
       0,
       0,
@@ -386,9 +386,9 @@
       0,
       0,
       0,
-      2,
+      1,
       0,
-      6,
+      7,
       0,
       0,
       0,
@@ -599,9 +599,9 @@
     ],
     [
       0,
+      0,
+      0,
       1,
-      0,
-      0,
       0,
       0,
       0,
@@ -632,16 +632,16 @@
       0,
       0,
       0,
+      1,
       0,
       0,
       0,
       0,
       0,
-      0,
-      7,
-      0,
+      5,
       0,
       0,
+      1,
       0,
       0
     ],
@@ -679,7 +679,7 @@
       0,
       0,
       0,
-      0,
+      1,
       0,
       0,
       1,
@@ -688,7 +688,7 @@
       0,
       0,
       0,
-      7,
+      6,
       0,
       0,
       0

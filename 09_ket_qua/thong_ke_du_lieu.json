@@ -8,14 +8,14 @@
     "exact_duplicates_removed": 47,
     "near_duplicates_removed": 42,
     "conflicting_vectors_merged": 0,
-    "clean_rows": 1111,
+    "clean_rows": 1521,
     "num_classes": 24,
-    "train_rows": 773,
+    "train_rows": 1183,
     "val_rows": 164,
     "test_rows": 174,
     "leakage_overlap_rows": 0,
-    "max_char_sim_train_val": 0.8401,
-    "max_char_sim_train_test": 0.8132
+    "max_char_sim_train_val": 0.8052,
+    "max_char_sim_train_test": 0.808
   },
   {
     "dataset": "symptom_to_diagnosis",
@@ -26,14 +26,14 @@
     "exact_duplicates_removed": 5,
     "near_duplicates_removed": 41,
     "conflicting_vectors_merged": 0,
-    "clean_rows": 1019,
+    "clean_rows": 1352,
     "num_classes": 22,
-    "train_rows": 713,
+    "train_rows": 1046,
     "val_rows": 158,
     "test_rows": 148,
     "leakage_overlap_rows": 0,
-    "max_char_sim_train_val": 0.8344,
-    "max_char_sim_train_test": 0.806
+    "max_char_sim_train_val": 0.7935,
+    "max_char_sim_train_test": 0.8051
   },
   {
     "dataset": "disease_symptom_extensive",
