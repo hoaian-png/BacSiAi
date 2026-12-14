@@ -16,7 +16,7 @@ _TEETH = re.compile(
 _DENTAL_SITE = re.compile(r"\b(?:tooth|teeth|gum|gums|rang|nuou)\b")
 _DENTAL_SYMPTOM = re.compile(r"\b(?:pain|decay|cavity|sensitive|bleeding|dau|buot|sau|chay mau)\b")
 _FRACTURE = re.compile(
-    r"\b(?:fracture[ds]?|broken (?:bone|arm|leg|wrist|ankle)|gay xuong|ran xuong|trat khop|dislocated joint)\b"
+    r"\b(?:fracture[ds]?|broken (?:bone|arm|hand|leg|wrist|ankle)|gay xuong|gay tay|gay chan|gay ngon|gay co tay|gay cang tay|ran xuong|trat khop|dislocated joint)\b"
 )
 _INJURY = re.compile(r"\b(?:fell|fall|crash|accident|injured|injury|te xe|nga xe|bi nga|tai nan|chan thuong)\b")
 _LOCAL_INJURY = re.compile(r"\b(?:wrist|forearm|ankle|swelling|swollen|bruis(?:e|ed|ing)|co tay|cang tay|co chan|bam tim|sung)\b")

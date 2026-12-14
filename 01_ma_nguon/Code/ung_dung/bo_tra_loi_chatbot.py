@@ -464,6 +464,45 @@ def _sanitize_nmt_no_disease_leak(nmt_en: str, positive_vi: str) -> str:
     if "migraine" in out.lower() and not has_drug_ctx:
         replacement = "throbbing headache visual disturbance blurred vision" if "nua dau" in vi_fold else "severe headache"
         out = re.sub(r"\bmigraines?\b", replacement, out, flags=re.IGNORECASE)
+    # envit5 hay bịa thêm "loss of taste" / "loss of smell" khi thấy chuỗi "sốt, ho, khó thở"
+    has_taste_loss = bool(re.search(r"\b(?:mat vi giac|mat vi|khong thay vi|loss of taste)\b", vi_fold))
+    if not has_taste_loss:
+        out = re.sub(r",?\s*\bloss of taste\b(?:\s+and\s+smell)?\s*,?", ", ", out, flags=re.IGNORECASE)
+    has_smell_loss = bool(re.search(r"\b(?:mat khuu giac|mat mui|khong ngui|loss of smell)\b", vi_fold))
+    if not has_smell_loss:
+        out = re.sub(r",?\s*\bloss of smell\b\s*,?", ", ", out, flags=re.IGNORECASE)
+    # Khử lặp cụm từ do NMT sinh dư (VD: "fever, cough, ..., fever cough, joint pain" hoặc nối dính đuôi cũ)
+    _MASHED_TAILS = (
+        ("pain behind the eyes", ("orbital", "eyes", "behind")),
+        ("skin rash", ("rash",)),
+        ("shortness of breath", ("shortness", "breath")),
+        ("high fever", ("fever",)),
+        ("joint pain", ("joint",)),
+    )
+    clauses = [re.sub(r"\s+", " ", c).strip(" ,.") for c in out.split(",")]
+    seen_clauses: list[str] = []
+    for cl in clauses:
+        if not cl:
+            continue
+        if len(cl.split()) >= 5 and seen_clauses:
+            seen_blob = " ".join(seen_clauses).lower()
+            stripped = True
+            while stripped and len(cl.split()) >= 5:
+                stripped = False
+                for tail, anchors in _MASHED_TAILS:
+                    if cl.lower().endswith(" " + tail) and any(a in seen_blob for a in anchors):
+                        cl = cl[: -(len(tail) + 1)].strip(" ,.")
+                        stripped = True
+        if not cl:
+            continue
+        words = cl.lower().split()
+        if seen_clauses and all(
+            any(re.search(rf"\b{re.escape(w)}\b", prev.lower()) for prev in seen_clauses)
+            for w in words
+        ):
+            continue
+        seen_clauses.append(cl)
+    out = ", ".join(seen_clauses)
     return out
 
 
@@ -781,12 +820,27 @@ def _tabular_clarification_specs(bundle: dict, query: str, features: list, candi
     return result
 
 
+def _text_needs_clarification(positive_vi: str, vi_matches: List[str], probs: np.ndarray) -> bool:
+    """Khi chưa trên 60% hoặc mới nêu <= 1 triệu chứng chung chung (< 75%), hỏi thêm thay vì chốt sớm."""
+    if probs.size == 0:
+        return False
+    top1 = float(np.max(probs))
+    if top1 < 0.60:
+        return True
+    sym_ids = set(_extract_symptom_ids_from_raw(positive_vi))
+    if len(sym_ids) > 1 or (not sym_ids and len(vi_matches) > 1):
+        return False
+    return top1 < 0.75
+
+
 def _tabular_questions(bundle, query, features, probs):
-    ranked = np.argsort(-probs, kind="stable")[:5]
+    order = np.argsort(-probs, kind="stable")
+    ranked = order[:5]
     margin = probs[ranked[0]] - probs[ranked[1]] if len(ranked) > 1 else 1.0
-    if len(features) >= 4 and probs[ranked[0]] >= .05 and margin >= .025:
+    if len(features) >= 4 and probs[ranked[0]] >= .85 and margin >= .025:
         return []
-    candidates = bundle["label_encoder"].inverse_transform(ranked)
+    pool_size = 12 if (len(features) < 4 or probs[ranked[0]] < .50) else 5
+    candidates = bundle["label_encoder"].inverse_transform(order[:pool_size])
     return _tabular_clarification_specs(bundle, query, features, candidates)
 
 
@@ -991,8 +1045,11 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
         conf_level = gating["confidence_level"]
         if ds_type == "tabular" and len(matched_features) >= 4 and probs.max() >= .05:
             probs = rerank_tabular(bundle, X[0], probs)
+        text_clarify = False
         if ds_type == "tabular":
             clarification = _tabular_questions(bundle, user_input, matched_features, probs)
+        else:
+            text_clarify = _text_needs_clarification(positive_only, vi_matches, probs)
         ranked = np.argsort(-probs, kind="stable") if ds_type == "tabular" else np.argsort(probs)[::-1]
         top_idx = ranked[:top_k]
         predictions = [
@@ -1003,15 +1060,21 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             for idx in top_idx
         ]
     else:
+        text_clarify = False
         pred_idx = int(model.predict(X)[0])
         predictions = [
             {"disease": str(le.inverse_transform([pred_idx])[0]), "confidence": None}
         ]
         conf_level = "unknown"
 
+    out_reason = (
+        "tabular_needs_clarification"
+        if clarification
+        else ("text_needs_clarification" if text_clarify else "ok")
+    )
     return {
         "status": "ok",
-        "reason": "tabular_needs_clarification" if clarification else "ok",
+        "reason": out_reason,
         "query_text": user_input,
         "nmt_english_text": nmt_en,
         "predictions": predictions,
@@ -1130,6 +1193,11 @@ def predict_ensemble_top_k(
             },
         )
 
+    text_clarify = False
+    if ds_type == "text":
+        pos_only = parse_symptom_clauses(user_input, tabular=False)["current_text"]
+        text_clarify = _text_needs_clarification(pos_only, vi_matches, total_probs)
+
     top_idx = np.argsort(total_probs)[::-1][:top_k]
     predictions = [
         {
@@ -1138,9 +1206,14 @@ def predict_ensemble_top_k(
         }
         for idx in top_idx
     ]
+    out_reason = (
+        "tabular_needs_clarification"
+        if clarification
+        else ("text_needs_clarification" if text_clarify else "ok")
+    )
     return {
         "status": "ok",
-        "reason": "tabular_needs_clarification" if clarification else "ok",
+        "reason": out_reason,
         "query_text": user_input,
         "nmt_english_text": nmt_en,
         "predictions": predictions,
@@ -1521,12 +1594,26 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
         ]
         return "\n".join(lines)
 
-    if reason == "tabular_needs_clarification":
+    if reason in ("tabular_needs_clarification", "text_needs_clarification"):
+        preds = result.get("predictions") or []
+        top1_conf = preds[0].get("confidence") if preds else None
+        if reason == "text_needs_clarification":
+            conf_note = (
+                f"Triệu chứng bạn nhập còn quá chung chung giữa nhiều bệnh (độ tin cậy cao nhất mới đạt `{top1_conf}%`). "
+                if top1_conf is not None
+                else "Triệu chứng bạn nhập còn quá chung chung giữa nhiều bệnh. "
+            )
+        else:
+            conf_note = (
+                f"Triệu chứng bạn nhập hiện còn chung chung giữa nhiều bệnh (độ tin cậy cao nhất mới đạt `{top1_conf}%` < `85%`). "
+                if top1_conf is not None
+                else "Triệu chứng bạn nhập hiện còn chung chung giữa nhiều bệnh (độ tin cậy chưa đạt `85%`). "
+            )
         return "\n".join(prefix_lines + [
             "### Cần thêm thông tin triệu chứng",
-            "Mô tả hiện tại chưa đủ để xếp một bệnh lên đầu. Bạn bổ sung giúp thông tin sau.",
+            conf_note + "Bạn vui lòng nhập thêm triệu chứng đi kèm hoặc trả lời các câu hỏi gợi ý sau:",
             *[f"{index}. {question}" for index, question in enumerate(build_clarifying_questions(result), 1)],
-            "Bạn có thể trả lời theo số, chẳng hạn 1: có, 2: không.",
+            "Bạn có thể mô tả thêm triệu chứng mới hoặc trả lời theo số, chẳng hạn `1: có, 2: không`.",
             "> **Lưu ý y tế:** Kết quả đối chiếu chỉ mang tính tham khảo. Hãy hỏi bác sĩ để được chẩn đoán.",
         ])
 
@@ -1837,6 +1924,12 @@ def process_conversation_turn(
                     new_state["known_details"] = _merge_unique_clauses(new_state["known_details"], [clause])
             composed = _compose_state_query(new_state)
             res = _run_prediction_on_query(composed, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
+            max_clarify_turns = 5 if res.get("reason") == "text_needs_clarification" else 2
+            if res.get("reason") in ("tabular_needs_clarification", "text_needs_clarification") and new_state["turn_count"] >= max_clarify_turns:
+                res["reason"] = "ok"
+                res["clarification_questions"] = []
+                res["clarification_specs"] = []
+                res["low_confidence_warning"] = True
             new_specs = build_clarifying_question_specs(res, state=new_state)
             new_state["pending_question_specs"] = new_specs
             new_state["pending_questions"] = [s["text"] for s in new_specs]
@@ -1938,6 +2031,12 @@ def process_conversation_turn(
         return new_state, _rejected_result(reason, t0, past_resolved_symptoms=past_syms)
 
     res = _run_prediction_on_query(composed, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
+    max_clarify_turns = 5 if res.get("reason") == "text_needs_clarification" else 2
+    if res.get("reason") in ("tabular_needs_clarification", "text_needs_clarification") and new_state["turn_count"] >= max_clarify_turns:
+        res["reason"] = "ok"
+        res["clarification_questions"] = []
+        res["clarification_specs"] = []
+        res["low_confidence_warning"] = True
     new_specs = build_clarifying_question_specs(res, state=new_state)
     new_state["pending_question_specs"] = new_specs
     new_state["pending_questions"] = [s["text"] for s in new_specs]

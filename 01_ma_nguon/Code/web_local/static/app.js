@@ -384,8 +384,9 @@ function buildAssistantCardHtml(msg) {
     mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Triệu chứng ngoài dữ liệu huấn luyện:</strong> Đặc trưng <code>${escapeHtml((s.unsupported_features || []).join(", "))}</code> không có mẫu dương trong tập Train của bộ này.</div>`;
   } else if (reason === "out_of_scope_low_confidence") {
     mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Độ tin cậy quá thấp / Ngoài phạm vi bệnh:</strong> Phân bố xác suất quá dàn trải, chưa đủ cơ sở gợi ý bệnh trong bộ dữ liệu này.</div>`;
-  } else if (reason === "tabular_needs_clarification") {
-    mainSectionHtml = `<div class="alert-banner alert-info"><strong>Cần thêm thông tin triệu chứng:</strong> Mô tả hiện tại chưa đủ để xếp một bệnh lên đầu.</div>`;
+  } else if (reason === "tabular_needs_clarification" || reason === "text_needs_clarification") {
+    const top1Pct = s.predictions?.[0]?.confidence != null ? ` (${Number(s.predictions[0].confidence).toFixed(1)}%)` : "";
+    mainSectionHtml = `<div class="alert-banner alert-info"><strong>Cần thêm thông tin triệu chứng${escapeHtml(top1Pct)}:</strong> Triệu chứng bạn nhập còn chung chung giữa nhiều bệnh (độ tin cậy chưa vượt 60%). Hãy mô tả thêm triệu chứng đi kèm hoặc chọn nhanh các câu hỏi gợi ý bên dưới.</div>`;
   } else if (reason === "subject_switch_confirmation") {
     mainSectionHtml = `<div class="alert-banner alert-info"><strong>Phát hiện chuyển người bệnh:</strong> Hãy bấm nút <strong>Ca mới</strong> ở thanh công cụ phía trên trước khi nhập triệu chứng cho người khác để tránh trộn lẫn dữ liệu.</div>`;
   } else if (reason === "uncertain_only") {

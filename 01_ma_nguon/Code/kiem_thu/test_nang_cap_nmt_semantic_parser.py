@@ -21,6 +21,7 @@ from ung_dung.bo_tra_loi_chatbot import (  # noqa: E402
     DISEASE_DESC_VI,
     DISEASE_VI_MAP,
     _evaluate_confidence_gating,
+    _sanitize_nmt_no_disease_leak,
     build_clarifying_questions,
     create_empty_dialogue_state,
     extract_canonical_symptom_ids,
@@ -202,3 +203,38 @@ def test_migraine_jaundice_arthritis_and_hemorrhoids_alignment() -> None:
     res_hem = predict_top_k(svc_s2d, "Tôi hay bị chảy máu hậu môn, đau rát khi đi vệ sinh và thấy búi trĩ sa.", top_k=3)
     assert res_hem["status"] == "ok"
     assert not res_hem["no_feature_matched"]
+
+
+def test_sanitize_nmt_removes_hallucinated_taste_smell_and_duplicates() -> None:
+    raw = "I have fever, cough, shortness of breath, loss of taste fever cough, joint pain"
+    cleaned = _sanitize_nmt_no_disease_leak(raw, "sốt, ho, khó thở, đau khớp")
+    assert "loss of taste" not in cleaned.lower()
+    assert cleaned == "I have fever, cough, shortness of breath, joint pain"
+
+    # Khi người dùng thực sự nói mất vị giác thì phải giữ lại
+    kept = _sanitize_nmt_no_disease_leak("I have fever, loss of taste", "Tôi bị sốt và mất vị giác")
+    assert "loss of taste" in kept.lower()
+
+    # Khử cụm nối dính đuôi cũ ("broken hand pain behind the eyes skin rash")
+    mashed = "high fever, headache, red rash, orbital pain, feverish rash, hand pain, broken hand pain behind the eyes skin rash"
+    unmashed = _sanitize_nmt_no_disease_leak(mashed, "sốt cao, đau đầu, phát ban đỏ, đau hốc mắt, đau tay gãy tay")
+    assert unmashed == "high fever, headache, red rash, orbital pain, feverish rash, hand pain, broken hand"
+
+
+def test_single_generic_cough_asks_clarification_before_concluding() -> None:
+    svc_s2d = load_model_bundle("symptom2disease", "linear_svc")
+    assert svc_s2d is not None
+    r_cough = predict_top_k(svc_s2d, "ho", top_k=3)
+    assert r_cough["status"] == "ok"
+    assert r_cough["reason"] == "text_needs_clarification"
+
+    # Dưới 60% dù nhiều triệu chứng vẫn phải hỏi thêm
+    r_ambig = predict_top_k(svc_s2d, "Tôi bị ho có đờm đặc, sốt cao, ớn lạnh và khó thở.", top_k=3)
+    assert r_ambig["status"] == "ok"
+    assert r_ambig["reason"] == ("text_needs_clarification" if r_ambig["predictions"][0]["confidence"] < 60.0 else "ok")
+
+    # Trên 60% với nhiều triệu chứng -> kết luận bình thường
+    r_clear = predict_top_k(svc_s2d, "Tôi bị đau nửa đầu dữ dội giật theo nhịp mạch, kèm buồn nôn, mờ mắt và sợ ánh sáng mạnh.", top_k=3)
+    assert r_clear["status"] == "ok"
+    assert r_clear["predictions"][0]["confidence"] >= 60.0
+    assert r_clear["reason"] == "ok"

@@ -131,3 +131,9 @@ def test_translation_preserves_context_without_inventing_symptoms():
 def test_translation_keeps_location_exposure_and_duration(query, term):
     _, matches = map_vietnamese_to_english(query)
     assert any(term == match.split("→")[1].strip() for match in matches)
+
+
+def test_fracture_hand_triggers_out_of_scope(official_text_svc):
+    res = predict_top_k(official_text_svc, "đau tay gãy tay")
+    assert res["status"] == "rejected"
+    assert res["reason"] == "out_of_scope_specialty"

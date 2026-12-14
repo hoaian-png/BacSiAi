@@ -97,6 +97,10 @@ def test_chatbot_prediction_and_reply(dataset_key: str, prompt: str) -> None:
         assert res["reason"] == "tabular_needs_clarification"
         assert "Cần thêm thông tin triệu chứng" in reply
         assert disease not in reply
+    elif res["predictions"][0]["confidence"] < 60.0:
+        assert res["reason"] == "text_needs_clarification"
+        assert "Cần thêm thông tin triệu chứng" in reply
+        assert disease not in reply
     else:
         assert disease in reply
 

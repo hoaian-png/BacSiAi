@@ -20,7 +20,7 @@
     "n_unique_queries_with_qa_label": 2,
     "n_query_dataset_pairs_evaluated": 4,
     "model_evaluated": "logistic_regression",
-    "top1_accuracy": 0.75,
+    "top1_accuracy": 1.0,
     "top3_accuracy": 1.0
   },
   "cases": [
@@ -38,15 +38,15 @@
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 64.8
+              "confidence": 61.94
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 21.91
+              "confidence": 25.52
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 3.31
+              "confidence": 2.89
             }
           ]
         },
@@ -56,33 +56,33 @@
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 57.15
+              "confidence": 55.32
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 20.15
+              "confidence": 23.74
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 10.56
+              "confidence": 8.39
             }
           ]
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
-              "disease": "endometriosis",
-              "confidence": 39.09
-            },
-            {
-              "disease": "spontaneous abortion",
-              "confidence": 29.89
-            },
-            {
               "disease": "cystitis",
-              "confidence": 16.14
+              "confidence": 89.06
+            },
+            {
+              "disease": "vaginismus",
+              "confidence": 1.66
+            },
+            {
+              "disease": "idiopathic irregular menstrual cycle",
+              "confidence": 1.46
             }
           ]
         }
@@ -133,19 +133,19 @@
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
               "disease": "pituitary adenoma",
-              "confidence": 12.47
+              "confidence": 12.93
             },
             {
               "disease": "tietze syndrome",
-              "confidence": 4.07
+              "confidence": 4.22
             },
             {
               "disease": "kidney failure",
-              "confidence": 4.06
+              "confidence": 4.21
             }
           ]
         }
@@ -164,15 +164,15 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 35.65
+              "confidence": 34.67
             },
             {
               "disease": "Common Cold",
-              "confidence": 20.9
+              "confidence": 25.93
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 18.62
+              "confidence": 21.61
             }
           ]
         },
@@ -182,33 +182,33 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 54.65
+              "confidence": 53.1
             },
             {
               "disease": "common cold",
-              "confidence": 14.37
+              "confidence": 23.42
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 9.72
+              "confidence": 10.85
             }
           ]
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
               "disease": "salivary gland disorder",
-              "confidence": 23.58
+              "confidence": 23.86
             },
             {
               "disease": "allergy to animals",
-              "confidence": 14.24
+              "confidence": 14.41
             },
             {
               "disease": "oral mucosal lesion",
-              "confidence": 10.9
+              "confidence": 11.03
             }
           ]
         }
@@ -227,15 +227,15 @@
           "top3": [
             {
               "disease": "Fungal infection",
-              "confidence": 44.46
+              "confidence": 47.19
             },
             {
               "disease": "Psoriasis",
-              "confidence": 26.18
+              "confidence": 17.18
             },
             {
-              "disease": "Acne",
-              "confidence": 10.81
+              "disease": "Chicken pox",
+              "confidence": 15.3
             }
           ]
         },
@@ -245,33 +245,33 @@
           "top3": [
             {
               "disease": "fungal infection",
-              "confidence": 48.1
+              "confidence": 55.42
             },
             {
               "disease": "psoriasis",
-              "confidence": 32.55
+              "confidence": 12.44
             },
             {
-              "disease": "jaundice",
-              "confidence": 3.88
+              "disease": "drug reaction",
+              "confidence": 9.28
             }
           ]
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
               "disease": "pityriasis rosea",
-              "confidence": 11.1
+              "confidence": 11.36
             },
             {
               "disease": "seborrheic keratosis",
-              "confidence": 6.66
+              "confidence": 6.82
             },
             {
               "disease": "allergy",
-              "confidence": 6.62
+              "confidence": 6.78
             }
           ]
         }
@@ -289,15 +289,15 @@
           "top3": [
             {
               "disease": "Hypertension",
-              "confidence": 71.25
+              "confidence": 70.32
             },
             {
               "disease": "Cervical spondylosis",
-              "confidence": 7.87
+              "confidence": 12.0
             },
             {
-              "disease": "Dengue",
-              "confidence": 2.94
+              "disease": "drug reaction",
+              "confidence": 2.63
             }
           ]
         },
@@ -307,33 +307,33 @@
           "top3": [
             {
               "disease": "hypertension",
-              "confidence": 57.0
+              "confidence": 70.03
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 11.09
             },
             {
               "disease": "cervical spondylosis",
-              "confidence": 7.84
-            },
-            {
-              "disease": "arthritis",
-              "confidence": 5.28
+              "confidence": 7.3
             }
           ]
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
-              "disease": "somatization disorder",
-              "confidence": 6.55
-            },
-            {
               "disease": "hydatidiform mole",
-              "confidence": 6.42
+              "confidence": 6.98
             },
             {
               "disease": "anemia of chronic disease",
-              "confidence": 4.56
+              "confidence": 4.95
+            },
+            {
+              "disease": "polycythemia vera",
+              "confidence": 4.32
             }
           ]
         }
@@ -373,15 +373,15 @@
           "top3": [
             {
               "disease": "Cervical spondylosis",
-              "confidence": 54.0
+              "confidence": 29.74
             },
             {
               "disease": "Arthritis",
-              "confidence": 19.67
+              "confidence": 19.03
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 4.09
+              "confidence": 12.81
             }
           ]
         },
@@ -391,33 +391,33 @@
           "top3": [
             {
               "disease": "cervical spondylosis",
-              "confidence": 44.24
-            },
-            {
-              "disease": "arthritis",
-              "confidence": 10.33
+              "confidence": 30.03
             },
             {
               "disease": "diabetes",
-              "confidence": 5.75
+              "confidence": 15.46
+            },
+            {
+              "disease": "arthritis",
+              "confidence": 10.38
             }
           ]
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
+              "disease": "transient ischemic attack",
+              "confidence": 65.53
+            },
+            {
               "disease": "bell palsy",
-              "confidence": 34.43
+              "confidence": 33.81
             },
             {
               "disease": "brain cancer",
-              "confidence": 27.68
-            },
-            {
-              "disease": "transient ischemic attack",
-              "confidence": 13.68
+              "confidence": 0.35
             }
           ]
         }
@@ -434,16 +434,16 @@
           "reason": "ok",
           "top3": [
             {
-              "disease": "peptic ulcer disease",
-              "confidence": 11.16
-            },
-            {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 11.09
+              "confidence": 14.23
             },
             {
-              "disease": "drug reaction",
-              "confidence": 9.56
+              "disease": "peptic ulcer disease",
+              "confidence": 11.59
+            },
+            {
+              "disease": "allergy",
+              "confidence": 9.35
             }
           ]
         },
@@ -453,21 +453,21 @@
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 22.46
+              "confidence": 25.65
             },
             {
-              "disease": "arthritis",
-              "confidence": 9.04
+              "disease": "diabetes",
+              "confidence": 8.27
             },
             {
-              "disease": "peptic ulcer disease",
-              "confidence": 5.8
+              "disease": "drug reaction",
+              "confidence": 6.13
             }
           ]
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
               "disease": "essential tremor",
@@ -498,15 +498,15 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 70.1
+              "confidence": 75.09
             },
             {
               "disease": "Migraine",
-              "confidence": 15.11
+              "confidence": 8.83
             },
             {
-              "disease": "Hypertension",
-              "confidence": 4.18
+              "disease": "peptic ulcer disease",
+              "confidence": 6.08
             }
           ]
         },
@@ -516,33 +516,33 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 77.44
+              "confidence": 74.62
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 6.59
+              "confidence": 14.22
             },
             {
-              "disease": "migraine",
-              "confidence": 6.08
+              "disease": "hypertension",
+              "confidence": 2.91
             }
           ]
         },
         "disease_symptom_extensive": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "tabular_needs_clarification",
           "top3": [
             {
-              "disease": "coronary atherosclerosis",
-              "confidence": 28.32
+              "disease": "iron deficiency anemia",
+              "confidence": 86.13
             },
             {
-              "disease": "iron deficiency anemia",
-              "confidence": 16.92
+              "disease": "hiatal hernia",
+              "confidence": 6.98
             },
             {
               "disease": "hemorrhoids",
-              "confidence": 8.98
+              "confidence": 1.25
             }
           ]
         }
