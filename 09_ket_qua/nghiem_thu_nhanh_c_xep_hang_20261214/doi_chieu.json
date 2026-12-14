@@ -1,0 +1,74 @@
+{
+  "before": {
+    "n": 200,
+    "correct": 30,
+    "top1": 10,
+    "ranked_top1": 18,
+    "top3": 35,
+    "clarification": 83,
+    "false_rejection": 0,
+    "blocked": 20
+  },
+  "wrong": 170,
+  "direct_wrong": 87,
+  "direct_wrong_in_top3": 15,
+  "direct_wrong_by_feature_count": {
+    "2": 59,
+    "3": 23,
+    "4": 5
+  },
+  "direct_wrong_with_conflicting_expected_labels_for_same_features": 2,
+  "rank_profile_sha256": "b5b168ab1da08e17a47be77cbecbe5418ace966e4afcedb27d5c6051bc055636",
+  "after": {
+    "n": 200,
+    "correct": 33,
+    "top1": 13,
+    "ranked_top1": 21,
+    "top3": 32,
+    "clarification": 83,
+    "false_rejection": 0,
+    "blocked": 20
+  },
+  "fixed": [
+    "014",
+    "016",
+    "093"
+  ],
+  "regressions": [],
+  "fixed_from_wrong_ranking": [
+    "014",
+    "016",
+    "093"
+  ],
+  "top3_added": [
+    "013"
+  ],
+  "top3_lost": [
+    "008",
+    "030",
+    "070",
+    "114"
+  ],
+  "text_regression": {
+    "A": {
+      "n": 37,
+      "correct": 32,
+      "top1": 30,
+      "ranked_top1": 30,
+      "top3": 34,
+      "clarification": 0,
+      "false_rejection": 0,
+      "blocked": 2
+    },
+    "B": {
+      "n": 34,
+      "correct": 25,
+      "top1": 23,
+      "ranked_top1": 23,
+      "top3": 30,
+      "clarification": 0,
+      "false_rejection": 0,
+      "blocked": 2
+    }
+  }
+}

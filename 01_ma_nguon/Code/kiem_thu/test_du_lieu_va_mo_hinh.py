@@ -92,7 +92,13 @@ def test_chatbot_prediction_and_reply(dataset_key: str, prompt: str) -> None:
 
     reply = format_chatbot_reply(res, dataset_key, "logistic_regression")
     assert "Lưu ý y tế" in reply
-    assert get_disease_display_name(res["predictions"][0]["disease"]) in reply
+    disease = get_disease_display_name(res["predictions"][0]["disease"])
+    if dataset_key == "disease_symptom_extensive":
+        assert res["reason"] == "tabular_needs_clarification"
+        assert "Cần thêm thông tin triệu chứng" in reply
+        assert disease not in reply
+    else:
+        assert disease in reply
 
 
 def test_batch_prediction_tab3() -> None:

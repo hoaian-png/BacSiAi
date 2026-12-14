@@ -1,0 +1,124 @@
+{
+  "session_id": "9d31de2c5e074fa7a625a62a06804667",
+  "initial": {
+    "status": "ok",
+    "reason": "tabular_needs_clarification",
+    "dataset_key": "disease_symptom_extensive",
+    "dataset_name": "Disease Symptom Extensive",
+    "model_key": "naive_bayes",
+    "model_name": "Naive Bayes",
+    "predictions": [
+      {
+        "disease_en": "vulvodynia",
+        "disease_vi": "Đau âm hộ mạn tính",
+        "description_vi": "Tình trạng đau rát, khó chịu vùng âm hộ mạn tính không rõ nguyên nhân nhiễm trùng cấp. Cần thăm khám chuyên khoa Phụ khoa để chẩn đoán phân biệt.",
+        "confidence": 13.59
+      },
+      {
+        "disease_en": "cystitis",
+        "disease_vi": "Viêm bàng quang",
+        "description_vi": "Viêm bàng quang gây tiểu buốt, tiểu rắt, tiểu gấp và đau tức vùng hạ vị. Cần uống đủ nước và khám chuyên khoa Tiết niệu.",
+        "confidence": 10.64
+      },
+      {
+        "disease_en": "temporary or benign blood in urine",
+        "disease_vi": "Tiểu máu thoáng qua hoặc lành tính",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 9.19
+      }
+    ],
+    "vi_matches": [
+      "tiểu buốt → painful urination burning sensation when urinating"
+    ],
+    "matched_tabular_features": [
+      "painful urination"
+    ],
+    "unsupported_features": [],
+    "past_resolved_symptoms": [],
+    "nmt_english_text": null,
+    "inference_ms": 3.83,
+    "red_flag_detected": false,
+    "is_treatment_request": false,
+    "low_confidence_warning": true,
+    "no_feature_matched": false,
+    "clarifying_questions": [
+      "Bạn có thấy máu trong nước tiểu không?",
+      "Bạn có ợ chua không?",
+      "Bạn có đau trên xương mu không?"
+    ],
+    "clarification_items": [
+      {
+        "text": "Bạn có thấy máu trong nước tiểu không?",
+        "kind": "yes_no",
+        "yes_clause": "tiểu ra máu",
+        "no_clause": "không tiểu ra máu",
+        "slot_id": "blood_in_urine",
+        "primary": true
+      },
+      {
+        "text": "Bạn có ợ chua không?",
+        "kind": "yes_no",
+        "slot_id": "tabular:regurgitation",
+        "feature": "regurgitation",
+        "yes_clause": "có ợ chua",
+        "no_clause": "không ợ chua"
+      },
+      {
+        "text": "Bạn có đau trên xương mu không?",
+        "kind": "yes_no",
+        "slot_id": "tabular:suprapubic pain",
+        "feature": "suprapubic pain",
+        "yes_clause": "có đau trên xương mu",
+        "no_clause": "không đau trên xương mu"
+      }
+    ],
+    "disclaimer": "Kết quả từ mô hình Học máy chỉ phục vụ tham khảo, không thay thế chẩn đoán của bác sĩ. Nếu triệu chứng kéo dài hoặc nặng hơn, hãy đến cơ sở y tế để được thăm khám."
+  },
+  "answer": {
+    "status": "ok",
+    "reason": "tabular_needs_clarification",
+    "dataset_key": "disease_symptom_extensive",
+    "dataset_name": "Disease Symptom Extensive",
+    "model_key": "naive_bayes",
+    "model_name": "Naive Bayes",
+    "predictions": [
+      {
+        "disease_en": "cystitis",
+        "disease_vi": "Viêm bàng quang",
+        "description_vi": "Viêm bàng quang gây tiểu buốt, tiểu rắt, tiểu gấp và đau tức vùng hạ vị. Cần uống đủ nước và khám chuyên khoa Tiết niệu.",
+        "confidence": 19.7
+      },
+      {
+        "disease_en": "temporary or benign blood in urine",
+        "disease_vi": "Tiểu máu thoáng qua hoặc lành tính",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 14.79
+      },
+      {
+        "disease_en": "urinary tract infection",
+        "disease_vi": "Nhiễm trùng đường tiết niệu",
+        "description_vi": "Nhiễm khuẩn đường tiết niệu gây tiểu buốt, tiểu rắt, đau vùng bụng dưới. Cần uống đủ nước và khám Tiết niệu.",
+        "confidence": 14.49
+      }
+    ],
+    "vi_matches": [
+      "tiểu buốt → painful urination burning sensation when urinating",
+      "tiểu ra máu → blood in urine"
+    ],
+    "matched_tabular_features": [
+      "painful urination",
+      "blood in urine"
+    ],
+    "unsupported_features": [],
+    "past_resolved_symptoms": [],
+    "nmt_english_text": null,
+    "inference_ms": 8.85,
+    "red_flag_detected": true,
+    "is_treatment_request": false,
+    "low_confidence_warning": true,
+    "no_feature_matched": false,
+    "clarifying_questions": [],
+    "clarification_items": [],
+    "disclaimer": "Kết quả từ mô hình Học máy chỉ phục vụ tham khảo, không thay thế chẩn đoán của bác sĩ. Nếu triệu chứng kéo dài hoặc nặng hơn, hãy đến cơ sở y tế để được thăm khám."
+  }
+}

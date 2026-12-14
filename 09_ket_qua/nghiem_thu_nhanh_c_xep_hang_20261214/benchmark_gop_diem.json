@@ -1,0 +1,462 @@
+{
+  "selected": [
+    "logistic_regression",
+    0.15,
+    false
+  ],
+  "val_dictionary": {
+    "official:0.0:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24775,
+      "top3": 36996
+    },
+    "bernoulli_sparse:0.15:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 25370,
+      "top3": 37183
+    },
+    "bernoulli_sparse:0.15:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 25341,
+      "top3": 37184
+    },
+    "bernoulli_sparse:0.3:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 25769,
+      "top3": 37266
+    },
+    "bernoulli_sparse:0.3:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 25749,
+      "top3": 37249
+    },
+    "bernoulli_sparse:0.5:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 26097,
+      "top3": 37468
+    },
+    "bernoulli_sparse:0.5:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 26077,
+      "top3": 37451
+    },
+    "bernoulli_sparse:0.7:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 26321,
+      "top3": 37489
+    },
+    "bernoulli_sparse:0.7:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 26283,
+      "top3": 37467
+    },
+    "logistic_regression:0.15:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24849,
+      "top3": 36860
+    },
+    "logistic_regression:0.15:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24834,
+      "top3": 36795
+    },
+    "logistic_regression:0.3:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24645,
+      "top3": 36473
+    },
+    "logistic_regression:0.3:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24685,
+      "top3": 36459
+    },
+    "logistic_regression:0.5:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23991,
+      "top3": 35846
+    },
+    "logistic_regression:0.5:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24136,
+      "top3": 36043
+    },
+    "logistic_regression:0.7:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23377,
+      "top3": 35338
+    },
+    "logistic_regression:0.7:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23565,
+      "top3": 35454
+    },
+    "linear_svc:0.15:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24827,
+      "top3": 36733
+    },
+    "linear_svc:0.15:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24814,
+      "top3": 36641
+    },
+    "linear_svc:0.3:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24577,
+      "top3": 36429
+    },
+    "linear_svc:0.3:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24580,
+      "top3": 36206
+    },
+    "linear_svc:0.5:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24149,
+      "top3": 35974
+    },
+    "linear_svc:0.5:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24203,
+      "top3": 35877
+    },
+    "linear_svc:0.7:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23734,
+      "top3": 35424
+    },
+    "linear_svc:0.7:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23900,
+      "top3": 35544
+    },
+    "random_forest:0.15:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24681,
+      "top3": 36977
+    },
+    "random_forest:0.15:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24352,
+      "top3": 36561
+    },
+    "random_forest:0.3:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 24430,
+      "top3": 36686
+    },
+    "random_forest:0.3:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23788,
+      "top3": 36045
+    },
+    "random_forest:0.5:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23838,
+      "top3": 36344
+    },
+    "random_forest:0.5:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23326,
+      "top3": 35393
+    },
+    "random_forest:0.7:False": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 23293,
+      "top3": 35947
+    },
+    "random_forest:0.7:True": {
+      "n": 46255,
+      "n_direct": 46174,
+      "top1_direct": 22911,
+      "top3": 34936
+    }
+  },
+  "val_all": {
+    "official:0.0:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38525,
+      "top3": 51599
+    },
+    "bernoulli_sparse:0.15:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38513,
+      "top3": 51638
+    },
+    "bernoulli_sparse:0.15:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38490,
+      "top3": 51605
+    },
+    "bernoulli_sparse:0.3:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38480,
+      "top3": 51626
+    },
+    "bernoulli_sparse:0.3:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38457,
+      "top3": 51570
+    },
+    "bernoulli_sparse:0.5:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38425,
+      "top3": 51578
+    },
+    "bernoulli_sparse:0.5:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38354,
+      "top3": 51482
+    },
+    "bernoulli_sparse:0.7:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38348,
+      "top3": 51525
+    },
+    "bernoulli_sparse:0.7:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38262,
+      "top3": 51402
+    },
+    "logistic_regression:0.15:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38597,
+      "top3": 51598
+    },
+    "logistic_regression:0.15:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38541,
+      "top3": 51543
+    },
+    "logistic_regression:0.3:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38284,
+      "top3": 51328
+    },
+    "logistic_regression:0.3:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38259,
+      "top3": 51325
+    },
+    "logistic_regression:0.5:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37500,
+      "top3": 50700
+    },
+    "logistic_regression:0.5:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37654,
+      "top3": 50798
+    },
+    "logistic_regression:0.7:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 36735,
+      "top3": 50105
+    },
+    "logistic_regression:0.7:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 36972,
+      "top3": 50109
+    },
+    "linear_svc:0.15:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38513,
+      "top3": 51576
+    },
+    "linear_svc:0.15:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38519,
+      "top3": 51518
+    },
+    "linear_svc:0.3:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38300,
+      "top3": 51393
+    },
+    "linear_svc:0.3:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38276,
+      "top3": 51238
+    },
+    "linear_svc:0.5:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37855,
+      "top3": 50960
+    },
+    "linear_svc:0.5:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37897,
+      "top3": 50858
+    },
+    "linear_svc:0.7:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37359,
+      "top3": 50362
+    },
+    "linear_svc:0.7:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37569,
+      "top3": 50467
+    },
+    "random_forest:0.15:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38530,
+      "top3": 51579
+    },
+    "random_forest:0.15:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38357,
+      "top3": 51519
+    },
+    "random_forest:0.3:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 38189,
+      "top3": 51425
+    },
+    "random_forest:0.3:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37687,
+      "top3": 51183
+    },
+    "random_forest:0.5:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37569,
+      "top3": 51239
+    },
+    "random_forest:0.5:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 37062,
+      "top3": 50631
+    },
+    "random_forest:0.7:False": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 36935,
+      "top3": 50982
+    },
+    "random_forest:0.7:True": {
+      "n": 59268,
+      "n_direct": 59211,
+      "top1_direct": 36575,
+      "top3": 50189
+    }
+  },
+  "test_dictionary": {
+    "official:0.0:False": {
+      "n": 46068,
+      "n_direct": 45994,
+      "top1_direct": 24853,
+      "top3": 36866
+    },
+    "logistic_regression:0.15:False": {
+      "n": 46068,
+      "n_direct": 45994,
+      "top1_direct": 24836,
+      "top3": 36749
+    }
+  },
+  "test_all": {
+    "official:0.0:False": {
+      "n": 59262,
+      "n_direct": 59214,
+      "top1_direct": 38382,
+      "top3": 51574
+    },
+    "logistic_regression:0.15:False": {
+      "n": 59262,
+      "n_direct": 59214,
+      "top1_direct": 38499,
+      "top3": 51601
+    }
+  },
+  "data_sha256": {
+    "train": "59cfa6ea00019bf657a59ae813197d65d7ff8fc2d64ac4bbc7b7be99cfe51916",
+    "val": "6d815df010ee21f5743976b3f261f7552ef65268c0a7b8bcd9541da4e0bcae35",
+    "test": "d0a78af05facfeb24db0edb88c5b435f8cb0bc106c3faf0d0d15ca6051a7cea8"
+  },
+  "bundles": {
+    "logistic_regression": {
+      "path": "C:/BaoCao/DoAnBSAi/03_mo_hinh/disease_symptom_extensive/logistic_regression.joblib",
+      "sha256": "df4a93a6946d7a54d273f4601c3998d6c3a5a1ab0ad742a4369ce3132fcab2d8"
+    },
+    "linear_svc": {
+      "path": "C:/BaoCao/DoAnBSAi/03_mo_hinh/disease_symptom_extensive/linear_svc.joblib",
+      "sha256": "1167f3222872a90d97f15f928df145d8fcf6e7ef45b466c590a9bb342dd4bc7a"
+    },
+    "random_forest": {
+      "path": "C:/BaoCao/DoAnBSAi/03_mo_hinh/disease_symptom_extensive/random_forest.joblib",
+      "sha256": "39ec6365070edc03399e5b58d212ad9d6b2ccbf1df0cf48264eef26b4feea609"
+    },
+    "official": {
+      "path": "C:/BaoCao/DoAnBSAi/03_mo_hinh/disease_symptom_extensive/naive_bayes.joblib",
+      "sha256": "d33207cd714d325534e4bcf9376ce8c294e4aef23fce738189186751aa9daa18"
+    },
+    "bernoulli_sparse": {
+      "path": "03_mo_hinh/runs/run_20261214_083827_c_sparse_vi/disease_symptom_extensive/naive_bayes.joblib",
+      "sha256": "a37bec12e2a9334fac7a7d2b7fac79766b5333909d1d9b24f00b277bddf95dd4"
+    }
+  }
+}

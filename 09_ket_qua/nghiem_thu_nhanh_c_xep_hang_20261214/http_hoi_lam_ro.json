@@ -1,0 +1,95 @@
+{
+  "session_id": "c5e4edb29f04403c9e284ea7caea3cce",
+  "initial": {
+    "status": "ok",
+    "reason": "tabular_needs_clarification",
+    "dataset_key": "disease_symptom_extensive",
+    "dataset_name": "Disease Symptom Extensive",
+    "model_key": "naive_bayes",
+    "model_name": "Naive Bayes",
+    "predictions": [
+      {
+        "disease_en": "vulvodynia",
+        "disease_vi": "Đau âm hộ mạn tính",
+        "description_vi": "Tình trạng đau rát, khó chịu vùng âm hộ mạn tính không rõ nguyên nhân nhiễm trùng cấp. Cần thăm khám chuyên khoa Phụ khoa để chẩn đoán phân biệt.",
+        "confidence": 13.41
+      },
+      {
+        "disease_en": "cystitis",
+        "disease_vi": "Viêm bàng quang",
+        "description_vi": "Viêm bàng quang gây tiểu buốt, tiểu rắt, tiểu gấp và đau tức vùng hạ vị. Cần uống đủ nước và khám chuyên khoa Tiết niệu.",
+        "confidence": 10.83
+      },
+      {
+        "disease_en": "temporary or benign blood in urine",
+        "disease_vi": "Tiểu máu thoáng qua hoặc lành tính",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 9.19
+      }
+    ],
+    "vi_matches": [
+      "tiểu buốt → painful urination burning sensation when urinating"
+    ],
+    "matched_tabular_features": [
+      "painful urination"
+    ],
+    "unsupported_features": [],
+    "past_resolved_symptoms": [],
+    "nmt_english_text": null,
+    "inference_ms": 7.23,
+    "red_flag_detected": false,
+    "is_treatment_request": false,
+    "low_confidence_warning": true,
+    "no_feature_matched": false,
+    "clarifying_questions": [
+      "Bạn có thấy máu trong nước tiểu không?"
+    ],
+    "disclaimer": "Kết quả từ mô hình Học máy chỉ phục vụ tham khảo, không thay thế chẩn đoán của bác sĩ. Nếu triệu chứng kéo dài hoặc nặng hơn, hãy đến cơ sở y tế để được thăm khám."
+  },
+  "answer": {
+    "status": "ok",
+    "reason": "ok",
+    "dataset_key": "disease_symptom_extensive",
+    "dataset_name": "Disease Symptom Extensive",
+    "model_key": "naive_bayes",
+    "model_name": "Naive Bayes",
+    "predictions": [
+      {
+        "disease_en": "cystitis",
+        "disease_vi": "Viêm bàng quang",
+        "description_vi": "Viêm bàng quang gây tiểu buốt, tiểu rắt, tiểu gấp và đau tức vùng hạ vị. Cần uống đủ nước và khám chuyên khoa Tiết niệu.",
+        "confidence": 16.59
+      },
+      {
+        "disease_en": "atrophic vaginitis",
+        "disease_vi": "Viêm teo âm đạo",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 15.92
+      },
+      {
+        "disease_en": "temporary or benign blood in urine",
+        "disease_vi": "Tiểu máu thoáng qua hoặc lành tính",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 13.78
+      }
+    ],
+    "vi_matches": [
+      "tiểu buốt → painful urination burning sensation when urinating",
+      "tiểu ra máu → blood in urine"
+    ],
+    "matched_tabular_features": [
+      "painful urination",
+      "blood in urine"
+    ],
+    "unsupported_features": [],
+    "past_resolved_symptoms": [],
+    "nmt_english_text": null,
+    "inference_ms": 7.78,
+    "red_flag_detected": true,
+    "is_treatment_request": false,
+    "low_confidence_warning": true,
+    "no_feature_matched": false,
+    "clarifying_questions": [],
+    "disclaimer": "Kết quả từ mô hình Học máy chỉ phục vụ tham khảo, không thay thế chẩn đoán của bác sĩ. Nếu triệu chứng kéo dài hoặc nặng hơn, hãy đến cơ sở y tế để được thăm khám."
+  }
+}

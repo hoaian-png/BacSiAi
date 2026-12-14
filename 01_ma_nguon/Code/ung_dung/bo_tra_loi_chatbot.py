@@ -23,6 +23,8 @@ import pandas as pd
 
 from ung_dung.cau_hinh import MODEL_DIR
 from ung_dung.ood_van_ban import scope_score
+from ung_dung.mo_hinh_chat_bang import chat_probabilities, specialty_probabilities
+from ung_dung.xep_hang_trieu_chung import rerank_tabular
 from ung_dung.nlp_offline import (
     has_vietnamese_diacritics,
     translate_vi_to_en_offline,
@@ -741,12 +743,17 @@ def _read_clarification_profiles(dataset: str, run_id: str, split_run_id: str, s
     return payload["profiles"] if actual == expected else {}
 
 
-def _tabular_clarification_spec(bundle: dict, query: str, features: list, candidates: list) -> dict:
-    columns = tuple(bundle["feature_cols"])
-    profiles = _read_clarification_profiles(
+def _tabular_profiles(bundle):
+    columns = bundle["feature_cols"]
+    return _read_clarification_profiles(
         bundle.get("dataset", "disease_symptom_extensive"), bundle.get("run_id"), bundle.get("split_run_id"),
         _compute_feature_schema_hash(list(columns)),
     )
+
+
+def _tabular_clarification_specs(bundle: dict, query: str, features: list, candidates: list) -> list:
+    columns = tuple(bundle["feature_cols"])
+    profiles = _tabular_profiles(bundle)
     group = [profiles.get(label, {}) for label in candidates]
     aliases, pattern, _ = _tabular_alias_index(columns)
     known = set(features) | _exact_tabular_features(query, aliases, pattern)
@@ -759,17 +766,44 @@ def _tabular_clarification_spec(bundle: dict, query: str, features: list, candid
         if difference >= .2:
             choices.append((difference, max(rates), col))
     if not choices:
-        return {
+        return [{
             "text": "Triệu chứng bắt đầu khi nào, ở vị trí nào và có biểu hiện nào khác đi kèm?",
             "kind": "open_detail", "slot_id": "tabular_more_detail",
-        }
-    col = max(choices)[2]
-    label = TABULAR_SYMPTOM_ALIASES[col][0]
-    return {
-        "text": f"Bạn có {label} không?",
-        "kind": "yes_no", "slot_id": f"tabular:{col}",
-        "yes_clause": f"có {label}", "no_clause": f"không {label}",
-    }
+        }]
+    result = []
+    for _, _, col in sorted(choices, reverse=True)[:3]:
+        label = TABULAR_SYMPTOM_ALIASES[col][0]
+        result.append({
+            "text": f"Bạn có {label} không?",
+            "kind": "yes_no", "slot_id": f"tabular:{col}", "feature": col,
+            "yes_clause": f"có {label}", "no_clause": f"không {label}",
+        })
+    return result
+
+
+def _tabular_questions(bundle, query, features, probs):
+    ranked = np.argsort(-probs, kind="stable")[:5]
+    margin = probs[ranked[0]] - probs[ranked[1]] if len(ranked) > 1 else 1.0
+    if len(features) >= 4 and probs[ranked[0]] >= .05 and margin >= .025:
+        return []
+    candidates = bundle["label_encoder"].inverse_transform(ranked)
+    return _tabular_clarification_specs(bundle, query, features, candidates)
+
+
+def _tabular_context_scores(bundle, probs, features, negated_text):
+    profiles = _tabular_profiles(bundle)
+    labels = bundle["label_encoder"].classes_
+    scores = specialty_probabilities(probs, features, labels, profiles)
+    if not negated_text:
+        return scores
+    aliases, pattern, _ = _tabular_alias_index(tuple(bundle["feature_cols"]))
+    absent = _exact_tabular_features(negated_text, aliases, pattern) - set(features)
+    if not absent:
+        return scores
+    penalties = [np.prod([1 - .8 * profiles.get(label, {}).get(feature, 0) for feature in absent])
+                 for label in labels]
+    adjusted = scores * penalties
+    return adjusted / adjusted.sum()
 
 
 def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Dict[str, Any]:
@@ -931,9 +965,11 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
 
     low_conf_warn = False
     conf_level = "high"
-    clarification = None
+    clarification = []
     if hasattr(model, "predict_proba"):
-        probs = model.predict_proba(X)[0]
+        probs = chat_probabilities(bundle, X) if ds_type == "tabular" else model.predict_proba(X)[0]
+        if ds_type == "tabular":
+            probs = _tabular_context_scores(bundle, probs, matched_features, parsed["negated_text"])
         gating = _evaluate_confidence_gating(probs, ds_type)
         if gating["hard_reject"] and ds_type == "text":
             return _rejected_result(
@@ -953,6 +989,10 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             )
         low_conf_warn = gating["low_confidence_warning"]
         conf_level = gating["confidence_level"]
+        if ds_type == "tabular" and len(matched_features) >= 4 and probs.max() >= .05:
+            probs = rerank_tabular(bundle, X[0], probs)
+        if ds_type == "tabular":
+            clarification = _tabular_questions(bundle, user_input, matched_features, probs)
         ranked = np.argsort(-probs, kind="stable") if ds_type == "tabular" else np.argsort(probs)[::-1]
         top_idx = ranked[:top_k]
         predictions = [
@@ -962,9 +1002,6 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             }
             for idx in top_idx
         ]
-        if ds_type == "tabular" and (len(matched_features) < 2 or probs[ranked[0]] < .05):
-            candidates = list(le.inverse_transform(ranked[:5]))
-            clarification = _tabular_clarification_spec(bundle, user_input, matched_features, candidates)
     else:
         pred_idx = int(model.predict(X)[0])
         predictions = [
@@ -991,7 +1028,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
         "is_general_info_query": flags["is_general_info_query"],
         "low_confidence_warning": low_conf_warn,
         "confidence_level": conf_level,
-        "clarification_spec": clarification,
+        "tabular_clarification_specs": clarification,
         "degraded_to_single_model": False,
         "active_models": [bundle.get("model_key", "unknown")],
         "inference_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -1063,10 +1100,16 @@ def predict_ensemble_top_k(
         if not hasattr(m, "predict_proba"):
             raise ValueError(f"Mô hình {b.get('model_key')} không hỗ trợ predict_proba cho Ensemble.")
         X_in = (X_raw if b.get("uses_raw_text_pipeline") else b["vectorizer"].transform(X_raw)) if ds_type == "text" else X_tab
-        total_probs += m.predict_proba(X_in)[0] * w
+        total_probs += (chat_probabilities(b, X_in) if ds_type == "tabular" else m.predict_proba(X_in)[0]) * w
+
+    clarification = []
+    if ds_type == "tabular":
+        negated = parse_symptom_clauses(user_input, tabular=True)["negated_text"]
+        total_probs = _tabular_context_scores(ref, total_probs, matched_features, negated)
+        clarification = _tabular_questions(ref, user_input, matched_features, total_probs)
 
     gating = _evaluate_confidence_gating(total_probs, ds_type)
-    if gating["hard_reject"]:
+    if gating["hard_reject"] and ds_type == "text":
         return _rejected_result(
             "out_of_scope_low_confidence",
             t0,
@@ -1097,7 +1140,7 @@ def predict_ensemble_top_k(
     ]
     return {
         "status": "ok",
-        "reason": "ok",
+        "reason": "tabular_needs_clarification" if clarification else "ok",
         "query_text": user_input,
         "nmt_english_text": nmt_en,
         "predictions": predictions,
@@ -1114,6 +1157,7 @@ def predict_ensemble_top_k(
         "is_general_info_query": gate_res.get("is_general_info_query", False),
         "low_confidence_warning": gating["low_confidence_warning"],
         "confidence_level": gating["confidence_level"],
+        "tabular_clarification_specs": clarification,
         "degraded_to_single_model": False,
         "active_models": [b.get("model_key", "unknown") for b, _ in active],
         "inference_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -1341,8 +1385,15 @@ def build_clarifying_question_specs(result: Dict[str, Any], state: Dict[str, Any
         r"|hom qua|toi qua|sang nay|tu sang|tu toi|tu trua",
         current_raw,
     ))
-    if result.get("clarification_spec"):
-        return specs[:1] or [result["clarification_spec"]]
+    if result.get("tabular_clarification_specs"):
+        direct_questions = result["tabular_clarification_specs"]
+        # Câu ưu tiên chỉ được nhận đáp án ngắn khi nó là một câu Có/Không.
+        first = [{**specs[0], "primary": True}] if specs and specs[0]["kind"] == "yes_no" else []
+        accepted = [q for q in direct_questions if all(
+            q.get("yes_clause", "").removeprefix("có ") != legacy.get("yes_clause", "").removeprefix("có ")
+            for legacy in first
+        )]
+        return (first + accepted)[:3]
     if current and not duration_known:
         specs.append({"text": "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?", "kind": "duration", "slot_id": "duration"})
     return specs[:3]
@@ -1474,7 +1525,9 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
         return "\n".join(prefix_lines + [
             "### Cần thêm thông tin triệu chứng",
             "Mô tả hiện tại chưa đủ để xếp một bệnh lên đầu. Bạn bổ sung giúp thông tin sau.",
-            *[f"- {question}" for question in build_clarifying_questions(result)],
+            *[f"{index}. {question}" for index, question in enumerate(build_clarifying_questions(result), 1)],
+            "Bạn có thể trả lời theo số, chẳng hạn 1: có, 2: không.",
+            "> **Lưu ý y tế:** Kết quả đối chiếu chỉ mang tính tham khảo. Hãy hỏi bác sĩ để được chẩn đoán.",
         ])
 
     preds = result["predictions"]
@@ -1668,6 +1721,17 @@ def _normalize_short_yes_no(fold_text: str) -> str | None:
     return None
 
 
+def _numbered_tabular_answers(text, specs):
+    pieces = re.split(r"[,;]\s*", text)
+    matches = [re.fullmatch(r"([1-3])\s*:\s*(co|khong)", piece.strip()) for piece in pieces]
+    if not matches or not all(matches):
+        return []
+    ids = [int(match[1]) for match in matches]
+    if len(set(ids)) != len(ids) or not all(1 <= i <= len(specs) and specs[i - 1]["kind"] == "yes_no" for i in ids):
+        return []
+    return [(specs[i - 1], match[2] == "co") for i, match in zip(ids, matches)]
+
+
 def process_conversation_turn(
     state: Dict[str, Any],
     user_input: str,
@@ -1755,25 +1819,22 @@ def process_conversation_turn(
 
     # 3. Đang trong hội thoại: kiểm tra câu trả lời ngắn Có/Không (có hoặc không có từ lễ phép)/Mơ hồ
     short_ans = _normalize_short_yes_no(fold)
-    if short_ans is not None:
-        pending_specs = new_state.get("pending_question_specs") or []
+    pending_specs = new_state.get("pending_question_specs") or []
+    tabular = bundle["dataset_type"] == "tabular"
+    numbered = _numbered_tabular_answers(fold, pending_specs) if tabular else []
+    if short_ans is not None or numbered or (tabular and re.match(r"^\d+\s*:", fold)):
         pending_texts = new_state.get("pending_questions") or []
-        if short_ans in ("yes", "no") and len(pending_specs) == 1 and pending_specs[0].get("kind") == "yes_no":
-            spec = pending_specs[0]
-            if short_ans == "yes" and spec.get("yes_clause"):
-                new_state["current_clauses"] = _merge_unique_clauses(
-                    new_state["current_clauses"], [spec["yes_clause"]]
-                )
-                new_state["known_details"] = _merge_unique_clauses(
-                    new_state["known_details"], [spec["yes_clause"]]
-                )
-            elif short_ans == "no" and spec.get("no_clause"):
-                new_state["negated_clauses"] = _merge_unique_clauses(
-                    new_state["negated_clauses"], [spec["no_clause"]]
-                )
-                new_state["known_details"] = _merge_unique_clauses(
-                    new_state["known_details"], [spec["no_clause"]]
-                )
+        if (not numbered and short_ans in ("yes", "no") and pending_specs
+                and (len(pending_specs) == 1 or (tabular and pending_specs[0].get("primary")))
+                and pending_specs[0]["kind"] == "yes_no"):
+            numbered = [(pending_specs[0], short_ans == "yes")]
+        if numbered:
+            for spec, confirmed in numbered:
+                clause = spec.get("yes_clause" if confirmed else "no_clause")
+                if clause:
+                    key = "current_clauses" if confirmed else "negated_clauses"
+                    new_state[key] = _merge_unique_clauses(new_state[key], [clause])
+                    new_state["known_details"] = _merge_unique_clauses(new_state["known_details"], [clause])
             composed = _compose_state_query(new_state)
             res = _run_prediction_on_query(composed, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
             new_specs = build_clarifying_question_specs(res, state=new_state)

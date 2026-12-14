@@ -440,7 +440,10 @@ function buildAssistantCardHtml(msg) {
   }
   if (s.clarifying_questions && s.clarifying_questions.length) {
     const qBtns = s.clarifying_questions
-      .map((q) => `<button type="button" class="clarify-pill-btn" data-clarify="${escapeHtml(q)}">${escapeHtml(q)}</button>`)
+      .map((q, index) => {
+        const numbered = s.clarification_items?.[index]?.kind === "yes_no" ? index + 1 : "";
+        return `<button type="button" class="clarify-pill-btn" data-clarify="${escapeHtml(q)}" data-question-number="${numbered}">${numbered ? `${numbered}. ` : ""}${escapeHtml(q)}</button>`;
+      })
       .join("");
     mainSectionHtml += `
       <div class="clarify-box">
@@ -467,7 +470,9 @@ function bindClarifyingButtons() {
     btn.addEventListener("click", () => {
       const q = btn.dataset.clarify || "";
       els.chatInput.placeholder = `Trả lời gợi ý: ${q}`;
-      if (/\b(?:có|không)\?/i.test(q) && !/\bhay\b|\bhoặc\b/i.test(q)) {
+      if (btn.dataset.questionNumber) {
+        els.chatInput.value = `${btn.dataset.questionNumber}: `;
+      } else if (/\b(?:có|không)\?/i.test(q) && !/\bhay\b|\bhoặc\b/i.test(q)) {
         els.chatInput.value = "Có";
       } else {
         els.chatInput.value = "";

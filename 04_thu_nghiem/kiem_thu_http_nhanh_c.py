@@ -16,14 +16,17 @@ from pathlib import Path
 ROOT = Path.cwd()
 original_results = ROOT / "09_ket_qua/nghiem_thu_nhanh_c_20261214"
 parser = argparse.ArgumentParser()
-parser.add_argument("suite", choices=("50", "200"))
+parser.add_argument("suite", choices=("50", "200", "200multi"))
 parser.add_argument("phase")
 parser.add_argument("model", nargs="?", default="random_forest")
 parser.add_argument("--output-dir", type=Path, default=original_results)
 parser.add_argument("--candidate-bundle", type=Path)
+parser.add_argument("--rank-profile", type=Path)
 args = parser.parse_args()
 if args.candidate_bundle and (args.candidate_bundle.stem != args.model or not args.candidate_bundle.is_file()):
     parser.error("Tên file bundle thử nghiệm phải khớp khóa mô hình của nhánh C.")
+if args.rank_profile and (args.candidate_bundle or not args.rank_profile.is_file()):
+    parser.error("Hồ sơ xếp hạng dùng với bundle chính thức của nhánh C.")
 OUT = args.output_dir
 OUT.mkdir(exist_ok=True)
 MODELS = {"A": ("symptom2disease", "linear_svc"), "B": ("symptom_to_diagnosis", "logistic_regression"),
@@ -31,8 +34,15 @@ MODELS = {"A": ("symptom2disease", "linear_svc"), "B": ("symptom_to_diagnosis", 
 suite, phase = args.suite, args.phase
 if args.candidate_bundle:
     candidate_digest = hashlib.sha256(args.candidate_bundle.read_bytes()).hexdigest()
+rank_file = args.rank_profile or ROOT / "03_mo_hinh/disease_symptom_extensive/symptom_rank_profiles.npz"
+rank_digest = (
+    hashlib.sha256(rank_file.read_bytes()).hexdigest()
+    if args.model == "naive_bayes" and not args.candidate_bundle and rank_file.is_file() else None
+)
+chat_file = ROOT / "03_mo_hinh/disease_symptom_extensive/chat/chat_sparse.joblib"
+chat_digest = hashlib.sha256(chat_file.read_bytes()).hexdigest() if chat_file.is_file() and not args.candidate_bundle else None
 cases = []
-if suite == "200":
+if suite in ("200", "200multi"):
     with (original_results / "bo_200_cau.csv").open(encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             cases.append((row["id"], "C", row["group"], row["question"], row["expected"]))
@@ -50,6 +60,12 @@ else:
             if label or ident in ("49", "50"):
                 cases.append((ident, code, code, question, label))
 assert len(set((c[0], c[1]) for c in cases)) == len(cases)
+if suite == "200multi":
+    sys.path.insert(0, str(ROOT / "01_ma_nguon/Code"))
+    from ung_dung.bo_tra_loi_chatbot import text_to_tabular_vector
+    metadata = json.loads((ROOT / "03_mo_hinh/disease_symptom_extensive/feature_scope_metadata.json").read_text("utf-8"))
+    profile_path = ROOT / "03_mo_hinh/disease_symptom_extensive/clarification_profiles.json"
+    oracle_profiles = json.loads(profile_path.read_text("utf-8"))["profiles"]
 with socket.socket() as sock:
     sock.bind(("127.0.0.1", 0))
     port = sock.getsockname()[1]
@@ -67,13 +83,35 @@ def post_chat(question, dataset, model, session):
     return structured
 
 
+def simulated_answer(structured, expected):
+    profile = oracle_profiles[expected]
+    choices = []
+    for index, item in enumerate(structured.get("clarification_items", []), 1):
+        if item["kind"] != "yes_no":
+            continue
+        feature = item.get("feature")
+        if feature:
+            columns = [feature]
+        else:
+            _, columns = text_to_tabular_vector(item["yes_clause"], metadata["supported_feature_cols"], nmt_en_text="")
+        if columns:
+            present = any(profile.get(column, 0) >= .15 for column in columns)
+            choices.append(f"{index}: {'có' if present else 'không'}")
+    return ", ".join(choices)
+
+
 launch = """import sys
 from pathlib import Path
 import joblib
 import uvicorn
 from ung_dung import bo_nap_tai_nguyen as loader
 loader.CHAT_HISTORY_PATH = Path(sys.argv[2])
+if sys.argv[4]:
+    from ung_dung import xep_hang_trieu_chung as ranking
+    ranking.PROFILE_PATH = Path(sys.argv[4])
 if sys.argv[3]:
+    from ung_dung import mo_hinh_chat_bang
+    mo_hinh_chat_bang.load_chat_model = lambda: None
     path = Path(sys.argv[3])
     default_loader = loader.load_model_bundle
     def load_evaluation_bundle(dataset_key, model_key):
@@ -87,7 +125,8 @@ uvicorn.run('web_local.app_fastapi:app',host='127.0.0.1',port=int(sys.argv[1]),l
 """
 with tempfile.TemporaryDirectory() as tmp, (ROOT / "08_nhat_ky_chuong_trinh" / f"nhanh_c_{suite}_{phase}.log").open("w", encoding="utf8") as log:
     candidate = str(args.candidate_bundle.resolve()) if args.candidate_bundle else ""
-    server = subprocess.Popen([sys.executable, "-c", launch, str(port), str(Path(tmp) / "history.json"), candidate],
+    rank_profile = str(args.rank_profile.resolve()) if args.rank_profile else ""
+    server = subprocess.Popen([sys.executable, "-c", launch, str(port), str(Path(tmp) / "history.json"), candidate, rank_profile],
                               env=env, stdout=log, stderr=log)
     try:
         for attempt in range(140):
@@ -106,6 +145,17 @@ with tempfile.TemporaryDirectory() as tmp, (ROOT / "08_nhat_ky_chuong_trinh" / f
             dataset, model = MODELS[code]
             sid = uuid.uuid4().hex
             st = post_chat(question, dataset, model, sid)
+            followups = []
+            if suite == "200multi" and expected:
+                for _ in range(2):
+                    if st["reason"] != "tabular_needs_clarification":
+                        break
+                    answer = simulated_answer(st, expected)
+                    if not answer:
+                        break
+                    followups.append({"question_items": st["clarification_items"], "answer": answer})
+                    st = post_chat(answer, dataset, model, sid)
+                    followups[-1]["result"] = st
             labels = [p["disease_en"].casefold() for p in st["predictions"]]
             rejected = st["status"] == "rejected"
             needs_clarification = st["reason"] == "tabular_needs_clarification"
@@ -119,6 +169,12 @@ with tempfile.TemporaryDirectory() as tmp, (ROOT / "08_nhat_ky_chuong_trinh" / f
                              questions=st.get("clarifying_questions", [])))
             if code == "C" and args.candidate_bundle:
                 rows[-1]["candidate_sha256"] = candidate_digest
+            if code == "C" and rank_digest:
+                rows[-1]["rank_profile_sha256"] = rank_digest
+            if code == "C" and chat_digest:
+                rows[-1]["chat_bundle_sha256"] = chat_digest
+            if suite == "200multi":
+                rows[-1]["followups"] = followups
             if len(rows) % 25 == 0:
                 print(len(rows), flush=True)
         (OUT / f"http_{suite}_{phase}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf8")
@@ -127,7 +183,7 @@ with tempfile.TemporaryDirectory() as tmp, (ROOT / "08_nhat_ky_chuong_trinh" / f
             sid = uuid.uuid4().hex
             initial = post_chat("Hôm nay tôi đi tiểu buốt.", dataset, model, sid)
             answer = post_chat("Có.", dataset, model, sid)
-            assert initial["reason"] == "tabular_needs_clarification" and len(initial["clarifying_questions"]) == 1
+            assert initial["reason"] == "tabular_needs_clarification" and initial["clarifying_questions"]
             assert initial["matched_tabular_features"] == ["painful urination"]
             assert {"painful urination", "blood in urine"} <= set(answer["matched_tabular_features"])
             (OUT / "http_hoi_lam_ro.json").write_text(json.dumps(
