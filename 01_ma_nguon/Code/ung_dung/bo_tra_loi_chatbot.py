@@ -32,6 +32,7 @@ from ung_dung.nlp_offline import (
 )
 from ung_dung.tu_dien_benh_hoc import (  # noqa: F401
     DISEASE_DESC_VI,
+    DISEASE_SUGGESTED_SYMPTOMS_VI,
     DISEASE_VI_MAP,
     EN_SYMPTOM_ANCHORS,
     FOLK_CONCEPTS,
@@ -1475,6 +1476,63 @@ def build_clarifying_question_specs(result: Dict[str, Any], state: Dict[str, Any
 def build_clarifying_questions(result: Dict[str, Any], state: Dict[str, Any] | None = None) -> List[str]:
     """Hỏi tối đa 3 chi tiết còn thiếu từ triệu chứng, không suy ngược từ nhãn bệnh."""
     return [spec["text"] for spec in build_clarifying_question_specs(result, state=state)]
+
+
+def build_suggested_symptoms(result: Dict[str, Any], limit: int = 8) -> List[str]:
+    """Gợi ý các triệu chứng mẫu tiếng Việt liên quan đến nhóm bệnh ứng viên để người dùng bấm chọn nhanh."""
+    if not isinstance(result, dict):
+        return []
+    preds = result.get("predictions") or []
+    specs = result.get("tabular_clarification_specs") or []
+    if not preds and not specs:
+        return []
+
+    seen_folded: set[str] = set()
+    for m in result.get("vi_matches") or []:
+        head = str(m).split("→")[0].split("->")[0].strip().lower()
+        if head:
+            seen_folded.add(_strip_vi_accents(head))
+    for feat in result.get("matched_tabular_features") or []:
+        aliases = TABULAR_SYMPTOM_ALIASES.get(str(feat))
+        if aliases:
+            seen_folded.add(_strip_vi_accents(aliases[0].lower()))
+
+    query_folded = _strip_vi_accents(str(result.get("query_text") or "").lower())
+    out: List[str] = []
+    out_folded: set[str] = set()
+
+    def _add_candidate(sym_vi: str) -> None:
+        clean = sym_vi.strip()
+        if not clean:
+            return
+        folded = _strip_vi_accents(clean.lower())
+        if folded in seen_folded or folded in out_folded:
+            return
+        if folded and folded in query_folded:
+            return
+        out_folded.add(folded)
+        out.append(clean)
+
+    for spec in specs:
+        col = str(spec.get("symptom_col") or "")
+        aliases = TABULAR_SYMPTOM_ALIASES.get(col)
+        if aliases:
+            _add_candidate(aliases[0])
+
+    for pred in preds[:4]:
+        disease_key = str(pred.get("disease") or "").strip().lower()
+        for sym in DISEASE_SUGGESTED_SYMPTOMS_VI.get(disease_key, ()):
+            _add_candidate(sym)
+            if len(out) >= limit:
+                return out
+
+    if len(out) < 4:
+        for sym in QUICK_SYMPTOMS_VI:
+            _add_candidate(sym)
+            if len(out) >= min(limit, 6):
+                break
+
+    return out[:limit]
 
 
 def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: str) -> str:

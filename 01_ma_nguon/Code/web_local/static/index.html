@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bác Sĩ AI · Trợ lý đối chiếu triệu chứng (Offline ML)</title>
-  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261214c" />
 </head>
 <body>
   <div class="app-shell">
@@ -96,15 +96,19 @@
             <div class="composer-shell">
               <div class="quick-symptom-drawer is-collapsed" id="quick-symptom-drawer">
                 <div class="drawer-header">
-                  <span>Chọn nhanh triệu chứng đi kèm để tăng độ chính xác:</span>
-                  <button type="button" class="btn-link-sm" id="btn-clear-picks">Bỏ chọn</button>
+                  <span>Chọn nhanh triệu chứng mẫu đi kèm (bấm chọn nhiều rồi gửi):</span>
+                  <div class="drawer-actions">
+                    <button type="button" class="btn-link-sm" id="btn-clear-picks">Bỏ chọn</button>
+                    <button type="button" class="btn-send-picks is-hidden" id="btn-send-picks">Gửi đã chọn</button>
+                  </div>
                 </div>
                 <div class="quick-symptom-grid" id="quick-symptom-grid"></div>
               </div>
 
               <form class="composer-form" id="chat-form">
-                <button type="button" class="btn-icon-outline" id="btn-toggle-symptoms" aria-expanded="false" title="Chọn thêm triệu chứng đi kèm">
+                <button type="button" class="btn-toggle-symptoms" id="btn-toggle-symptoms" aria-expanded="false" title="Mở danh sách triệu chứng mẫu để bấm chọn nhanh">
                   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                  <span>Mẫu</span>
                   <span class="symptom-badge-count is-hidden" id="picked-count-badge">0</span>
                 </button>
                 <textarea
@@ -367,6 +371,6 @@ I have been experiencing frequent urination and burning sensation.</textarea>
 
   <script src="/static/vendor/gsap.min.js"></script>
   <script src="/static/vendor/chart.umd.min.js"></script>
-  <script src="/static/app.js"></script>
+  <script src="/static/app.js?v=20261214c"></script>
 </body>
 </html>

@@ -28,6 +28,7 @@ from ung_dung.bo_tra_loi_chatbot import (  # noqa: E402
     QUICK_SYMPTOMS_VI,
     build_clarifying_questions,
     build_clarifying_question_specs,
+    build_suggested_symptoms,
     create_empty_dialogue_state,
     format_chatbot_reply,
     get_disease_description,
@@ -158,6 +159,7 @@ def _serialize_structured_result(
         "low_confidence_warning": bool(result.get("low_confidence_warning")),
         "no_feature_matched": bool(result.get("no_feature_matched")),
         "clarifying_questions": build_clarifying_questions(result),
+        "suggested_symptoms": build_suggested_symptoms(result),
         **({"clarification_items": build_clarifying_question_specs(result)}
            if result.get("reason") == "tabular_needs_clarification" else {}),
         "disclaimer": SHORT_MEDICAL_ADVICE,

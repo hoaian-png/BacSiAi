@@ -124,6 +124,7 @@ function bindElements() {
   els.quickGrid = $("quick-symptom-grid");
   els.pickedBadge = $("picked-count-badge");
   els.btnClearPicks = $("btn-clear-picks");
+  els.btnSendPicks = $("btn-send-picks");
   els.caseTurnPill = $("case-turn-pill");
   els.caseInspectorBody = $("case-inspector-body");
   els.globalStatusText = $("global-status-text");
@@ -195,6 +196,10 @@ function bindEvents() {
   els.btnClearPicks.addEventListener("click", () => {
     state.pickedSymptoms.clear();
     renderQuickSymptoms();
+    syncAllSelectedToInput();
+  });
+  els.btnSendPicks.addEventListener("click", () => {
+    submitCurrentInput();
   });
 
   // Tab 2 filters
@@ -286,12 +291,16 @@ function renderQuickSymptoms() {
       if (state.pickedSymptoms.has(s)) state.pickedSymptoms.delete(s);
       else state.pickedSymptoms.add(s);
       renderQuickSymptoms();
+      syncAllSelectedToInput();
     });
   });
 
   const count = state.pickedSymptoms.size;
   els.pickedBadge.textContent = String(count);
   els.pickedBadge.classList.toggle("is-hidden", count === 0);
+  if (els.btnSendPicks) {
+    els.btnSendPicks.classList.add("is-hidden");
+  }
 }
 
 function renderChatStream() {
@@ -344,6 +353,60 @@ function buildUserBubbleHtml(msg) {
       <div class="msg-user-bubble">${escapeHtml(msg.content).replace(/\n/g, "<br>")}</div>
       ${msg.timestamp ? `<span class="msg-time">${escapeHtml(msg.timestamp)}</span>` : ""}
     </div>`;
+}
+
+function buildClarifyAnswerSamples(questions, clarificationItems) {
+  const answers = [];
+  const seen = new Set();
+  const addAns = (label, text) => {
+    const key = text.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    answers.push({ label, text });
+  };
+
+  (questions || []).forEach((q, idx) => {
+    const lower = String(q || "").toLowerCase();
+    const isYesNo = clarificationItems?.[idx]?.kind === "yes_no";
+    if (isYesNo) {
+      const n = idx + 1;
+      addAns(`${n}: Có`, `${n}: có`);
+      addAns(`${n}: Không`, `${n}: không`);
+      return;
+    }
+    if (lower.includes("ho khan") || lower.includes("có đờm")) {
+      addAns("Ho khan", "ho khan");
+      addAns("Ho có đờm", "ho có đờm");
+    }
+    if (lower.includes("khó thở")) {
+      addAns("Có khó thở", "có khó thở");
+      addAns("Không khó thở", "không khó thở");
+    }
+    if (lower.includes("tức ngực")) {
+      addAns("Có tức ngực", "có tức ngực");
+    }
+    if (lower.includes("bắt đầu từ khi nào") || lower.includes("kéo dài")) {
+      addAns("Mới bị 1-2 ngày", "mới bị 1-2 ngày trước");
+      addAns("Khoảng 3-5 ngày", "bị khoảng 3-5 ngày trước");
+      addAns("Hơn 1 tuần", "kéo dài hơn 1 tuần");
+    }
+    if (lower.includes("sốt")) {
+      addAns("Có sốt cao", "sốt cao");
+      addAns("Không sốt", "không sốt");
+    }
+    if (lower.includes("chảy mũi") || lower.includes("hắt hơi")) {
+      addAns("Có sổ mũi", "sổ mũi");
+      addAns("Có hắt hơi", "hắt hơi");
+    }
+    if (lower.includes("đau họng")) {
+      addAns("Có đau họng", "đau họng");
+    }
+    if (lower.includes("buồn nôn") || lower.includes("tiêu chảy")) {
+      addAns("Có buồn nôn", "buồn nôn");
+      addAns("Có tiêu chảy", "tiêu chảy");
+    }
+  });
+  return answers.slice(0, 8);
 }
 
 function buildAssistantCardHtml(msg) {
@@ -439,6 +502,31 @@ function buildAssistantCardHtml(msg) {
     }
 
   }
+  const top1ConfVal = s.predictions?.[0]?.confidence != null ? Number(s.predictions[0].confidence) : null;
+  const shouldShowSuggested =
+    Array.isArray(s.suggested_symptoms) &&
+    s.suggested_symptoms.length > 0 &&
+    (reason === "text_needs_clarification" ||
+      reason === "tabular_needs_clarification" ||
+      s.low_confidence_warning ||
+      (top1ConfVal !== null && top1ConfVal < 75));
+
+  if (shouldShowSuggested) {
+    const symBtns = s.suggested_symptoms
+      .map(
+        (sym) =>
+          `<button type="button" class="sym-suggest-btn" data-sym="${escapeHtml(sym)}">+ ${escapeHtml(sym)}</button>`
+      )
+      .join("");
+    mainSectionHtml += `
+      <div class="sym-suggest-box">
+        <div class="sym-suggest-header">
+          <p class="sym-suggest-title">Triệu chứng mẫu thường đi kèm (bấm để thêm vào ô nhập bên dưới):</p>
+        </div>
+        <div class="sym-suggest-grid">${symBtns}</div>
+      </div>`;
+  }
+
   if (s.clarifying_questions && s.clarifying_questions.length) {
     const qBtns = s.clarifying_questions
       .map((q, index) => {
@@ -446,15 +534,36 @@ function buildAssistantCardHtml(msg) {
         return `<button type="button" class="clarify-pill-btn" data-clarify="${escapeHtml(q)}" data-question-number="${numbered}">${numbered ? `${numbered}. ` : ""}${escapeHtml(q)}</button>`;
       })
       .join("");
+    const sampleAnswers = buildClarifyAnswerSamples(s.clarifying_questions, s.clarification_items);
+    const ansBtnsHtml = sampleAnswers.length
+      ? `
+        <p class="clarify-sub-label">Mẫu câu trả lời nhanh (bấm để thêm vào ô nhập bên dưới):</p>
+        <div class="clarify-actions clarify-answer-list">
+          ${sampleAnswers
+            .map(
+              (a) =>
+                `<button type="button" class="clarify-answer-btn" data-answer-text="${escapeHtml(a.text)}">${escapeHtml(a.label)}</button>`
+            )
+            .join("")}
+        </div>`
+      : "";
     mainSectionHtml += `
       <div class="clarify-box">
-        <p class="clarify-title">Bổ sung nhanh thông tin để làm rõ (bấm để trả lời):</p>
+        <div class="clarify-header-row">
+          <p class="clarify-title">Bổ sung nhanh thông tin để làm rõ:</p>
+        </div>
         <div class="clarify-actions">${qBtns}</div>
+        ${ansBtnsHtml}
       </div>`;
   }
 
+  const isClarifyOnly = reason === "tabular_needs_clarification" || reason === "text_needs_clarification";
+  const footerMeta = isClarifyOnly
+    ? (msg.timestamp ? `${escapeHtml(msg.timestamp)} · Kết quả tham khảo` : "Kết quả tham khảo")
+    : `${escapeHtml(s.disclaimer)}${msg.timestamp ? ` · ${escapeHtml(msg.timestamp)}` : ""}`;
+
   return `
-    <article class="diagnosis-card">
+    <article class="diagnosis-card${isClarifyOnly ? " is-compact-clarify" : ""}">
       <div class="diag-top-row">
         <span class="diag-kicker">Kết quả đối chiếu lâm sàng</span>
         <span class="diag-meta-tag">${escapeHtml(s.dataset_name)} · ${escapeHtml(s.model_name)} · ${escapeHtml(s.inference_ms)} ms</span>
@@ -462,8 +571,47 @@ function buildAssistantCardHtml(msg) {
       <div class="chip-row">${chips.join("")}</div>
       ${alertsHtml}
       ${mainSectionHtml}
-      <div class="msg-time">${escapeHtml(s.disclaimer)}${msg.timestamp ? ` · ${escapeHtml(msg.timestamp)}` : ""}</div>
+      <div class="msg-time">${footerMeta}</div>
     </article>`;
+}
+
+function syncAllSelectedToInput() {
+  const pickedItems = [];
+  const seen = new Set();
+  const pushUnique = (text) => {
+    const clean = String(text || "").trim();
+    if (!clean) return;
+    const key = clean.toLowerCase();
+    if (seen.has(key)) return;
+    seen.add(key);
+    pickedItems.push(clean);
+  };
+
+  els.chatStream.querySelectorAll(".sym-suggest-btn.is-selected").forEach((b) => pushUnique(b.dataset.sym));
+  els.chatStream.querySelectorAll(".clarify-answer-btn.is-selected").forEach((b) => pushUnique(b.dataset.answerText));
+  state.pickedSymptoms.forEach((s) => pushUnique(s));
+
+  const prevAuto = els.chatInput.dataset.autoText || "";
+  let manualPart = els.chatInput.value;
+  if (prevAuto && manualPart.endsWith(prevAuto)) {
+    manualPart = manualPart.slice(0, manualPart.length - prevAuto.length).replace(/[,.\s]+$/g, "");
+  } else if (prevAuto && manualPart === prevAuto) {
+    manualPart = "";
+  }
+
+  const nextAuto = pickedItems.join(", ");
+  els.chatInput.dataset.autoText = nextAuto;
+
+  if (manualPart && nextAuto) {
+    els.chatInput.value = `${manualPart}, ${nextAuto}`;
+  } else {
+    els.chatInput.value = manualPart || nextAuto;
+  }
+
+  els.chatInput.style.height = "auto";
+  const nextH = Math.min(els.chatInput.scrollHeight, 130);
+  els.chatInput.style.height = nextH + "px";
+  els.chatInput.style.overflowY = els.chatInput.scrollHeight > 130 ? "auto" : "hidden";
 }
 
 function bindClarifyingButtons() {
@@ -475,9 +623,15 @@ function bindClarifyingButtons() {
         els.chatInput.value = `${btn.dataset.questionNumber}: `;
       } else if (/\b(?:có|không)\?/i.test(q) && !/\bhay\b|\bhoặc\b/i.test(q)) {
         els.chatInput.value = "Có";
-      } else {
-        els.chatInput.value = "";
       }
+      els.chatInput.focus();
+    });
+  });
+
+  els.chatStream.querySelectorAll(".clarify-answer-btn, .sym-suggest-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      btn.classList.toggle("is-selected");
+      syncAllSelectedToInput();
       els.chatInput.focus();
     });
   });
@@ -488,17 +642,11 @@ function scrollToBottom() {
 }
 
 async function submitCurrentInput() {
-  const raw = els.chatInput.value.trim();
-  const extra = Array.from(state.pickedSymptoms);
-  if (!raw && !extra.length) return;
-
-  const fullText = extra.length
-    ? raw
-      ? `${raw}. Triệu chứng kèm theo: ${extra.join(", ")}`
-      : `Tôi đang gặp các triệu chứng: ${extra.join(", ")}`
-    : raw;
+  const fullText = els.chatInput.value.trim();
+  if (!fullText) return;
 
   els.chatInput.value = "";
+  els.chatInput.dataset.autoText = "";
   els.chatInput.placeholder = DEFAULT_CHAT_PLACEHOLDER;
   els.chatInput.style.height = "auto";
   state.pickedSymptoms.clear();
