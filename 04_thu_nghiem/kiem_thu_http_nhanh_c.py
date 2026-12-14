@@ -1,4 +1,6 @@
+import argparse
 import csv
+import hashlib
 import json
 import os
 import re
@@ -12,14 +14,26 @@ import uuid
 from pathlib import Path
 
 ROOT = Path.cwd()
-OUT = ROOT / "09_ket_qua/nghiem_thu_nhanh_c_20261214"
+original_results = ROOT / "09_ket_qua/nghiem_thu_nhanh_c_20261214"
+parser = argparse.ArgumentParser()
+parser.add_argument("suite", choices=("50", "200"))
+parser.add_argument("phase")
+parser.add_argument("model", nargs="?", default="random_forest")
+parser.add_argument("--output-dir", type=Path, default=original_results)
+parser.add_argument("--candidate-bundle", type=Path)
+args = parser.parse_args()
+if args.candidate_bundle and (args.candidate_bundle.stem != args.model or not args.candidate_bundle.is_file()):
+    parser.error("Tên file bundle thử nghiệm phải khớp khóa mô hình của nhánh C.")
+OUT = args.output_dir
 OUT.mkdir(exist_ok=True)
 MODELS = {"A": ("symptom2disease", "linear_svc"), "B": ("symptom_to_diagnosis", "logistic_regression"),
-          "C": ("disease_symptom_extensive", sys.argv[3] if len(sys.argv) > 3 else "random_forest")}
-suite, phase = sys.argv[1:3]
+          "C": ("disease_symptom_extensive", args.model)}
+suite, phase = args.suite, args.phase
+if args.candidate_bundle:
+    candidate_digest = hashlib.sha256(args.candidate_bundle.read_bytes()).hexdigest()
 cases = []
 if suite == "200":
-    with (OUT / "bo_200_cau.csv").open(encoding="utf-8-sig") as f:
+    with (original_results / "bo_200_cau.csv").open(encoding="utf-8-sig") as f:
         for row in csv.DictReader(f):
             cases.append((row["id"], "C", row["group"], row["question"], row["expected"]))
     assert len(cases) == 200
@@ -55,13 +69,25 @@ def post_chat(question, dataset, model, session):
 
 launch = """import sys
 from pathlib import Path
+import joblib
 import uvicorn
 from ung_dung import bo_nap_tai_nguyen as loader
 loader.CHAT_HISTORY_PATH = Path(sys.argv[2])
+if sys.argv[3]:
+    path = Path(sys.argv[3])
+    default_loader = loader.load_model_bundle
+    def load_evaluation_bundle(dataset_key, model_key):
+        if (dataset_key, model_key) == ("disease_symptom_extensive", path.stem):
+            candidate = joblib.load(path)
+            assert candidate["dataset"] == dataset_key and candidate["model_key"] == model_key
+            return candidate
+        return default_loader(dataset_key, model_key)
+    loader.load_model_bundle = load_evaluation_bundle
 uvicorn.run('web_local.app_fastapi:app',host='127.0.0.1',port=int(sys.argv[1]),log_level='warning')
 """
 with tempfile.TemporaryDirectory() as tmp, (ROOT / "08_nhat_ky_chuong_trinh" / f"nhanh_c_{suite}_{phase}.log").open("w", encoding="utf8") as log:
-    server = subprocess.Popen([sys.executable, "-c", launch, str(port), str(Path(tmp) / "history.json")],
+    candidate = str(args.candidate_bundle.resolve()) if args.candidate_bundle else ""
+    server = subprocess.Popen([sys.executable, "-c", launch, str(port), str(Path(tmp) / "history.json"), candidate],
                               env=env, stdout=log, stderr=log)
     try:
         for attempt in range(140):
@@ -91,6 +117,8 @@ with tempfile.TemporaryDirectory() as tmp, (ROOT / "08_nhat_ky_chuong_trinh" / f
                              top3=(not rejected and expected.casefold() in labels[:3]) if expected else None,
                              features=st.get("matched_tabular_features", []),
                              questions=st.get("clarifying_questions", [])))
+            if code == "C" and args.candidate_bundle:
+                rows[-1]["candidate_sha256"] = candidate_digest
             if len(rows) % 25 == 0:
                 print(len(rows), flush=True)
         (OUT / f"http_{suite}_{phase}.json").write_text(json.dumps(rows, indent=2, ensure_ascii=False) + "\n", encoding="utf8")

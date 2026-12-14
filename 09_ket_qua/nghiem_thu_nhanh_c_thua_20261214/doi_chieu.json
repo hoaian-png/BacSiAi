@@ -1,0 +1,34 @@
+{
+  "baseline": {
+    "correct": 27,
+    "n": 200,
+    "top1_in_scope": 7,
+    "ranked_top1_in_scope": 12,
+    "top3_in_scope": 25,
+    "rejected_in_scope": 20,
+    "clarification_in_scope": 85,
+    "blocked": 20
+  },
+  "retrained": {
+    "correct": 27,
+    "n": 200,
+    "top1_in_scope": 7,
+    "ranked_top1_in_scope": 11,
+    "top3_in_scope": 26,
+    "rejected_in_scope": 20,
+    "clarification_in_scope": 84,
+    "blocked": 20
+  },
+  "wrong_to_right": [],
+  "right_to_wrong": [],
+  "text_regression": {
+    "A": {
+      "n": 37,
+      "correct": 32
+    },
+    "B": {
+      "n": 34,
+      "correct": 25
+    }
+  }
+}
