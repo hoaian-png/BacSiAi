@@ -565,19 +565,19 @@ TABULAR_SYMPTOM_ALIASES = {
     "hurts to breath": ("đau ngực khi hít", "thở sâu đau", "hít sâu đau", "đau khi thở", "pain on breathing", "pain with deep breath"),
     "burning chest pain": ("nóng rát giữa ngực", "tức nóng lồng ngực", "burning in the chest"),
     "nasal congestion": ("nghẹt mũi", "tắc mũi", "mũi tắc", "bít mũi", "mũi bít", "ngạt mũi", "stuffy nose", "blocked nose"),
-    "coryza": ("chảy mũi", "sổ mũi", "nước mũi chảy", "sụt sịt", "runny nose", "nasal discharge"),
+    "coryza": ("chảy mũi", "sổ mũi", "nước mũi chảy", "sụt sịt", "runny nose", "nasal discharge", "dịch mũi đặc", "mũi chảy dịch"),
     "sneezing": ("hắt hơi", "hắt xì", "nhảy mũi", "sneeze", "sneezes"),
     "sore throat": ("đau họng", "đau cổ họng", "đau rát cổ họng", "họng rát", "rát họng", "họng xót", "xót họng", "throat pain", "throat sore"),
     "throat irritation": ("ngứa họng", "vướng rát họng", "scratchy throat"),
     "cough": ("ho", "ho khan", "ho húng hắng", "coughing", "dry cough"),
     "coughing up sputum": ("ho có đờm", "khạc đờm", "ho đờm", "ho ra đờm", "ho ra đàm", "coughing up phlegm", "productive cough", "cough with phlegm"),
     "hemoptysis": ("ho ra máu", "khạc ra máu", "coughing up blood"),
-    "wheezing": ("thở khò khè", "khò khè", "thở nghe rít", "thở rít", "wheeze", "wheezes"),
+    "wheezing": ("thở khò khè", "khò khè", "thở nghe rít", "thở rít", "wheeze", "wheezes", "thở ra nghe rít", "thở ra có tiếng rít"),
     "hoarse voice": ("khàn giọng", "giọng khàn", "khàn tiếng", "giọng rè", "tiếng rè", "hoarseness", "raspy voice"),
     "difficulty speaking": ("khó nói", "nói không ra tiếng", "mất tiếng", "khó phát âm", "speech difficulty"),
     "difficulty in swallowing": ("nuốt khó", "khó nuốt", "nuốt vướng", "trouble swallowing", "difficulty swallowing"),
     "throat swelling": ("họng sưng", "sưng cổ họng", "swollen throat"),
-    "painful sinuses": ("đau xoang", "nhức xoang", "sinus pain", "sinus tenderness"),
+    "painful sinuses": ("đau xoang", "nhức xoang", "sinus pain", "sinus tenderness", "nhức gò má", "đau gò má"),
     "frontal headache": ("nhức trán", "đau trán", "frontal head pain"),
     "drainage in throat": ("dịch chảy xuống họng", "đờm chảy xuống họng", "postnasal drip", "post nasal drip"),
     "fever": ("sốt", "nóng sốt", "lên cơn sốt", "high temperature", "high fever", "fevers"),
@@ -590,7 +590,7 @@ TABULAR_SYMPTOM_ALIASES = {
     "nausea": ("buồn nôn", "mắc ói", "nôn nao", "nôn nao trong bụng", "queasy"),
     "vomiting": ("nôn", "ói", "ọe", "throwing up", "vomited"),
     "diarrhea": ("tiêu chảy", "đi phân lỏng", "đi ngoài lỏng", "đi ngoài toàn nước", "đi tướt", "tháo dạ", "loose stools", "diarrhoea"),
-    "constipation": ("táo bón", "bị bón", "đi cầu phân cứng", "đi ngoài khó", "hard stool"),
+    "constipation": ("táo bón", "bị bón", "đi cầu phân cứng", "đi ngoài khó", "hard stool", "phân cứng"),
     "sharp abdominal pain": ("đau quặn bụng", "bụng đau quặn", "đau nhói bụng", "đau bụng từng cơn", "abdominal cramps", "stabbing abdominal pain"),
     "upper abdominal pain": ("đau thượng vị", "đau vùng thượng vị", "đau bụng trên", "đau vùng bụng trên", "đau hạ sườn phải", "đau dưới sườn phải", "epigastric pain"),
     "lower abdominal pain": ("đau bụng dưới", "đau vùng bụng dưới", "tức bụng dưới", "đau hạ vị", "đau vùng hạ vị", "lower belly pain"),
@@ -599,7 +599,7 @@ TABULAR_SYMPTOM_ALIASES = {
     "stomach bloating": ("đầy hơi", "đầy bụng", "chướng bụng", "bụng chướng", "bụng trướng", "bụng đầy", "abdominal bloating", "bloating"),
     "flatulence": ("xì hơi", "trung tiện nhiều", "đánh rắm", "passing gas", "gassy"),
     "heartburn": ("ợ nóng", "nóng rát sau xương ức", "nóng sau xương ức", "nóng ran vùng ức", "acid burn"),
-    "regurgitation": ("ợ chua", "ợ nước chua", "trào dịch chua", "vị chua lên miệng", "dịch chua lên họng", "acid regurgitation"),
+    "regurgitation": ("ợ chua", "ợ nước chua", "trào dịch chua", "vị chua lên miệng", "dịch chua lên họng", "acid regurgitation", "nước chua trào lên", "dịch chua trào lên", "vị chua trào lên"),
     "decreased appetite": ("chán ăn", "ăn mất ngon", "không muốn ăn", "loss of appetite", "poor appetite"),
     "rectal bleeding": ("chảy máu hậu môn", "máu đỏ tươi khi đi cầu", "máu tươi khi đi ngoài", "máu đỏ trên giấy", "rectal blood"),
     "blood in stool": ("đi cầu ra máu", "đi ngoài ra máu", "phân có máu", "bloody stool"),
@@ -608,12 +608,12 @@ TABULAR_SYMPTOM_ALIASES = {
     "itching of the anus": ("ngứa hậu môn", "hậu môn ngứa", "ngứa quanh hậu môn", "anal itch"),
     "mass or swelling around the anus": ("cục lồi ở hậu môn", "cục ở cửa hậu môn", "búi lồi hậu môn", "sưng quanh hậu môn", "anal lump"),
     "painful urination": ("tiểu buốt", "tiểu rát", "đái buốt", "đái rát", "tiểu đau", "đi tiểu thấy rát", "tiểu nóng rát", "lúc tiểu rát", "đau lúc đi tiểu", "đau khi đi tiểu", "nóng rát khi tiểu", "dysuria", "pain on urination", "burning urination", "pain when urinating", "burning when urinating", "burning sensation on urination"),
-    "frequent urination": ("tiểu nhiều lần", "tiểu rắt", "mót tiểu", "mắc tiểu", "đi tiểu liên tục", "đi đái nhiều", "urinary frequency", "frequent need to urinate"),
+    "frequent urination": ("tiểu nhiều lần", "tiểu rắt", "mót tiểu", "mắc tiểu", "đi tiểu liên tục", "đi đái nhiều", "urinary frequency", "frequent need to urinate", "đái rắt"),
     "hesitancy": ("khó bắt đầu tiểu", "khó bắt đầu đi tiểu", "tiểu phải rặn", "phải rặn mới tiểu được", "urinary hesitancy"),
     "retention of urine": ("bí tiểu", "tiểu không ra", "không tiểu được", "urinary retention"),
     "symptoms of prostate": ("tia tiểu yếu", "tia tiểu nhỏ", "dòng tiểu yếu", "tiểu ngắt quãng", "weak urine stream", "weak urinary stream"),
     "symptoms of bladder": ("tiểu không hết", "tiểu chưa hết", "tiểu mỗi lần ít", "incomplete emptying", "incomplete bladder emptying"),
-    "excessive urination at night": ("tiểu đêm", "dậy tiểu ban đêm", "dậy tiểu đêm", "nocturia"),
+    "excessive urination at night": ("tiểu đêm", "dậy tiểu ban đêm", "dậy tiểu đêm", "nocturia", "mót tiểu ban đêm", "mắc tiểu ban đêm", "tiểu nhiều về đêm"),
     "involuntary urination": ("tiểu són", "són tiểu", "rỉ tiểu", "tiểu không tự chủ", "urinary leakage", "urinary incontinence"),
     "blood in urine": ("tiểu ra máu", "tiểu máu", "nước tiểu hồng", "nước tiểu hơi hồng", "hematuria", "bloody urine"),
     "unusual color or odor to urine": ("nước tiểu nặng mùi", "nước tiểu đục", "nước tiểu mùi hôi", "cloudy urine", "foul smelling urine"),
@@ -621,11 +621,11 @@ TABULAR_SYMPTOM_ALIASES = {
     "groin pain": ("đau bẹn", "đau háng", "đau lan bẹn", "đau lan xuống bẹn", "pain in the groin"),
     "pain in testicles": ("đau tinh hoàn", "tinh hoàn đau", "đau bìu", "bìu đau", "testicular pain"),
     "swelling of scrotum": ("bìu sưng", "sưng bìu", "scrotal swelling"),
-    "skin rash": ("phát ban", "nổi ban", "nổi mẩn", "mụn nước", "nổi mề đay", "red rash", "rashes", "skin eruption"),
+    "skin rash": ("phát ban", "nổi ban", "nổi mẩn", "mụn nước", "nổi mề đay", "red rash", "rashes", "skin eruption", "bóng nước", "bọng nước"),
     "skin irritation": ("da kích ứng", "da rát", "rát da", "da bỏng rát", "irritated skin"),
-    "itching of skin": ("ngứa da", "da ngứa", "ngứa rát kẽ chân", "kẽ chân ngứa", "ngứa kẽ ngón", "ngứa râm ran", "itchy skin", "skin itching", "pruritus"),
+    "itching of skin": ("ngứa da", "da ngứa", "ngứa rát kẽ chân", "kẽ chân ngứa", "ngứa kẽ ngón", "ngứa râm ran", "itchy skin", "skin itching", "pruritus", "ngứa dữ", "ngứa ban đêm", "ngứa về đêm", "ngứa kẽ tay"),
     "skin dryness, peeling, scaliness, or roughness": ("da khô", "da bong", "da tróc", "bong da", "bong tróc da", "bong vảy", "vảy da", "da nứt", "vảy dày", "vảy trắng", "vảy bạc", "scaly skin", "skin peeling", "dry skin", "scale on skin"),
-    "abnormal appearing skin": ("mảng đỏ trên da", "da đổi màu", "mảng đỏ ở da", "skin color change"),
+    "abnormal appearing skin": ("mảng đỏ trên da", "da đổi màu", "mảng đỏ ở da", "skin color change", "mảng da đỏ"),
     "skin lesion": ("tổn thương da", "nốt sần trên da", "nốt đỏ trên da", "mảng đỏ có viền", "skin lesions"),
     "acne or pimples": ("mụn đầu đen", "mụn đầu trắng", "mụn bọc", "mụn viêm", "mụn mủ", "mụn trứng cá", "blackheads", "whiteheads", "pimples"),
     "irregular appearing nails": ("móng tay rỗ", "rỗ móng", "vết rỗ móng", "pitted nails"),
@@ -669,7 +669,7 @@ TABULAR_SYMPTOM_ALIASES = {
     "shoulder pain": ("đau vai", "vai đau", "nhức vai"),
     "shoulder weakness": ("vai yếu", "yếu vai", "weak shoulder"),
     "arm weakness": ("tay yếu", "yếu tay", "cánh tay yếu", "weak arm"),
-    "neck stiffness or tightness": ("cứng cổ", "cổ căng", "cổ cứng", "cứng gáy", "gáy cứng", "stiff neck"),
+    "neck stiffness or tightness": ("cứng cổ", "cổ căng", "cổ cứng", "cứng gáy", "gáy cứng", "stiff neck", "vai gáy cứng", "cổ căng cơ"),
     "neck pain": ("đau cổ", "đau vai gáy", "nhức cổ"),
     "low back pain": ("đau thắt lưng", "đau lưng dưới", "đau ngang lưng", "lumbar pain", "lower back pain"),
     "back pain": ("đau lưng", "lưng đau", "backache"),
@@ -678,13 +678,13 @@ TABULAR_SYMPTOM_ALIASES = {
     "cramps and spasms": ("chuột rút", "co thắt cơ", "muscle cramps"),
     "paresthesia": ("tê rần", "châm chích", "kiến bò", "tê bì", "tingling", "pins and needles"),
     "loss of sensation": ("mất cảm giác", "vùng da không cảm giác", "numbness"),
-    "headache": ("đau đầu", "nhức đầu", "đầu nhức", "headaches", "head pain"),
-    "dizziness": ("chóng mặt", "choáng váng", "xây xẩm", "hoa mắt", "đầu quay", "xoay tròn", "lightheadedness", "vertigo"),
+    "headache": ("đau đầu", "nhức đầu", "đầu nhức", "headaches", "head pain", "nhức thái dương", "đau thái dương", "đau hai bên đầu"),
+    "dizziness": ("chóng mặt", "choáng váng", "xây xẩm", "hoa mắt", "đầu quay", "xoay tròn", "lightheadedness", "vertigo", "phòng quay", "mọi thứ quay", "căn phòng quay", "thấy quay cuồng"),
     "fainting": ("ngất", "suýt ngất", "mất ý thức", "passed out", "syncope"),
     "seizures": ("co giật", "giật tay chân", "tay chân giật", "convulsions", "seizure"),
     "abnormal involuntary movements": ("run tay", "tay run", "chân run", "co giật cơ không chủ ý", "tremor", "shaking hands"),
     "focal weakness": ("yếu một bên người", "liệt nửa mặt", "yếu nửa mặt", "liệt nửa người", "unilateral weakness"),
-    "symptoms of the face": ("miệng méo", "méo miệng", "mặt xệ", "mặt lệch", "facial droop"),
+    "symptoms of the face": ("miệng méo", "méo miệng", "mặt xệ", "mặt lệch", "facial droop", "miệng lệch", "miệng xệ", "lệch mép"),
     "anxiety and nervousness": ("lo âu", "bồn chồn", "hoảng sợ", "lo lắng", "hoảng hốt", "anxiety", "nervousness"),
     "palpitations": ("hồi hộp", "tim đập dồn", "tim đập thình thịch", "heart pounding", "heart racing"),
     "irregular heartbeat": ("tim đập không đều", "nhịp tim không đều", "mạch lộn xộn", "tim đập loạn", "irregular heart rhythm"),
@@ -698,6 +698,7 @@ TABULAR_SYMPTOM_ALIASES = {
     "sleepiness": ("buồn ngủ", "ngủ gà", "drowsiness"),
     "insomnia": ("mất ngủ", "khó ngủ", "trằn trọc", "trouble sleeping"),
     "thirst": ("khát nước", "khát liên tục", "excessive thirst"),
+    "abnormal movement of eyelid": ("khó nhắm mắt", "mắt nhắm không kín", "mí không khép được", "mắt không nhắm kín"),
 }
 
 
@@ -705,17 +706,75 @@ TABULAR_SYMPTOM_ALIASES = {
 TABULAR_LOCALIZED_SYMPTOMS = {
     "toothache": (r"răng(?: hàm)?", r"đau(?: nhức| buốt)?|nhức|ê(?: buốt)?|buốt"),
     "gum pain": (r"nướu|lợi", r"đau|nhức|sưng đau"),
-    "ear pain": (r"tai|ống tai", r"đau(?: nhói)?|nhức|buốt"),
+    "ear pain": (r"tai|ống tai|vành tai", r"đau(?: nhói)?|nhức|buốt"),
     "fluid in ear": (r"tai|ống tai", r"chảy dịch|rỉ dịch|có dịch"),
-    "foot or toe pain": (r"bàn chân|ngón(?: chân)? cái|ngón chân|gót(?: chân)?", r"đau(?: nhói)?|nhức|ê"),
-    "foot or toe swelling": (r"bàn chân|ngón(?: chân)? cái|ngón chân", r"sưng|phù"),
+    "foot or toe pain": (r"bàn chân|ngón chân(?: cái)?|ngón cái(?: bàn)? chân|gót(?: chân)?", r"đau(?: nhói)?|nhức|nhói|ê"),
+    "foot or toe swelling": (r"bàn chân|ngón chân(?: cái)?|ngón cái(?: bàn)? chân", r"sưng|phù"),
     "pain in testicles": (r"tinh hoàn|bìu", r"đau(?: nhói)?|nhức"),
     "swelling of scrotum": (r"bìu", r"sưng|phù"),
     "pain of the anus": (r"hậu môn", r"đau(?: rát| nhói)?|rát"),
     "pain in eye": (r"mắt", r"đau(?: nhói)?|nhức|xót"),
     "white discharge from eye": (r"mắt|mi mắt", r"ghèn|rỉ ghèn|có ghèn"),
     "knee pain": (r"gối|đầu gối", r"đau|nhức"),
-    "wrist pain": (r"cổ tay", r"đau|nhức"),
+    "wrist pain": (
+        r"cổ tay(?:\s+(?:phía|bên)\s+ngón cái)?|ngón cái\s+(?:gần|sát)\s+cổ tay",
+        r"đau|nhức|nhói",
+    ),
+    "upper abdominal pain": (r"bụng trên|thượng vị|hạ sườn", r"đau|tức|quặn|nhói"),
+    "lower abdominal pain": (r"bụng dưới|hạ vị", r"đau|tức|quặn|nhói"),
+    "chest tightness": (r"ngực|lồng ngực", r"tức|thắt|bó|căng nặng|bị ép"),
+    "sharp chest pain": (r"ngực|lồng ngực", r"đau nhói|nhói"),
+    "burning chest pain": (r"ngực|lồng ngực|xương ức", r"nóng rát|bỏng rát"),
+    "frontal headache": (r"trán", r"đau|nhức"),
+    "headache": (r"đầu(?!\s+gối)|thái dương", r"đau|nhức"),
+    "neck stiffness or tightness": (r"cổ(?!\s+(?:họng|tay|chân))|vai gáy", r"cứng|căng cơ"),
+    "irregular appearing nails": (r"móng(?: tay| chân)?", r"rỗ|lõm|biến dạng"),
+    "side pain": (r"hông(?: lưng)?|mạn sườn", r"đau|nhức|quặn|nhói"),
+    "leg pain": (r"bắp chân|cẳng chân|đùi", r"đau|nhức|nhói"),
+    "symptoms of the face": (r"miệng|mép|mặt", r"méo|xệ|lệch"),
+}
+
+
+# Quan hệ triệu chứng có thể được diễn đạt qua hai vế ngắn. Chỉ nhận
+# vế sau khi có dấu hiệu liên kết rõ tới cùng vị trí hoặc hoạt động.
+TABULAR_CONTEXTUAL_SYMPTOMS = {
+    "toothache": (
+        r"răng(?: hàm)?(?:\s+\w+){0,6},\s*(?:(?:khi|lúc|sau khi)\s+)?(?:ăn|nhai|uống|cắn|đồ)"
+        r"(?:\s+\w+){0,6}\s+(?:ê|nhức|buốt|đau)(?!\s+(?:họng|ngực|bụng))"
+    ),
+    "rectal bleeding": (
+        r"(?:đi cầu|đi ngoài|đại tiện|rặn)(?:\s+\w+){0,4}\s+(?:máu tươi|máu đỏ)"
+        r"|(?:máu tươi|máu đỏ)(?:\s+\w+){0,4}\s+(?:khi|lúc)\s+(?:đi cầu|đi ngoài|đại tiện|rặn)"
+    ),
+    "mass or swelling around the anus": r"(?:cục|búi)(?:\s+\w+){0,5}\s+hậu môn",
+    "painful urination": (
+        r"(?:đi tiểu|đi đái|tiểu|đái)(?:\s+\w+){0,3}(?:\s*,\s*mỗi lần(?:\s+\w+){0,3})?"
+        r"\s+(?:buốt|nóng rát|rát khi|rát ở|đau buốt)(?!\s+(?:họng|ngực|răng))"
+    ),
+    "hesitancy": r"(?:phải chờ|chờ lâu|đợi lâu|phải đợi)(?:\s+\w+){0,3}\s+(?:đi tiểu|tiểu|đái)\s+(?:được|ra)",
+    "symptoms of prostate": (
+        r"(?:tiểu|đái)(?:\s+\w+){0,3},\s*(?:dòng|tia)(?:\s+tiểu)?\s+(?:yếu|nhỏ|ngắt quãng)"
+    ),
+    "foot or toe pain": (
+        r"(?:ngón chân cái|ngón cái(?: bàn)? chân|bàn chân)(?:\s+\w+){0,5},\s*"
+        r"(?:chạm|đặt|đụng|không dám chạm)(?:\s+\w+){0,5}\s+(?:nhói|đau|buốt)"
+    ),
+    "foot or toe swelling": (
+        r"(?:ngón chân(?: cái)?|ngón cái(?: bàn)? chân|bàn chân)(?:\s+\w+){0,5},\s*(?:bị\s+)?(?:sưng|phù)"
+    ),
+    "leg pain": (
+        r"đau(?:\s+\w+){0,5}\s+(?:lan|chạy|dọc)(?:\s+\w+){0,5}\s+"
+        r"(?:một chân|hai chân|chân|bắp chân|đùi|bàn chân)"
+    ),
+    "paresthesia": (
+        r"(?:tay|chân|ngón)(?:\s+\w+){0,3}(?:,\s*(?:đôi lúc|thỉnh thoảng))?"
+        r"\s+tê(?:\s+(?:rần|bì))?"
+    ),
+    "focal weakness": r"(?:trán|mặt)\s+(?:một bên\s+)?(?:không nhăn được|khó cử động|yếu một bên)",
+    "abnormal movement of eyelid": (
+        r"(?:mắt|mi mắt|mí mắt|mí)(?:\s+(?:một|cùng|bên|trái|phải|đó)){0,3}\s+"
+        r"(?:khó|không)\s+(?:nhắm|khép)(?:\s+(?:được|kín|hết))?"
+    ),
 }
 
 

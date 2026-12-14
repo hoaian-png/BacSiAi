@@ -26,6 +26,16 @@ def bundle():
     ("Tôi đau khớp ngón chân cái, ngón chân sưng.", {"foot or toe pain", "foot or toe swelling"}, {"ankle pain"}),
     ("Đau cổ họng kèm ho ra đờm.", {"sore throat", "coughing up sputum"}, {"neck pain"}),
     ("Sweling of scrotum and nausea.", {"swelling of scrotum", "nausea"}, {"swelling of neck"}),
+    ("Răng hàm có một lỗ, lúc nhai đồ cứng thì nhức.", {"toothache"}, {"gum pain"}),
+    ("Răng hàm bị mẻ. Hôm nay tôi đau bụng.", set(), {"toothache"}),
+    ("Tai đau và tôi bắt đầu sốt từ hôm qua.", {"fever", "ear pain"}, set()),
+    ("Từ hôm qua tôi sốt nhưng nay khỏi rồi.", set(), {"fever"}),
+    ("Một mắt không nhắm kín, khóe miệng bị lệch.", {"abnormal movement of eyelid", "symptoms of the face"}, set()),
+    ("Bụng dưới quặn từng lúc, người nôn nao.", {"lower abdominal pain", "nausea"}, {"vomiting"}),
+    ("Từ hôm qua tôi không đau răng, chỉ hơi sốt.", {"fever"}, {"toothache"}),
+    ("Tôi đau cạnh ngón cái gần cổ tay, nhất là lúc mở chai.", {"wrist pain"}, {"foot or toe pain"}),
+    ("Cổ tay bên ngón cái nhói lúc xách đồ.", {"wrist pain"}, {"foot or toe pain"}),
+    ("Ngón chân thứ hai hơi đỏ, sưng và nóng.", {"foot or toe swelling"}, {"wrist swelling"}),
 ])
 def test_tabular_vocabulary(bundle, question, expected, excluded):
     vector, columns = text_to_tabular_vector(question, bundle["feature_cols"], nmt_en_text="")

@@ -35,6 +35,7 @@ from ung_dung.tu_dien_benh_hoc import (  # noqa: F401
     FOLK_CONCEPTS,
     QUICK_SYMPTOMS_VI,
     RED_FLAG_PATTERNS,
+    TABULAR_CONTEXTUAL_SYMPTOMS,
     TABULAR_LOCALIZED_SYMPTOMS,
     TABULAR_SYMPTOM_ALIASES,
     TREATMENT_PATTERNS,
@@ -192,7 +193,7 @@ def _extract_symptom_ids_from_raw(raw_text: str) -> List[str]:
     return ids
 
 
-def parse_symptom_clauses(text: str) -> Dict[str, Any]:
+def parse_symptom_clauses(text: str, *, tabular: bool = False) -> Dict[str, Any]:
     """
     Phân tách câu đầu vào thành:
     - current_text: triệu chứng hiện tại đang khẳng định
@@ -239,7 +240,10 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
         r"(?<!\w)(?:chua ro|khong ro|chua chac(?: chan)?|khong chac(?: chan)?|chua biet|khong biet|chua de y|khong de y|chua nho|khong nho|not sure|unsure|uncertain)(?!\w)"
     )
     neg_cue = re.compile(
-        r"(?<!\w)(?:khong(?: con| bi)?(?!\s+(?:dut|ngot|ngung|ha|giam|do|muon an)\b)"
+        r"(?<!\w)(?:khong(?: con| bi)?(?!\s+(?:dut|ngot|ngung|ha|giam|do|muon an"
+        + (r"|dam\s+(?:cham|dat|cu dong)|(?:nham|khep)(?:\s+(?:mat|mi|kin|het|duoc))?|nhan\s+(?:tran|duoc)"
+           if tabular else "")
+        + r")\b)"
         r"|ko|chu chua|chua\s+(?:bi|co|thay|tung|oi|non|sot|ho|dau|chong\s+mat|tieu|tieu\s+chay)"
         r"|chang|(?<!khong )ngung)(?!\w)"
     )
@@ -283,7 +287,7 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
     uncertain_clauses: List[str] = []
     question_clauses: List[str] = []
 
-    for clause in scoped_clauses:
+    for clause_index, clause in enumerate(scoped_clauses):
         c_raw = clause.strip(" ,")
         if not c_raw:
             continue
@@ -328,9 +332,20 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
             continue
 
         m_res = resolved_cue.search(c_fold)
+        if tabular and m_res and re.search(r"\b(?:tu|ke tu)\s+$", c_fold[:m_res.start()]):
+            # "Từ hôm qua" là thời điểm bắt đầu. Dấu hiệu đã khỏi vẫn có ưu tiên.
+            m_res = resolved_cue.search(c_fold, m_res.end())
         if m_res:
             tail = c_raw[m_res.start() :].strip(" ,")
             prefix = c_raw[: m_res.start()].strip(" ,")
+            # "… từ hôm qua, nay khỏi rồi" giải quyết mệnh đề triệu chứng ngay trước.
+            if (
+                tabular and clause_index and current_clauses
+                and current_clauses[-1] == scoped_clauses[clause_index - 1].strip(" ,")
+                and re.match(r"^(?:(?:nay|gio|hom nay|bay gio|luc nay|hien tai)\s+)?(?:da\s+)?(?:het|khoi)\s+(?:han|roi)\b", c_fold)
+                and not _extract_symptom_ids_from_raw(tail)
+            ):
+                past_resolved_clauses.append(current_clauses.pop())
             if prefix and not _extract_symptom_ids_from_raw(tail):
                 past_resolved_clauses.append(c_raw)
             else:
@@ -502,6 +517,11 @@ _LOCALIZED_PATTERNS = {
           _compile_localized_pattern(_strip_vi_accents(location), _strip_vi_accents(sign)))
     for col, (location, sign) in TABULAR_LOCALIZED_SYMPTOMS.items()
 }
+_CONTEXTUAL_PATTERNS = {
+    col: (re.compile(r"(?<!\w)(?:" + rule + r")(?!\w)"),
+          re.compile(r"(?<!\w)(?:" + _strip_vi_accents(rule) + r")(?!\w)"))
+    for col, rule in TABULAR_CONTEXTUAL_SYMPTOMS.items()
+}
 
 
 def _normalize_feature_phrase(text: str) -> str:
@@ -557,9 +577,10 @@ def _fuzzy_tabular_features(text: str, aliases: dict, index: dict) -> set[str]:
 
 def text_to_tabular_vector(text: str, feature_cols: List[str], nmt_en_text: str | None = None) -> Tuple[np.ndarray, List[str]]:
     """Ánh xạ các triệu chứng khẳng định vào đúng schema của bundle."""
-    positive_only = strip_negated_clauses(text)
+    positive_only = parse_symptom_clauses(text, tabular=True)["current_text"]
+    if not positive_only:
+        return np.zeros((1, len(feature_cols)), dtype=np.float32), []
     aliases, pattern, fuzzy = _tabular_alias_index(tuple(feature_cols))
-    _, dictionary_matches = map_vietnamese_to_english(text)
     if nmt_en_text is None and positive_only and has_vietnamese_diacritics(positive_only):
         nmt_en_text = translate_vi_to_en_offline(positive_only)
         if nmt_en_text:
@@ -569,8 +590,12 @@ def text_to_tabular_vector(text: str, feature_cols: List[str], nmt_en_text: str 
     plain_vi = not has_vietnamese_diacritics(positive_only)
     matched.update(col for col in feature_cols if col in _LOCALIZED_PATTERNS
                    and _LOCALIZED_PATTERNS[col][plain_vi].search(positive_only.lower()))
-    for item in dictionary_matches:
-        matched.update(_exact_tabular_features(item.split("→", 1)[1], aliases, pattern))
+    matched.update(col for col, patterns in _CONTEXTUAL_PATTERNS.items()
+                   if col in feature_cols and patterns[plain_vi].search(positive_only))
+    # "Nôn nao" diễn tả cảm giác buồn nôn. Tránh từ điển chung bóc riêng động từ.
+    dictionary_text = re.sub(r"(?<!\w)(?:nôn nao|non nao)(?!\w)", "buồn nôn", positive_only)
+    for _, english_phrase in _match_vietnamese_symptoms(dictionary_text):
+        matched.update(_exact_tabular_features(english_phrase, aliases, pattern))
     english = strip_negated_clauses(nmt_en_text) if nmt_en_text else positive_only
     if nmt_en_text:
         matched.update(_exact_tabular_features(english, aliases, pattern))
@@ -753,7 +778,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
     if not user_input or not str(user_input).strip():
         return _rejected_result("empty_input", t0)
 
-    parsed = parse_symptom_clauses(user_input)
+    parsed = parse_symptom_clauses(user_input, tabular=bundle["dataset_type"] == "tabular")
     flags = detect_query_flags(user_input, parsed=parsed)
     positive_only = parsed["current_text"]
     past_resolved = parsed["past_resolved_symptoms"]
@@ -1013,7 +1038,7 @@ def predict_ensemble_top_k(
         gate_res["active_models"] = [b.get("model_key", "unknown") for b, _ in active]
         return gate_res
 
-    positive_only = strip_negated_clauses(user_input)
+    positive_only = parse_symptom_clauses(user_input, tabular=ref["dataset_type"] == "tabular")["current_text"]
     prep = prepare_english_model_input(user_input, positive_only)
     vi_matches = prep["vi_matches"]
     nmt_en = prep["nmt_english_text"]
@@ -1688,7 +1713,7 @@ def process_conversation_turn(
         reset_state["model_key"] = model_key
         return reset_state, _rejected_result("conversation_reset", t0)
 
-    parsed_turn = parse_symptom_clauses(raw)
+    parsed_turn = parse_symptom_clauses(raw, tabular=bundle["dataset_type"] == "tabular")
     flags_turn = detect_query_flags(raw, parsed=parsed_turn)
 
     # 2. Câu hỏi kiến thức chung -> đi qua luồng kiến thức chung, không dự đoán trên ca cũ và giữ nguyên ca cũ

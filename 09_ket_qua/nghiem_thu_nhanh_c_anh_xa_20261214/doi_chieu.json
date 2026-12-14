@@ -1,0 +1,279 @@
+{
+  "before": {
+    "n": 200,
+    "correct": 27,
+    "top1": 7,
+    "rank1": 12,
+    "top3": 25,
+    "blocked": 20,
+    "false_rejected": 20,
+    "clarification": 85
+  },
+  "after": {
+    "n": 200,
+    "correct": 30,
+    "top1": 10,
+    "rank1": 18,
+    "top3": 35,
+    "blocked": 20,
+    "false_rejected": 0,
+    "clarification": 83
+  },
+  "baseline_error_types": {
+    "xep_hang_lech": 68,
+    "hoi_them_mot_cot": 77,
+    "hoi_them_diem_thap": 8,
+    "khong_anh_xa_duoc": 20
+  },
+  "groups": {
+    "Hô hấp": {
+      "before": {
+        "n": 23,
+        "correct": 2,
+        "top1": 2,
+        "rank1": 2,
+        "top3": 7,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 5
+      },
+      "after": {
+        "n": 23,
+        "correct": 2,
+        "top1": 2,
+        "rank1": 2,
+        "top3": 9,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 2
+      }
+    },
+    "Tiêu hóa": {
+      "before": {
+        "n": 23,
+        "correct": 2,
+        "top1": 2,
+        "rank1": 2,
+        "top3": 5,
+        "blocked": 0,
+        "false_rejected": 3,
+        "clarification": 6
+      },
+      "after": {
+        "n": 23,
+        "correct": 3,
+        "top1": 3,
+        "rank1": 3,
+        "top3": 6,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 4
+      }
+    },
+    "Da liễu": {
+      "before": {
+        "n": 23,
+        "correct": 0,
+        "top1": 0,
+        "rank1": 0,
+        "top3": 0,
+        "blocked": 0,
+        "false_rejected": 2,
+        "clarification": 14
+      },
+      "after": {
+        "n": 23,
+        "correct": 1,
+        "top1": 1,
+        "rank1": 1,
+        "top3": 1,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 14
+      }
+    },
+    "Tiết niệu": {
+      "before": {
+        "n": 22,
+        "correct": 2,
+        "top1": 2,
+        "rank1": 3,
+        "top3": 4,
+        "blocked": 0,
+        "false_rejected": 2,
+        "clarification": 7
+      },
+      "after": {
+        "n": 22,
+        "correct": 3,
+        "top1": 3,
+        "rank1": 4,
+        "top3": 5,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 5
+      }
+    },
+    "Cơ xương khớp": {
+      "before": {
+        "n": 22,
+        "correct": 0,
+        "top1": 0,
+        "rank1": 1,
+        "top3": 1,
+        "blocked": 0,
+        "false_rejected": 5,
+        "clarification": 15
+      },
+      "after": {
+        "n": 22,
+        "correct": 0,
+        "top1": 0,
+        "rank1": 1,
+        "top3": 2,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 17
+      }
+    },
+    "Mắt / Tai Mũi Họng / Răng Hàm Mặt": {
+      "before": {
+        "n": 23,
+        "correct": 0,
+        "top1": 0,
+        "rank1": 1,
+        "top3": 3,
+        "blocked": 0,
+        "false_rejected": 3,
+        "clarification": 12
+      },
+      "after": {
+        "n": 23,
+        "correct": 0,
+        "top1": 0,
+        "rank1": 4,
+        "top3": 7,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 14
+      }
+    },
+    "Thần kinh / Tâm thần": {
+      "before": {
+        "n": 22,
+        "correct": 0,
+        "top1": 0,
+        "rank1": 2,
+        "top3": 4,
+        "blocked": 0,
+        "false_rejected": 4,
+        "clarification": 14
+      },
+      "after": {
+        "n": 22,
+        "correct": 0,
+        "top1": 0,
+        "rank1": 2,
+        "top3": 4,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 14
+      }
+    },
+    "Tim mạch / Nội tiết": {
+      "before": {
+        "n": 22,
+        "correct": 1,
+        "top1": 1,
+        "rank1": 1,
+        "top3": 1,
+        "blocked": 0,
+        "false_rejected": 1,
+        "clarification": 12
+      },
+      "after": {
+        "n": 22,
+        "correct": 1,
+        "top1": 1,
+        "rank1": 1,
+        "top3": 1,
+        "blocked": 0,
+        "false_rejected": 0,
+        "clarification": 13
+      }
+    },
+    "Từ chối": {
+      "before": {
+        "n": 20,
+        "correct": 20,
+        "top1": 0,
+        "rank1": 0,
+        "top3": 0,
+        "blocked": 20,
+        "false_rejected": 0,
+        "clarification": 0
+      },
+      "after": {
+        "n": 20,
+        "correct": 20,
+        "top1": 0,
+        "rank1": 0,
+        "top3": 0,
+        "blocked": 20,
+        "false_rejected": 0,
+        "clarification": 0
+      }
+    }
+  },
+  "false_rejection_recovered": [
+    "026",
+    "037",
+    "044",
+    "048",
+    "068",
+    "071",
+    "085",
+    "092",
+    "094",
+    "105",
+    "107",
+    "110",
+    "122",
+    "123",
+    "124",
+    "137",
+    "147",
+    "148",
+    "158",
+    "166"
+  ],
+  "new_false_rejections": [],
+  "wrong_to_right": [
+    "037",
+    "069",
+    "085"
+  ],
+  "right_to_wrong": [],
+  "text_regression": {
+    "A": {
+      "n": 37,
+      "correct": 32,
+      "top1": 30,
+      "rank1": 30,
+      "top3": 34,
+      "blocked": 2,
+      "false_rejected": 0,
+      "clarification": 0
+    },
+    "B": {
+      "n": 34,
+      "correct": 25,
+      "top1": 23,
+      "rank1": 23,
+      "top3": 30,
+      "blocked": 2,
+      "false_rejected": 0,
+      "clarification": 0
+    }
+  }
+}
