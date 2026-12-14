@@ -554,6 +554,21 @@ def save_comparison_chart(df_results: pd.DataFrame, out_path: Path) -> None:
     plt.close(fig)
 
 
+def save_tabular_clarification_profiles(path, X_train, y_train, labels, columns, scope):
+    """Lưu tần suất triệu chứng theo nhãn chỉ từ tập Train."""
+    profiles = {}
+    for index, label in enumerate(labels):
+        rows = X_train[y_train == index]
+        frequencies = rows.mean(axis=0)
+        profiles[str(label)] = {
+            col: round(float(frequencies[i]), 3)
+            for i, col in enumerate(columns) if frequencies[i] >= 0.15
+        }
+    provenance = {key: scope[key] for key in ("run_id", "split_run_id", "feature_schema_hash")}
+    with path.open("w", encoding="utf-8") as output:
+        json.dump({**provenance, "profiles": profiles}, output, ensure_ascii=False)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Huấn luyện độc lập 5 mô hình ML trên từng bộ dữ liệu.")
     parser.add_argument(
@@ -654,6 +669,9 @@ def main() -> None:
             }
             with open(ds_model_dir / "feature_scope_metadata.json", "w", encoding="utf-8") as f:
                 json.dump(feature_scope_meta, f, ensure_ascii=False, indent=2)
+            save_tabular_clarification_profiles(
+                ds_model_dir / "clarification_profiles.json", X_tr, y_tr, le.classes_, feat_cols, feature_scope_meta
+            )
         val_probs_map: Dict[str, np.ndarray] = {}
         test_probs_map: Dict[str, np.ndarray] = {}
         reliability_map: Dict[str, List[Dict[str, Any]]] = {}

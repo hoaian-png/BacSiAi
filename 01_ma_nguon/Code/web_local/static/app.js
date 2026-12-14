@@ -5,7 +5,7 @@ const DEFAULT_CHAT_PLACEHOLDER = "Mô tả triệu chứng (VD: sốt cao, đau 
 const RECOMMENDED_MODEL_BY_DS = {
   symptom2disease: "linear_svc",
   symptom_to_diagnosis: "logistic_regression",
-  disease_symptom_extensive: "random_forest",
+  disease_symptom_extensive: "naive_bayes",
 };
 
 const state = {
@@ -384,6 +384,8 @@ function buildAssistantCardHtml(msg) {
     mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Triệu chứng ngoài dữ liệu huấn luyện:</strong> Đặc trưng <code>${escapeHtml((s.unsupported_features || []).join(", "))}</code> không có mẫu dương trong tập Train của bộ này.</div>`;
   } else if (reason === "out_of_scope_low_confidence") {
     mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Độ tin cậy quá thấp / Ngoài phạm vi bệnh:</strong> Phân bố xác suất quá dàn trải, chưa đủ cơ sở gợi ý bệnh trong bộ dữ liệu này.</div>`;
+  } else if (reason === "tabular_needs_clarification") {
+    mainSectionHtml = `<div class="alert-banner alert-info"><strong>Cần thêm thông tin triệu chứng:</strong> Mô tả hiện tại chưa đủ để xếp một bệnh lên đầu.</div>`;
   } else if (reason === "subject_switch_confirmation") {
     mainSectionHtml = `<div class="alert-banner alert-info"><strong>Phát hiện chuyển người bệnh:</strong> Hãy bấm nút <strong>Ca mới</strong> ở thanh công cụ phía trên trước khi nhập triệu chứng cho người khác để tránh trộn lẫn dữ liệu.</div>`;
   } else if (reason === "uncertain_only") {
@@ -435,16 +437,16 @@ function buildAssistantCardHtml(msg) {
       mainSectionHtml += `<div class="diff-grid">${others}</div>`;
     }
 
-    if (s.clarifying_questions && s.clarifying_questions.length) {
-      const qBtns = s.clarifying_questions
-        .map((q) => `<button type="button" class="clarify-pill-btn" data-clarify="${escapeHtml(q)}">${escapeHtml(q)}</button>`)
-        .join("");
-      mainSectionHtml += `
-        <div class="clarify-box">
-          <p class="clarify-title">Bổ sung nhanh thông tin để làm rõ (bấm để trả lời):</p>
-          <div class="clarify-actions">${qBtns}</div>
-        </div>`;
-    }
+  }
+  if (s.clarifying_questions && s.clarifying_questions.length) {
+    const qBtns = s.clarifying_questions
+      .map((q) => `<button type="button" class="clarify-pill-btn" data-clarify="${escapeHtml(q)}">${escapeHtml(q)}</button>`)
+      .join("");
+    mainSectionHtml += `
+      <div class="clarify-box">
+        <p class="clarify-title">Bổ sung nhanh thông tin để làm rõ (bấm để trả lời):</p>
+        <div class="clarify-actions">${qBtns}</div>
+      </div>`;
   }
 
   return `

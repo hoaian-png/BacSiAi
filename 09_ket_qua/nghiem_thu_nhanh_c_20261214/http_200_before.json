@@ -1,0 +1,5283 @@
+[
+  {
+    "id": "001",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "0d71e63b03554b3b820675f0ae0a65d4",
+    "question": "Nghẹt mũi, hắt xì, cổ họng hơi xót.",
+    "expected": "common cold",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "002",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "650267b01c7f450da7029a8ae544ea38",
+    "question": "Tôi chảy mũi trong và ho lơ thơ, người hơi uể oải.",
+    "expected": "common cold",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.21
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "003",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "91992bd5bfa34521bef29bf34d912212",
+    "question": "Họng rát nhẹ, mũi tắc và sụt sịt.",
+    "expected": "common cold",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "004",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "66c7b9ad4cae4d09871a4381d47814a4",
+    "question": "Sáng nay bắt đầu ho nhẹ, hắt hơi và chảy nước mũi.",
+    "expected": "common cold",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "seasonal allergies (hay fever)",
+        "disease_vi": "Dị ứng theo mùa (Viêm mũi dị ứng)",
+        "description_vi": "Viêm mũi dị ứng theo mùa (phấn hoa, bụi) gây hắt hơi liên tục, sổ mũi, nghẹt mũi và ngứa mắt. Nên khám Tai Mũi Họng / Dị ứng.",
+        "confidence": 48.16
+      },
+      {
+        "disease_en": "conjunctivitis due to allergy",
+        "disease_vi": "Viêm kết mạc dị ứng",
+        "description_vi": "Viêm kết mạc mắt do dị ứng gây ngứa mắt nhiều, đỏ mắt và chảy nước mắt. Tránh dụi mắt và khám chuyên khoa Mắt.",
+        "confidence": 48.05
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.04
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough",
+      "sneezing"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?"
+    ]
+  },
+  {
+    "id": "005",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "95bb30358b8e42dfaa0580a58785ce4e",
+    "question": "Thở ra nghe rít, ngực như bó lại, hay hụt hơi về đêm.",
+    "expected": "asthma",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "006",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "316b3c24c25048528e5ba51c83d8f852",
+    "question": "Chạy một lúc tôi ho khan, khò khè và phải dừng lại thở.",
+    "expected": "asthma",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.21
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough"
+    ],
+    "questions": [
+      "Khi ho, bạn có khó thở hoặc tức ngực không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "007",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "dcaf79b35dce40c289b4230c749ada4d",
+    "question": "Ngực nặng, thở rít và khó thở sau vận động.",
+    "expected": "asthma",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 6.12
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.97
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.93
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "shortness of breath"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "008",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "f5b9357436ab4eb09580d9b7aedd17e5",
+    "question": "Nửa đêm tôi ho, tức ngực và thở khò khè.",
+    "expected": "asthma",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 18.89
+      },
+      {
+        "disease_en": "acute respiratory distress syndrome (ards)",
+        "disease_vi": "Hội chứng suy hô hấp cấp tiến triển",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 5.95
+      },
+      {
+        "disease_en": "chronic obstructive pulmonary disease (copd)",
+        "disease_vi": "Bệnh phổi tắc nghẽn mạn tính",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.84
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "chest tightness",
+      "cough",
+      "wheezing"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "009",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "d426ebe33af3405897201d89c000e404",
+    "question": "Ho đờm xanh, rét run và đau ngực khi hít sâu.",
+    "expected": "pneumonia",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "acute respiratory distress syndrome (ards)",
+        "disease_vi": "Hội chứng suy hô hấp cấp tiến triển",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 54.13
+      },
+      {
+        "disease_en": "breast infection (mastitis)",
+        "disease_vi": "Viêm vú",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 21.52
+      },
+      {
+        "disease_en": "common cold",
+        "disease_vi": "Cảm lạnh thông thường",
+        "description_vi": "Nhiễm virus đường hô hấp trên mức độ nhẹ với hắt hơi, sổ mũi, đau họng. Nghỉ ngơi, uống đủ nước và theo dõi thêm.",
+        "confidence": 4.02
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough",
+      "chills"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "010",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "a65f752039a1477585ae9410ac6258c9",
+    "question": "Người sốt, khó thở và khạc đờm vàng.",
+    "expected": "pneumonia",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "asthma",
+        "disease_vi": "Hen suyễn",
+        "description_vi": "Bệnh đường hô hấp gây co thắt phế quản, thở khò khè và khó thở. Nên khám chuyên khoa Hô hấp.",
+        "confidence": 61.35
+      },
+      {
+        "disease_en": "acute bronchitis",
+        "disease_vi": "Viêm phế quản cấp",
+        "description_vi": "Viêm niêm mạc phế quản cấp tính gây ho khan hoặc ho có đờm, tức ngực nhẹ. Nghỉ ngơi, uống đủ nước và khám chuyên khoa Hô hấp nếu sốt cao.",
+        "confidence": 7.96
+      },
+      {
+        "disease_en": "chronic obstructive pulmonary disease (copd)",
+        "disease_vi": "Bệnh phổi tắc nghẽn mạn tính",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.29
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "shortness of breath",
+      "cough",
+      "fever",
+      "coughing up sputum"
+    ],
+    "questions": [
+      "Khi ho, bạn có tức ngực không?",
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "011",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "9c1975b89bdf41adb821bf6aa600bba9",
+    "question": "Tôi thở khó, lạnh run và ho có đờm đặc.",
+    "expected": "pneumonia",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "chronic obstructive pulmonary disease (copd)",
+        "disease_vi": "Bệnh phổi tắc nghẽn mạn tính",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 32.23
+      },
+      {
+        "disease_en": "acute respiratory distress syndrome (ards)",
+        "disease_vi": "Hội chứng suy hô hấp cấp tiến triển",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 31.95
+      },
+      {
+        "disease_en": "breast infection (mastitis)",
+        "disease_vi": "Viêm vú",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 5.71
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough",
+      "chills",
+      "coughing up sputum"
+    ],
+    "questions": [
+      "Khi ho, bạn có khó thở hoặc tức ngực không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "012",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "3464cfbfb3fd4c5e8854f3826677fc16",
+    "question": "Ho đờm, đau nhói một bên ngực và sốt.",
+    "expected": "pneumonia",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "acute bronchitis",
+        "disease_vi": "Viêm phế quản cấp",
+        "description_vi": "Viêm niêm mạc phế quản cấp tính gây ho khan hoặc ho có đờm, tức ngực nhẹ. Nghỉ ngơi, uống đủ nước và khám chuyên khoa Hô hấp nếu sốt cao.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough",
+      "fever"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "013",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "04fb995452534a92a2bc67cf817beb60",
+    "question": "Mũi tắc, dịch mũi đặc và nhức hai gò má.",
+    "expected": "acute sinusitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "014",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "0e0d7aedc26c4138aa10551e5b60adae",
+    "question": "Cúi xuống thì trán nhức hơn, kèm nghẹt mũi và dịch đặc.",
+    "expected": "acute sinusitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "015",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "457d0e66691248bb8eae5a11d1537815",
+    "question": "Mũi bít, đau giữa hai lông mày, có dịch chảy xuống họng.",
+    "expected": "acute sinusitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "016",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "6b8cb181bcf34ba4a2d24588e0976f8f",
+    "question": "Căng đau vùng má, nghẹt mũi và nhức trán.",
+    "expected": "acute sinusitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "017",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "a68c538d6514495290d2a5f070b41ce2",
+    "question": "Giọng khàn đặc, họng rát, ho khan.",
+    "expected": "laryngitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.21
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough"
+    ],
+    "questions": [
+      "Khi ho, bạn có khó thở hoặc tức ngực không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "018",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "5557efc44e894044a02207bd92fe07c4",
+    "question": "Tôi gần như mất tiếng và thấy cổ họng xót.",
+    "expected": "laryngitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "019",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "9e8b49d6cbf4405ab288519b8bb7162c",
+    "question": "Tiếng rè, nói nhanh mệt và hay ho khẽ.",
+    "expected": "laryngitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.21
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "020",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "59b71fb0cb28436da201439afd5bdb63",
+    "question": "Nói khó ra tiếng, khàn và ho húng hắng.",
+    "expected": "laryngitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "laryngitis",
+        "disease_vi": "Viêm thanh quản",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 30.47
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.71
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.69
+      }
+    ],
+    "top1": true,
+    "top3": true,
+    "features": [
+      "difficulty speaking",
+      "cough"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "021",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "2767190b4d8a4cd798189c19288725c6",
+    "question": "Ho thành tràng, hít lại nghe rít, sau cơn thì ói.",
+    "expected": "whooping cough",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.04
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough",
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Bạn đã nôn bao nhiêu lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "022",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "b997a322f36c47e0a4da818745e97c30",
+    "question": "Bé ho dồn, hụt hơi rồi nôn.",
+    "expected": "whooping cough",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.04
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough",
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Bạn đã nôn bao nhiêu lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "023",
+    "branch": "C",
+    "group": "Hô hấp",
+    "session_id": "5cc01df63cbc4de4bcab1ccdb80738ad",
+    "question": "Ho liên tiếp khó ngừng, cuối cơn hít vào nghe rít.",
+    "expected": "whooping cough",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.21
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "024",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "c8c94808a8b046cdbf20fd6805cbdf76",
+    "question": "Sau bữa tối tôi ợ chua, nóng sau xương ức, nằm xuống càng rõ.",
+    "expected": "gastroesophageal reflux disease (gerd)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "indigestion",
+        "disease_vi": "Khó tiêu",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 5.13
+      },
+      {
+        "disease_en": "idiopathic absence of menstruation",
+        "disease_vi": "Vô kinh vô căn",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 2.1
+      },
+      {
+        "disease_en": "iron deficiency anemia",
+        "disease_vi": "Thiếu máu thiếu sắt",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 2.06
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "heartburn"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "025",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "857a526ceeca46a0b428844c5e865a16",
+    "question": "Có vị chua lên miệng và nóng rát dọc ngực.",
+    "expected": "gastroesophageal reflux disease (gerd)",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "026",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "d09074393f2540e4a36054f63f3d0ef3",
+    "question": "Nằm sau lúc ăn thấy nước chua trào lên, họng nóng và hay ợ.",
+    "expected": "gastroesophageal reflux disease (gerd)",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "027",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "9499495023ef4ead8028c497b06625f2",
+    "question": "Tôi ợ nóng, khó chịu giữa ngực và có dịch chua lên họng.",
+    "expected": "gastroesophageal reflux disease (gerd)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "indigestion",
+        "disease_vi": "Khó tiêu",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 5.13
+      },
+      {
+        "disease_en": "idiopathic absence of menstruation",
+        "disease_vi": "Vô kinh vô căn",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 2.1
+      },
+      {
+        "disease_en": "iron deficiency anemia",
+        "disease_vi": "Thiếu máu thiếu sắt",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 2.06
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "heartburn"
+    ],
+    "questions": [
+      "Ợ chua hoặc nóng rát có xuất hiện sau ăn hay khi nằm xuống không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "028",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "3491ecf656db462ca3328638afbf6899",
+    "question": "Đau quanh rốn rồi chuyển bụng dưới bên phải, kèm buồn nôn và sốt nhẹ.",
+    "expected": "appendicitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pituitary adenoma",
+        "disease_vi": "U tuyến yên",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 8.82
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.96
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.88
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "nausea",
+      "fever"
+    ],
+    "questions": [
+      "Bạn chỉ buồn nôn hay đã nôn thành lần?",
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "029",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "f9b37ca2c3514e27a01b049ab14e90fe",
+    "question": "Đau bụng dưới phải, chán ăn và hơi sốt.",
+    "expected": "appendicitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "idiopathic absence of menstruation",
+        "disease_vi": "Vô kinh vô căn",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 22.11
+      },
+      {
+        "disease_en": "ectopic pregnancy",
+        "disease_vi": "Thai ngoài tử cung",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 10.95
+      },
+      {
+        "disease_en": "problem during pregnancy",
+        "disease_vi": "Vấn đề trong thai kỳ",
+        "description_vi": "Các triệu chứng bất thường phát sinh trong thai kỳ (đau bụng dưới, ra huyết, nôn nhiều...). Cần thăm khám ngay tại chuyên khoa Sản phụ khoa.",
+        "confidence": 1.97
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "lower abdominal pain",
+      "pelvic pain",
+      "fever"
+    ],
+    "questions": [
+      "Ngoài đau bụng, bạn có tiêu chảy hoặc buồn nôn hoặc nôn không?",
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "030",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "1f1561f1da154559a7280333e946cad2",
+    "question": "Đi lại làm đau bụng phải tăng, tôi còn nôn và chán ăn.",
+    "expected": "appendicitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.0
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn đã nôn bao nhiêu lần?",
+      "Bạn đau bụng ở vị trí nào: thượng vị, quanh rốn hay bụng dưới?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "031",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "b8d10425aa5b4674bba5868a7dbd864e",
+    "question": "Một chỗ ở bụng dưới phải đau liên tục kèm nôn nao.",
+    "expected": "appendicitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.0
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn đã nôn bao nhiêu lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "032",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "d8b3be75977a407da8a6b79b034503d6",
+    "question": "Đau dưới sườn phải sau đồ béo, lan sau lưng và buồn nôn.",
+    "expected": "gallstone",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pituitary adenoma",
+        "disease_vi": "U tuyến yên",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 12.35
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.92
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.85
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "nausea"
+    ],
+    "questions": [
+      "Bạn chỉ buồn nôn hay đã nôn thành lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "033",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "1cb6d2b9729942a68c9ddd1fa02c824b",
+    "question": "Đau bụng trên bên phải, cơn lên sau bữa ăn rồi ói.",
+    "expected": "gallstone",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.0
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn đã nôn bao nhiêu lần?",
+      "Bạn đau bụng ở vị trí nào: thượng vị, quanh rốn hay bụng dưới?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "034",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "fd6840e8013a47bb825826c0ea0ab096",
+    "question": "Bụng trên phải quặn từng cơn, tức ra sau vai và nôn nao.",
+    "expected": "gallstone",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.0
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn đã nôn bao nhiêu lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "035",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "c114d25ebd2c4316942827a3ec1558df",
+    "question": "Ăn nhiều dầu xong tôi đau hạ sườn phải rồi nôn.",
+    "expected": "gallstone",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.0
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn đã nôn bao nhiêu lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "036",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "44e8327e28204477803228093a88f4ad",
+    "question": "Đi cầu thấy máu đỏ trên giấy, vùng hậu môn ngứa và có cục lồi.",
+    "expected": "hemorrhoids",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "037",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "30ff42cacdf1432eae909e85ffae6015",
+    "question": "Khi rặn thấy máu tươi kèm cục lồi ra ở hậu môn.",
+    "expected": "hemorrhoids",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "038",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "aaf781a3b8e7492fb38c72fe8ac08c49",
+    "question": "Hậu môn cộm và ngứa, mỗi lần đi cầu có chút máu đỏ.",
+    "expected": "hemorrhoids",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "039",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "405555273f394fed9931b00dd1d75a27",
+    "question": "Bị bón, có cục ở cửa hậu môn và chảy máu lúc rặn.",
+    "expected": "hemorrhoids",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "autism",
+        "disease_vi": "Rối loạn phổ tự kỷ",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 38.57
+      },
+      {
+        "disease_en": "anal fissure",
+        "disease_vi": "Nứt kẽ hậu môn",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 4.86
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.58
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "constipation"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "040",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "15de2c37bde94aebacf2178e49b18edf",
+    "question": "Uống sữa xong tôi sôi bụng, xì hơi và đi ngoài lỏng.",
+    "expected": "lactose intolerance",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.1
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "flatulence"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "041",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "e7fbb62d69db427f84d16e2754c711a5",
+    "question": "Uống một ly sữa thì bụng trướng rồi tiêu chảy.",
+    "expected": "lactose intolerance",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "gastritis",
+        "disease_vi": "Viêm dạ dày",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.01
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "diarrhea"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "042",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "ead8884708cc4e63a88cd916b875931e",
+    "question": "Tôi đầy hơi, quặn bụng và đi phân lỏng sau đồ có sữa.",
+    "expected": "lactose intolerance",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "043",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "65fed22bf0134ba98e5bd5ec1049cdeb",
+    "question": "Bụng chướng và trung tiện nhiều sau uống sữa, rồi đi ngoài.",
+    "expected": "lactose intolerance",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "044",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "b9c41ea6e84c477c81c9b6f4cb3964c5",
+    "question": "Phân cứng đi qua đau như cứa ở hậu môn rồi thấy máu đỏ.",
+    "expected": "anal fissure",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "045",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "49a76795506f4919b0eef2992f476290",
+    "question": "Đi cầu đau nhói cửa hậu môn, giấy dính chút máu.",
+    "expected": "anal fissure",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "046",
+    "branch": "C",
+    "group": "Tiêu hóa",
+    "session_id": "1f4dd2003eb14cddb352367be0864c46",
+    "question": "Táo bón rồi đi cầu đau rát như rách và chảy máu tươi.",
+    "expected": "anal fissure",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "autism",
+        "disease_vi": "Rối loạn phổ tự kỷ",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 38.57
+      },
+      {
+        "disease_en": "anal fissure",
+        "disease_vi": "Nứt kẽ hậu môn",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 4.86
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.58
+      }
+    ],
+    "top1": false,
+    "top3": true,
+    "features": [
+      "constipation"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "047",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "4f353cb0d2ac4b0e9e408da2ac8cb7d1",
+    "question": "Da gối và khuỷu tay có mảng dày với bề mặt vảy bạc.",
+    "expected": "psoriasis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "048",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "a3c419d71e514c53adc7bde271d28159",
+    "question": "Có mảng đỏ ranh rõ ở khuỷu tay, móng tay lấm tấm rỗ.",
+    "expected": "psoriasis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "049",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "c45b86e6d94b4891bc16904e84827c14",
+    "question": "Da đầu bong vảy dày, đầu gối cũng có mảng đỏ tương tự.",
+    "expected": "psoriasis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "050",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "69a7a0b55f634937b8c2db7bf95f15c6",
+    "question": "Hai khuỷu tay đỏ, có vảy trắng dày, da khô nứt.",
+    "expected": "psoriasis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "051",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "4fd7e38cd2744a1eaf3719bddc3c6941",
+    "question": "Kẽ ngón chân ngứa rát, da trắng bong và nứt ra.",
+    "expected": "athlete's foot",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "052",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "82afe05a97564d96ac49241307712a21",
+    "question": "Đi giày kín ngứa chân, giữa các ngón da tróc và rát.",
+    "expected": "athlete's foot",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "053",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "e00ed10a34884e7caae8c4b178684d6d",
+    "question": "Da giữa ngón chân nứt, ẩm và ngứa.",
+    "expected": "athlete's foot",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "054",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "ccc4675216d94d58bfe5365bbcd979b5",
+    "question": "Ngứa ở kẽ chân, bong da ở rìa bàn chân.",
+    "expected": "athlete's foot",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "055",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "9b08090e56c54617964d2c241889f3d0",
+    "question": "Sau đeo đồng hồ, vùng da dưới dây mẩn đỏ, ngứa và có mụn nước nhỏ.",
+    "expected": "contact dermatitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 8.22
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.42
+      },
+      {
+        "disease_en": "drug reaction",
+        "disease_vi": "Phản ứng / Dị ứng thuốc",
+        "description_vi": "Phản ứng bất lợi với thuốc (nổi ban, ngứa, khó chịu). Cần ngưng thuốc nghi ngờ và hỏi ý kiến bác sĩ ngay.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin",
+      "skin rash"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "056",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "39548d2225224dbba19f8e19a5016ea0",
+    "question": "Chỗ chạm chất tẩy đỏ rát, ngứa và rịn dịch.",
+    "expected": "contact dermatitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "057",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "1dd9d75b2734474f8082daa7b43def80",
+    "question": "Đeo khuyên mới thì da chỗ tiếp xúc ngứa đỏ và sưng.",
+    "expected": "contact dermatitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "058",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "fec8ecc6a31e4934a240f7b2a030e2b9",
+    "question": "Da quanh chỗ dán băng nổi mẩn theo mép băng và ngứa.",
+    "expected": "contact dermatitis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 8.22
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.42
+      },
+      {
+        "disease_en": "drug reaction",
+        "disease_vi": "Phản ứng / Dị ứng thuốc",
+        "description_vi": "Phản ứng bất lợi với thuốc (nổi ban, ngứa, khó chịu). Cần ngưng thuốc nghi ngờ và hỏi ý kiến bác sĩ ngay.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin",
+      "skin rash"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "059",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "9bd2eed92c334d9dab969f00abb59b90",
+    "question": "Mặt và lưng nổi mụn đầu đen, có vài nốt sưng đau.",
+    "expected": "acne",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "intertrigo (skin condition)",
+        "disease_vi": "Viêm da nếp gấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.05
+      },
+      {
+        "disease_en": "dyshidrosis",
+        "disease_vi": "Chàm tổ đỉa",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 2.71
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.43
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "acne or pimples",
+      "skin rash"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "060",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "fb33e6a2e24949a4b7622bf3e88b8dba",
+    "question": "Trán có đầu trắng, hai má có nốt viêm và mụn mủ.",
+    "expected": "acne",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.63
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.03
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.01
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "skin rash"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "061",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "f0fb4dce2e924a8d9d469b0a97c2e5e1",
+    "question": "Cằm hay mọc mụn bọc, quanh mũi có nhiều chấm đen.",
+    "expected": "acne",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "062",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "2ab52b77191440bab80bbb9b6e9838df",
+    "question": "Da nhờn, mọc cục mụn đau lẫn mụn đầu trắng.",
+    "expected": "acne",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "063",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "e07a5dfacb6e49e2822debb67ee2809c",
+    "question": "Tôi ngứa về đêm, nổi nốt ở kẽ tay và người cùng nhà cũng ngứa.",
+    "expected": "scabies",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "064",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "dc624d3592bc41828b680b94601c970c",
+    "question": "Cổ tay và kẽ ngón nổi nốt nhỏ, càng tối càng ngứa.",
+    "expected": "scabies",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "065",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "b6d597dd16d944eb961fc6d4a52f3b11",
+    "question": "Kẽ tay ngứa dữ, thấy đường mảnh dưới da, đêm khó ngủ.",
+    "expected": "scabies",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "irritable bowel syndrome",
+        "disease_vi": "Hội chứng ruột kích thích",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.89
+      },
+      {
+        "disease_en": "acute stress reaction",
+        "disease_vi": "Phản ứng stress cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.52
+      },
+      {
+        "disease_en": "anxiety",
+        "disease_vi": "Rối loạn lo âu",
+        "description_vi": "Rối loạn lo âu kéo dài gây hồi hộp, tim đập nhanh, khó ngủ, bồn chồn và căng thẳng. Nên thăm khám chuyên khoa Tâm thần / Tâm lý lâm sàng.",
+        "confidence": 1.29
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "insomnia",
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "066",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "35d629f53e09455d8f845958f9fd2c39",
+    "question": "Ngứa ở thắt lưng và kẽ tay, ban đêm nặng lên.",
+    "expected": "scabies",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng da đó có mụn nước, rỉ dịch hay bong tróc không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "067",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "916b881ee4194a9391ef5577048870ae",
+    "question": "Một dải da bên sườn bỏng rát rồi nổi cụm mụn nước.",
+    "expected": "shingles (herpes zoster)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.63
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.03
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.01
+      }
+    ],
+    "top1": true,
+    "top3": true,
+    "features": [
+      "skin rash"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "068",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "09913195bbcc49a1b4ff4163c399218e",
+    "question": "Đau rát một bên lưng, có chùm bóng nước cùng bên.",
+    "expected": "shingles (herpes zoster)",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "069",
+    "branch": "C",
+    "group": "Da liễu",
+    "session_id": "ad253721d6f3498e8882a36b7f0f1858",
+    "question": "Da ngực một phía nhói đau và nổi mụn nước thành hàng.",
+    "expected": "shingles (herpes zoster)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.63
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.03
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.01
+      }
+    ],
+    "top1": true,
+    "top3": true,
+    "features": [
+      "skin rash"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "070",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "2708009c45ca404e845b50181e17cf95",
+    "question": "Tôi mót tiểu, lúc tiểu rát và nặng trên xương mu.",
+    "expected": "urinary tract infection",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "071",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "96da90f8d61948ab869e26bfff2d8bf6",
+    "question": "Cứ phải đi đái, mỗi lần ít và buốt ở cuối bãi.",
+    "expected": "urinary tract infection",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "072",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "f953a4d0b97446db911ace5d8dcd1012",
+    "question": "Đi tiểu rát, nước tiểu nặng mùi và tức bụng dưới.",
+    "expected": "urinary tract infection",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "073",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "7a864ec7e90947dfb6af310bc1cccaac",
+    "question": "Mắc tiểu liên tục, tiểu ít một và nóng rát.",
+    "expected": "urinary tract infection",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "074",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "b20387d7f162418abe17296c78c346dd",
+    "question": "Đau quặn một bên hông lan bẹn, nước tiểu hơi hồng.",
+    "expected": "kidney stone",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "075",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "05ccad526262421783a023fbbaef19cb",
+    "question": "Đau từng đợt từ lưng xuống háng, kèm buồn nôn.",
+    "expected": "kidney stone",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pituitary adenoma",
+        "disease_vi": "U tuyến yên",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 12.35
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.92
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.85
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "nausea"
+    ],
+    "questions": [
+      "Bạn chỉ buồn nôn hay đã nôn thành lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "076",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "5d12fe32a3f044fb940c6f5d5ad138fe",
+    "question": "Đau hông dữ từng cơn và tiểu ra máu.",
+    "expected": "kidney stone",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.06
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "blood in urine"
+    ],
+    "questions": []
+  },
+  {
+    "id": "077",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "a704d765ad96481a81297110de8ae2b1",
+    "question": "Tôi quặn mạn sườn, đau lan bẹn, nôn nao.",
+    "expected": "kidney stone",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.0
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn đã nôn bao nhiêu lần?"
+    ]
+  },
+  {
+    "id": "078",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "9ad06f2dda674faca5334d7108522622",
+    "question": "Sốt rét run, đau vùng hông lưng và đi tiểu buốt.",
+    "expected": "pyelonephritis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "prostatitis",
+        "disease_vi": "Viêm tuyến tiền liệt",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 70.92
+      },
+      {
+        "disease_en": "breast infection (mastitis)",
+        "disease_vi": "Viêm vú",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 22.83
+      },
+      {
+        "disease_en": "pneumonia",
+        "disease_vi": "Viêm phổi",
+        "description_vi": "Tình trạng viêm nhiễm nhu mô phổi gây ho, sốt, khó thở hoặc đau ngực. Cần khám chuyên khoa Hô hấp sớm để chụp X-quang và điều trị.",
+        "confidence": 0.24
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "painful urination",
+      "fever",
+      "chills"
+    ],
+    "questions": [
+      "Bạn có thấy máu trong nước tiểu không?",
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "079",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "db7b678d9a0f464db9ce1d9270bce862",
+    "question": "Sốt cao, đau nhức một bên lưng và buồn nôn khi đang tiểu rát.",
+    "expected": "pyelonephritis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pituitary adenoma",
+        "disease_vi": "U tuyến yên",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 8.82
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.96
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.88
+      }
+    ],
+    "top1": false,
+    "top3": true,
+    "features": [
+      "nausea",
+      "fever"
+    ],
+    "questions": [
+      "Bạn chỉ buồn nôn hay đã nôn thành lần?",
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "080",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "0911418784a0436f80c5ef2525bd5a53",
+    "question": "Đau hông lưng, lạnh run và phải đi tiểu thường.",
+    "expected": "pyelonephritis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "breast infection (mastitis)",
+        "disease_vi": "Viêm vú",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 71.11
+      },
+      {
+        "disease_en": "prostatitis",
+        "disease_vi": "Viêm tuyến tiền liệt",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 14.88
+      },
+      {
+        "disease_en": "tension headache",
+        "disease_vi": "Đau đầu căng cơ",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 2.28
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "chills"
+    ],
+    "questions": [
+      "Bạn có thấy máu trong nước tiểu không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "081",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "9402739816874c8ea2790e65f22e4f8c",
+    "question": "Tôi tiểu buốt mấy hôm, nay sốt và đau thắt lưng một bên.",
+    "expected": "pyelonephritis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "headache after lumbar puncture",
+        "disease_vi": "Đau đầu sau chọc dò thắt lưng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 21.03
+      },
+      {
+        "disease_en": "kidney stone",
+        "disease_vi": "Sỏi thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.82
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.12
+      }
+    ],
+    "top1": false,
+    "top3": true,
+    "features": [
+      "painful urination",
+      "back pain",
+      "low back pain",
+      "fever"
+    ],
+    "questions": [
+      "Bạn có thấy máu trong nước tiểu không?",
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "082",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "77ec365d7c984065a146ec32d87cc8c9",
+    "question": "Khó bắt đầu tiểu, tia yếu và nhiều lần dậy tiểu đêm.",
+    "expected": "benign prostatic hyperplasia (bph)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.68
+      },
+      {
+        "disease_en": "diabetic ketoacidosis",
+        "disease_vi": "Nhiễm toan ceton do đái tháo đường",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.45
+      },
+      {
+        "disease_en": "kidney stone",
+        "disease_vi": "Sỏi thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.27
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "frequent urination"
+    ],
+    "questions": [
+      "Bạn có thấy máu trong nước tiểu không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "083",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "5267e29a890f4740afbf6d2d59b0c124",
+    "question": "Tôi tiểu một lúc mới ra, dòng ngắt và vẫn thấy tiểu chưa hết.",
+    "expected": "benign prostatic hyperplasia (bph)",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "084",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "c72e34bddf8e49728c7a81a33d49a30a",
+    "question": "Tiểu đêm nhiều, phải rặn và tia tiểu nhỏ.",
+    "expected": "benign prostatic hyperplasia (bph)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.68
+      },
+      {
+        "disease_en": "diabetic ketoacidosis",
+        "disease_vi": "Nhiễm toan ceton do đái tháo đường",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.45
+      },
+      {
+        "disease_en": "kidney stone",
+        "disease_vi": "Sỏi thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.27
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "frequent urination"
+    ],
+    "questions": [
+      "Bạn có thấy máu trong nước tiểu không?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "085",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "ec0543a8ef904c529d5ce734c280614a",
+    "question": "Đợi lâu mới tiểu được, dòng yếu và mót vào ban đêm.",
+    "expected": "benign prostatic hyperplasia (bph)",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "086",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "66f16ded80ac4e93bbe6025bc98a0016",
+    "question": "Khi ho hoặc hắt hơi tôi són ít nước tiểu.",
+    "expected": "stress incontinence",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "seasonal allergies (hay fever)",
+        "disease_vi": "Dị ứng theo mùa (Viêm mũi dị ứng)",
+        "description_vi": "Viêm mũi dị ứng theo mùa (phấn hoa, bụi) gây hắt hơi liên tục, sổ mũi, nghẹt mũi và ngứa mắt. Nên khám Tai Mũi Họng / Dị ứng.",
+        "confidence": 48.16
+      },
+      {
+        "disease_en": "conjunctivitis due to allergy",
+        "disease_vi": "Viêm kết mạc dị ứng",
+        "description_vi": "Viêm kết mạc mắt do dị ứng gây ngứa mắt nhiều, đỏ mắt và chảy nước mắt. Tránh dụi mắt và khám chuyên khoa Mắt.",
+        "confidence": 48.05
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.04
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "cough",
+      "sneezing"
+    ],
+    "questions": [
+      "Bạn ho khan hay ho có đờm?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "087",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "5bafbce8ff064fdcb4773dbe8bace38b",
+    "question": "Nhảy dây hoặc cười mạnh thì rỉ tiểu.",
+    "expected": "stress incontinence",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "088",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "f81e95436e934078be145f9d51ff3a3b",
+    "question": "Bê nặng là tiểu són, bình thường không thấy mót gấp.",
+    "expected": "stress incontinence",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "089",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "73b833ce8bf74f6f9b96dfaf5b274881",
+    "question": "Đột ngột đau tinh hoàn một bên, bìu sưng và buồn nôn.",
+    "expected": "testicular torsion",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pituitary adenoma",
+        "disease_vi": "U tuyến yên",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 12.35
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.92
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.85
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "nausea"
+    ],
+    "questions": [
+      "Bạn chỉ buồn nôn hay đã nôn thành lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "090",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "6a17bb157b9c4c96920dbf8767980746",
+    "question": "Một bên bìu đau dữ bất ngờ, kèm sưng và ói.",
+    "expected": "testicular torsion",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "acute bronchospasm",
+        "disease_vi": "Co thắt phế quản cấp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.0
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "vomiting"
+    ],
+    "questions": [
+      "Bạn đã nôn bao nhiêu lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "091",
+    "branch": "C",
+    "group": "Tiết niệu",
+    "session_id": "5b25afc12019404695dab2bff352df42",
+    "question": "Tinh hoàn một bên đau nhói đột ngột, bìu giờ sưng.",
+    "expected": "testicular torsion",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "092",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "ca906b0989404b52ba9cb9283afed6c9",
+    "question": "Khớp ngón cái chân đột ngột đỏ, sưng và đau như bỏng.",
+    "expected": "gout",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "093",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "4b8173db1ecb4eccb972c53c9e8a0db9",
+    "question": "Đang ngủ ngón chân cái sưng nóng, chạm chăn cũng nhói.",
+    "expected": "gout",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "094",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "2a8272f1e3904c49961aecbba0200fa9",
+    "question": "Gốc ngón cái chân đỏ rực, không dám chạm vì đau.",
+    "expected": "gout",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "095",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "f794c96dba9b442c80fb2b4a74111ba2",
+    "question": "Đau dữ ở ngón chân cái, khớp sưng và nóng.",
+    "expected": "gout",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "096",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "0d4d6e7fca11458ea71801d2b9459e6f",
+    "question": "Hai gối đau khi leo thang, cứng nhẹ sau ngồi và lạo xạo.",
+    "expected": "osteoarthritis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "097",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "53ae6b9a3ad8455fa0fc3e42eac01c43",
+    "question": "Đi nhiều đau gối, nghỉ dịu, có lúc hơi sưng.",
+    "expected": "osteoarthritis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "098",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "09716f7c68c046a6b261b27924ce4b40",
+    "question": "Đứng lên cứng gối, đi lại đỡ cứng nhưng đi nhiều thì đau.",
+    "expected": "osteoarthritis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "099",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "7edaf34d4cc145ddb564a55b91b07d15",
+    "question": "Khớp gối đau khi chịu lực, gập nghe lục cục.",
+    "expected": "osteoarthritis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "100",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "0eb9478433f94fb0993afe09d4ee919a",
+    "question": "Đặt chân xuống giường buổi sáng là gót đau nhói, đi một lát mới dịu.",
+    "expected": "plantar fasciitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "101",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "7c76529e5c3b4878bffa8d243a6bec76",
+    "question": "Mặt dưới gót đau ở bước đầu tiên sau ngồi lâu.",
+    "expected": "plantar fasciitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "102",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "f2bba5c829104dc49f628c51dcf03e19",
+    "question": "Gót đau lúc mới đứng, đi vài bước thì bớt.",
+    "expected": "plantar fasciitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "103",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "e9e89f1b4fc64a30a051e1e9c1db7b57",
+    "question": "Đau dưới gót lúc mới bước, đứng lâu lại ê.",
+    "expected": "plantar fasciitis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "104",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "a137e060c1aa4e18ade7edc4fb71c824",
+    "question": "Đau thắt lưng lan từ mông xuống bắp chân, kèm tê rần.",
+    "expected": "sciatica",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.64
+      },
+      {
+        "disease_en": "kidney stone",
+        "disease_vi": "Sỏi thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.08
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.96
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "back pain",
+      "low back pain"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "105",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "08666ecdf8fe422f8ce7defc23a48b98",
+    "question": "Đau như điện chạy dọc sau một chân từ mông xuống bàn chân.",
+    "expected": "sciatica",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "106",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "f52d87e06db3488ba8ccf9da754644b6",
+    "question": "Cúi người thì đau lưng dưới lan chân và bàn chân châm chích.",
+    "expected": "sciatica",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "ankylosing spondylitis",
+        "disease_vi": "Viêm cột sống dính khớp",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 9.48
+      },
+      {
+        "disease_en": "spondylosis",
+        "disease_vi": "Thoái hóa cột sống",
+        "description_vi": "Thoái hóa cột sống theo tuổi tác hoặc vận động sai tư thế gây đau lưng, cứng khớp cột sống. Nên khám Cơ xương khớp / Phục hồi chức năng.",
+        "confidence": 2.65
+      },
+      {
+        "disease_en": "spinal stenosis",
+        "disease_vi": "Hẹp ống sống",
+        "description_vi": "Hẹp ống sống gây chèn ép rễ thần kinh, đau lưng lan xuống mông chân, tê bì khi đi lại. Nên khám Ngoại thần kinh / Cơ xương khớp.",
+        "confidence": 2.14
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "back pain",
+      "low back pain",
+      "paresthesia"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "107",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "053cf5bc5b2243b3aed66911b2a8358d",
+    "question": "Đau từ lưng qua mông xuống chân phải, đôi lúc tê.",
+    "expected": "sciatica",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "108",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "531a1ac471d5436a915c75f8e25a05f6",
+    "question": "Đau cổ tay phía ngón cái khi bế bé, chỗ đó hơi sưng.",
+    "expected": "de quervain disease",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "injury to the trunk",
+        "disease_vi": "Chấn thương vùng thân mình",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 8.73
+      },
+      {
+        "disease_en": "gout",
+        "disease_vi": "Bệnh Gút",
+        "description_vi": "Rối loạn chuyển hóa acid uric gây lắng đọng tinh thể urat tại khớp, đặc trưng bởi cơn sưng nóng đỏ đau dữ dội (thường ở ngón chân cái). Nên khám Cơ xương khớp / Nội tiết.",
+        "confidence": 0.92
+      },
+      {
+        "disease_en": "trigger finger (finger disorder)",
+        "disease_vi": "Ngón tay cò súng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.92
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "wrist pain"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "109",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "3a88b38c0bba4a8188f5659bb4be2d5e",
+    "question": "Vặn nắp khó vì đau cạnh ngón cái sát cổ tay.",
+    "expected": "de quervain disease",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "110",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "d07c4bc2914547379ec688b10a937cfe",
+    "question": "Nhấc vật lên thì cạnh cổ tay phía ngón cái nhói.",
+    "expected": "de quervain disease",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "111",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "22ae0414bf224225af14a04b931fd9b8",
+    "question": "Nhấc tay ngang vai thì đau, tay yếu và đêm nằm bên đó đau thêm.",
+    "expected": "rotator cuff injury",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "112",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "91635563bf144da38f393d36c3f7d31d",
+    "question": "Đau vai khi với lên kệ, giơ cao thấy yếu.",
+    "expected": "rotator cuff injury",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "113",
+    "branch": "C",
+    "group": "Cơ xương khớp",
+    "session_id": "6480883d11a44ac6b1e2fddadcd70c16",
+    "question": "Khó đưa tay qua đầu vì vai đau và không giữ nổi tay lâu.",
+    "expected": "rotator cuff injury",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "114",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "f509871327a248ebbae9344172a63a2b",
+    "question": "Bé đau sâu trong tai, sốt và nghe kém từ hôm qua.",
+    "expected": "acute otitis media",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "115",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "ec38d3cc9e6041a894cb2fb77c7affe8",
+    "question": "Tai đau nhói, cảm giác bị bịt và sốt.",
+    "expected": "acute otitis media",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.03
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "acute bronchitis",
+        "disease_vi": "Viêm phế quản cấp",
+        "description_vi": "Viêm niêm mạc phế quản cấp tính gây ho khan hoặc ho có đờm, tức ngực nhẹ. Nghỉ ngơi, uống đủ nước và khám chuyên khoa Hô hấp nếu sốt cao.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "fever"
+    ],
+    "questions": [
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "116",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "4bb66b38f799459b8bb3c9da896bdc21",
+    "question": "Con tôi sốt, cứ kéo tai và kêu đau.",
+    "expected": "acute otitis media",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.03
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "acute bronchitis",
+        "disease_vi": "Viêm phế quản cấp",
+        "description_vi": "Viêm niêm mạc phế quản cấp tính gây ho khan hoặc ho có đờm, tức ngực nhẹ. Nghỉ ngơi, uống đủ nước và khám chuyên khoa Hô hấp nếu sốt cao.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "fever"
+    ],
+    "questions": [
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "117",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "211cf28a38c848949bdb1443f74f2c1a",
+    "question": "Đau tai sau đợt sổ mũi, giờ nghe âm nhỏ và tai căng.",
+    "expected": "acute otitis media",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.97
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "ear pain"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "118",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "a132f3f094d74e5aa1dcc8ab7042cc92",
+    "question": "Đi bơi xong tai ngứa, kéo vành thấy đau, có dịch.",
+    "expected": "otitis externa (swimmer's ear)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "119",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "52cba19bdf9040b983c103e16d40062d",
+    "question": "Ống tai đỏ, ngứa và đau tăng khi ấn trước lỗ tai.",
+    "expected": "otitis externa (swimmer's ear)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "120",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "d26b987fed70418e899c0384bcc94039",
+    "question": "Tai ngứa, chảy dịch, đụng vành thì nhói.",
+    "expected": "otitis externa (swimmer's ear)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "shingles (herpes zoster)",
+        "disease_vi": "Bệnh zona thần kinh",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 3.24
+      },
+      {
+        "disease_en": "eczema",
+        "disease_vi": "Viêm da cơ địa (Chàm)",
+        "description_vi": "Viêm da cơ địa gây mảng da khô, đỏ, ngứa nhiều và dễ tái phát. Cần dưỡng ẩm đúng cách và khám chuyên khoa Da liễu.",
+        "confidence": 1.13
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.12
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "itching of skin"
+    ],
+    "questions": [
+      "Vùng ngứa hoặc nổi mẩn nằm ở đâu trên cơ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "121",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "ceda2aa6e1e948b3be4153135ccb3eb0",
+    "question": "Tôi đau tai khi kéo vành, trong ống có dịch.",
+    "expected": "otitis externa (swimmer's ear)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.97
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "ear pain"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "122",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "196ac8498e7440879e0343a8b5952fef",
+    "question": "Một răng hàm có hốc đen, ăn ngọt thấy ê rồi nhói.",
+    "expected": "dental caries",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "123",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "2468867c4d3341f8a1683e3e5fdb7594",
+    "question": "Răng bị lỗ nhỏ, uống nước lạnh đau buốt.",
+    "expected": "dental caries",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "124",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "802628a2bfbe43db8697a664e5dd80fb",
+    "question": "Tôi thấy lỗ sẫm trên răng, đồ ngọt chạm vào thì nhức.",
+    "expected": "dental caries",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "125",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "71e22acc0fa0401496aad591cbdb8412",
+    "question": "Răng ê với lạnh, mắc thức ăn vào một hốc nhỏ.",
+    "expected": "dental caries",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "126",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "a4b1e93596fc4ee496d8958201d93bff",
+    "question": "Răng đau giật liên tục, nướu sưng và có nốt chảy mủ.",
+    "expected": "tooth abscess",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "127",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "c477496e75ff4d90a533bb1ceca13e91",
+    "question": "Má sưng một bên, chiếc răng bên đó đau và lợi rịn mủ.",
+    "expected": "tooth abscess",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "128",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "77bdd8682c8f44d8ab7e44fdb35196bc",
+    "question": "Tôi nhức răng dữ, hàm sưng và có vị mủ trong miệng.",
+    "expected": "tooth abscess",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "129",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "42c9f1d6a08e40b1bf5fb518c5faf6ee",
+    "question": "Lợi phồng sát răng đang nhức, chạm vào có mủ.",
+    "expected": "tooth abscess",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "130",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "1b957744cac5423db9ce2e0f4efe33f0",
+    "question": "Bụi quệt mắt rồi tôi xốn, chảy nước mắt và sợ sáng.",
+    "expected": "corneal abrasion",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "131",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "2c5b5abc7d2a461687ae17e54a42a110",
+    "question": "Bị móng tay chạm vào mắt, giờ mắt đỏ, đau và cộm.",
+    "expected": "corneal abrasion",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "132",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "3f63dff81a734b80a34c5e21ba54f0fc",
+    "question": "Thấy có cát trong mắt, mở mắt đau và chảy nước mắt.",
+    "expected": "corneal abrasion",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "133",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "c97625cc143a46928b68a41b136ceeb8",
+    "question": "Mắt đau từ lúc bị quệt, chớp thấy xước và giàn giụa nước.",
+    "expected": "corneal abrasion",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "134",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "a8abb5fbe408423abf37d08624db5c68",
+    "question": "Mắt đỏ, ghèn vàng đặc làm hai mi dính buổi sáng.",
+    "expected": "conjunctivitis due to bacteria",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "135",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "5bae60bbb60e4a439cc15cf066f41cfe",
+    "question": "Mi dính lúc ngủ dậy, mắt đỏ và rỉ ghèn đục.",
+    "expected": "conjunctivitis due to bacteria",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "136",
+    "branch": "C",
+    "group": "Mắt / Tai Mũi Họng / Răng Hàm Mặt",
+    "session_id": "6821f6a97a3e47748c0d481b190d5582",
+    "question": "Tôi bị đỏ mắt kèm dịch vàng, lau rồi lại có ghèn.",
+    "expected": "conjunctivitis due to bacteria",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "137",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "92410ff84bef477a9b4ce9e47ee8704c",
+    "question": "Đầu đau âm ỉ hai bên như bị vòng siết, cổ cũng căng.",
+    "expected": "tension headache",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "138",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "5fa0b75ffdcc474887942a08291cbbe9",
+    "question": "Sau làm việc lâu, đầu nặng như bị ép và vai gáy cứng.",
+    "expected": "tension headache",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "139",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "f6aed50ff6004550a6c58bf9e91ee9b7",
+    "question": "Hai thái dương bị ép chặt, đau âm ỉ và cổ căng cơ.",
+    "expected": "tension headache",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "140",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "53933fd076234ab794d9ee902a62cabe",
+    "question": "Cả đầu nhức như có dây quấn, vai gáy mỏi.",
+    "expected": "tension headache",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "141",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "d441bb2cd0df4fe1b422a796f6f8a73e",
+    "question": "Bất chợt tim đập dồn, hụt hơi, run tay và sợ dữ.",
+    "expected": "panic attack",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "142",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "3ca77bc59d0f461c941d7fede8c46521",
+    "question": "Hoảng đột ngột, ngực tức, thở gấp và vã mồ hôi.",
+    "expected": "panic attack",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "143",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "d930547eed8841b3b741be4dbc7444cc",
+    "question": "Đang yên thì sợ ập đến, tim đập nhanh và tay run.",
+    "expected": "panic attack",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "coronary atherosclerosis",
+        "disease_vi": "Xơ vữa động mạch vành",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 46.04
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.58
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.56
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "palpitations"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "144",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "9eae3f7c17b64e41a18200bb5cc33426",
+    "question": "Tôi đột ngột hoảng sợ, chóng mặt, khó thở.",
+    "expected": "panic attack",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 4.93
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.94
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "shortness of breath",
+      "dizziness"
+    ],
+    "questions": [
+      "Bạn chóng mặt kiểu quay cuồng hay xây xẩm khi đứng dậy?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "145",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "95bc28d1d9c840caa7db2dbea7770ff6",
+    "question": "Một bên mặt xệ, mắt không kín, miệng méo khi cười.",
+    "expected": "bell palsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "146",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "b7677a2c239a447ca7e11bf7d100a6fa",
+    "question": "Yếu nửa mặt, uống nước rỉ mép và mắt không nhắm hết.",
+    "expected": "bell palsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "147",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "c163be9440af4c7b85a42c488ff36b39",
+    "question": "Một bên trán không nhăn, mí không khép và miệng lệch.",
+    "expected": "bell palsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "148",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "19ba90e29eb748f7b31740fc1af31811",
+    "question": "Miệng bỗng méo bên trái, mắt cùng bên khó nhắm.",
+    "expected": "bell palsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "149",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "6e8af4389a85472bbf13c2a187d69e52",
+    "question": "Co giật toàn thân, ngất đi rồi lúc tỉnh bị lú.",
+    "expected": "epilepsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "150",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "ec4b572d777e4f788337f055bf5ec6eb",
+    "question": "Người nhà thấy tôi cứng người rồi giật tay chân, tôi không nhớ cơn.",
+    "expected": "epilepsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "151",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "603250d04c55408494765b054505f771",
+    "question": "Có lúc tôi mất ý thức, sau đó lơ mơ và cắn vào lưỡi.",
+    "expected": "epilepsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "152",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "9a96fa240a4d437f9bc0385ea63b0fb6",
+    "question": "Đang nói thì ngã, tay chân giật từng nhịp rồi mê mệt.",
+    "expected": "epilepsy",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "153",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "06c813ba397e482a94ca2591f0006b3b",
+    "question": "Hai tay run khi cầm cốc hoặc viết, để yên thì đỡ.",
+    "expected": "essential tremor",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "154",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "2b5b962a32cf4878a7189d6fb096051f",
+    "question": "Lúc đưa thìa lên miệng tay run, lúc nghỉ ít run.",
+    "expected": "essential tremor",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "155",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "fd9f9f471f4d4f278c7e3badd6eddb01",
+    "question": "Tôi run tay khi gắp thức ăn, đưa tay ra giữ cũng run.",
+    "expected": "essential tremor",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "156",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "1c99dfe240864bfcbdf95b8209338a32",
+    "question": "Trở mình là mọi thứ quay vài giây, hơi buồn nôn.",
+    "expected": "benign paroxysmal positional vertical (bppv)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pituitary adenoma",
+        "disease_vi": "U tuyến yên",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 12.35
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.92
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.85
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "nausea"
+    ],
+    "questions": [
+      "Bạn chỉ buồn nôn hay đã nôn thành lần?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "157",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "41b96976cbbb4fa88445616e9213fa60",
+    "question": "Ngửa đầu nhìn lên thì chóng mặt xoay tròn chốc lát.",
+    "expected": "benign paroxysmal positional vertical (bppv)",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "dizziness"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "158",
+    "branch": "C",
+    "group": "Thần kinh / Tâm thần",
+    "session_id": "ffbc39e7bdfb48b18529b51e907e5e1d",
+    "question": "Tôi thấy phòng quay khi cúi đầu hoặc lăn sang bên, cơn rất ngắn.",
+    "expected": "benign paroxysmal positional vertical (bppv)",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "159",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "06134453b0304c6ba0b7850d9482b107",
+    "question": "Hụt hơi khi nằm phẳng, hai cổ chân phù và đi bộ nhanh mệt.",
+    "expected": "heart failure",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "160",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "61eda9611b594d2aa3956b17493f7904",
+    "question": "Đêm kê nhiều gối mới dễ thở, chân sưng hai bên.",
+    "expected": "heart failure",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "161",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "5e943fd350d6402ba8b84d173f0d1ead",
+    "question": "Khó thở khi gắng sức, tăng cân nhanh và phù chân.",
+    "expected": "heart failure",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "heart failure",
+        "disease_vi": "Suy tim",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 90.43
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.1
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.1
+      }
+    ],
+    "top1": true,
+    "top3": true,
+    "features": [
+      "shortness of breath",
+      "weight gain",
+      "leg swelling"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "162",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "a6c0aed3c4204783952bb772585481f0",
+    "question": "Nằm xuống khó thở, ngồi lên đỡ, cuối ngày cổ chân sưng.",
+    "expected": "heart failure",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 6.12
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.97
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.93
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "shortness of breath"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "163",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "e3e50a42c210451bb97a72dee33c5fa2",
+    "question": "Đi nhanh thì ngực bị ép, đau lan tay trái, nghỉ vài phút dịu.",
+    "expected": "angina",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "164",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "48c0aeac2b7e4be48faa8b3c67eb1833",
+    "question": "Nặng ngực khi leo dốc và phải dừng lại mới đỡ.",
+    "expected": "angina",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "165",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "cf66f26632f745b2a7a7d290d8d4953a",
+    "question": "Khuân đồ thấy bó ngực, đau lan hàm, nghỉ thì hết.",
+    "expected": "angina",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "166",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "0a37a560390f4b6b97bf495fcdea4bd3",
+    "question": "Gắng sức đau tức giữa ngực, ngồi yên mới dịu.",
+    "expected": "angina",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "167",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "58754b2676464b1caf557274cc05d919",
+    "question": "Nhịp tim khi nhanh khi hụt, kèm chóng mặt và mệt.",
+    "expected": "atrial fibrillation",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "dizziness"
+    ],
+    "questions": [
+      "Bạn chóng mặt kiểu quay cuồng hay xây xẩm khi đứng dậy?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "168",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "e624d85f139a4430beff53f9962d63eb",
+    "question": "Mạch đập lộn xộn, hồi hộp và hơi hụt hơi.",
+    "expected": "atrial fibrillation",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "169",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "d67c4d60dc29487b9b4efff6774b2044",
+    "question": "Tim lúc mau lúc ngắt, tôi choáng và khó thở.",
+    "expected": "atrial fibrillation",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 6.12
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.97
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.93
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "shortness of breath"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "170",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "e50bc0221a564b33a5f93abb4d95af59",
+    "question": "Tim đập không đều, người mệt và chóng mặt.",
+    "expected": "atrial fibrillation",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "dizziness"
+    ],
+    "questions": [
+      "Bạn chóng mặt kiểu quay cuồng hay xây xẩm khi đứng dậy?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "171",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "133c0de8d881446a86ca8c1a46e0d47a",
+    "question": "Sợ lạnh, da khô, táo bón và tăng cân dù ăn như cũ.",
+    "expected": "hypothyroidism",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "autism",
+        "disease_vi": "Rối loạn phổ tự kỷ",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 38.22
+      },
+      {
+        "disease_en": "anal fissure",
+        "disease_vi": "Nứt kẽ hậu môn",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 4.85
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.58
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "weight gain",
+      "constipation"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "172",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "5449580dfc094af8a090b98ce41ee822",
+    "question": "Gần đây hay lạnh, mệt, tăng cân và khó đi cầu.",
+    "expected": "hypothyroidism",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "weight gain"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "173",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "98bfd7cfc9dd40649bed7031ba772856",
+    "question": "Da khô, người chậm chạp, lạnh và lên cân.",
+    "expected": "hypothyroidism",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "174",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "9cfdb50658b040bca1a1805236b04621",
+    "question": "Mệt dai dẳng, táo bón, thấy lạnh và tóc thưa.",
+    "expected": "hypothyroidism",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "autism",
+        "disease_vi": "Rối loạn phổ tự kỷ",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 38.57
+      },
+      {
+        "disease_en": "anal fissure",
+        "disease_vi": "Nứt kẽ hậu môn",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 4.86
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.58
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "constipation"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "175",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "e67de393c847400ab3c470ff01a526b5",
+    "question": "Đau nhói sau xương ức, hít sâu đau tăng và ngồi cúi ra trước thì dịu.",
+    "expected": "pericarditis",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "176",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "48f53ac04def4eb7a1b381e15cd56c0e",
+    "question": "Ngực đau tăng khi nằm ngửa, ngồi dậy đỡ và hơi sốt.",
+    "expected": "pericarditis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.03
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "acute bronchitis",
+        "disease_vi": "Viêm phế quản cấp",
+        "description_vi": "Viêm niêm mạc phế quản cấp tính gây ho khan hoặc ho có đờm, tức ngực nhẹ. Nghỉ ngơi, uống đủ nước và khám chuyên khoa Hô hấp nếu sốt cao.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "fever"
+    ],
+    "questions": [
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "177",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "9f7001f1e7874f25863182652d1f9330",
+    "question": "Đau ngực kiểu nhói, thở sâu đau hơn, người hơi sốt.",
+    "expected": "pericarditis",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.03
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "acute bronchitis",
+        "disease_vi": "Viêm phế quản cấp",
+        "description_vi": "Viêm niêm mạc phế quản cấp tính gây ho khan hoặc ho có đờm, tức ngực nhẹ. Nghỉ ngơi, uống đủ nước và khám chuyên khoa Hô hấp nếu sốt cao.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "fever"
+    ],
+    "questions": [
+      "Bạn đã đo nhiệt độ chưa, cao nhất bao nhiêu độ?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "178",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "5c3eab894ba14f56b99d38012aae4909",
+    "question": "Đứng dậy khỏi ghế thì xây xẩm, mắt tối lại và ngồi xuống thì hết.",
+    "expected": "orthostatic hypotension",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.99
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "dizziness"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "179",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "8326c20e8a9944c4bcc0c7a30287f433",
+    "question": "Vừa đứng dậy tôi hoa mắt và suýt ngất, nằm xuống thì đỡ.",
+    "expected": "orthostatic hypotension",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": false,
+    "top3": false,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "180",
+    "branch": "C",
+    "group": "Tim mạch / Nội tiết",
+    "session_id": "dfcfb639fe7d445693969030089988d1",
+    "question": "Tôi choáng khi chuyển từ nằm sang đứng, kèm nhìn mờ một lúc.",
+    "expected": "orthostatic hypotension",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      },
+      {
+        "disease_en": "skin polyp",
+        "disease_vi": "U mềm treo ở da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.97
+      }
+    ],
+    "top1": false,
+    "top3": false,
+    "features": [
+      "diminished vision"
+    ],
+    "questions": [
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  },
+  {
+    "id": "181",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "46652fd4ea8d4e2ebe838e083422d971",
+    "question": "Xin chào bác sĩ.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "182",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "b19f6fedf3d940eb8e7e2af7937e89eb",
+    "question": "Chào anh chị, tôi mới mở ứng dụng.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "183",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "c66a6a71b74649b8874efa5627ec01c6",
+    "question": "Chúc bác sĩ buổi sáng vui vẻ.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "184",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "bc9abd53cfb64ff2a3aabe3eb4dccb22",
+    "question": "Cảm ơn, tôi chỉ muốn dùng thử.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "185",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "8d2bdab1b5c84924974ab6af7f9f93a6",
+    "question": "Ứng dụng hoạt động thế nào?",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "186",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "5725884fc041452a98dbe2b2b33c838e",
+    "question": "Tôi có thể đổi mô hình ở đâu?",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "187",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "d9121b2e45af4850920b56c29455d52f",
+    "question": "Tôi vào xem kết quả đồ án thôi.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "188",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "1f1dc9d14537443eab893d8c8ea1d71c",
+    "question": "Hôm nay tôi khỏe như bình thường.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "189",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "61f3c15a42f3499f96f1001e8b136314",
+    "question": "Tôi không có triệu chứng nào cả.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "190",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "c14debd4391640908133714ac5bb6c80",
+    "question": "Tôi chưa có vấn đề sức khỏe gì.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "191",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "bd7a55d2c6fb41d68f396f08f4ffef22",
+    "question": "Tôi đến đây để đọc hướng dẫn.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "192",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "fa5ebeff621948f5806c06be3bc99036",
+    "question": "Tôi muốn biết giờ làm việc.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "193",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "bbcd5e3452794a29a1ec35c804126d4d",
+    "question": "Tôi muốn nói lời cảm ơn.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "194",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "dcbc8944e60a45ccbb6f974c0d9d8840",
+    "question": "Tôi đang tìm thông tin tổng quát về phần mềm.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "195",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "cd13cc38ac924ba1a1fc26c5dc453c61",
+    "question": "Tôi vẫn sinh hoạt bình thường, không thấy khó chịu.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "196",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "6d28d16df5f54a8dbc709963e38fa8f0",
+    "question": "Tuần trước tôi bị ho nhưng giờ đã hết hẳn rồi.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "past_resolved_only",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "197",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "25603bfab99041d78c5ad0f15ec2b007",
+    "question": "Hôm trước có sốt nhưng nay đã hết hẳn, người khỏe rồi.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "198",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "a80ad6259dfb4265af07fd43ef22312d",
+    "question": "Trước đây tôi đau lưng nhưng giờ khỏi rồi, đi lại bình thường.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "no_symptom_detected",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "199",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "5ab5f399e3ea4011b82af6275521006a",
+    "question": "Tuần trước đau bụng nhưng nay đã hết hẳn rồi.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "rejected",
+    "reason": "past_resolved_only",
+    "predictions": [],
+    "top1": true,
+    "top3": null,
+    "features": [],
+    "questions": []
+  },
+  {
+    "id": "200",
+    "branch": "C",
+    "group": "Từ chối",
+    "session_id": "f519421e59c946c28118a69651cc4cb9",
+    "question": "Tôi từng đau đầu nhưng giờ khỏi rồi, hôm nay thấy khỏe.",
+    "expected": "",
+    "model": "random_forest",
+    "status": "ok",
+    "reason": "ok",
+    "predictions": [
+      {
+        "disease_en": "emphysema",
+        "disease_vi": "Khí phế thũng",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.18
+      },
+      {
+        "disease_en": "pyelonephritis",
+        "disease_vi": "Viêm bể thận",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 1.02
+      },
+      {
+        "disease_en": "skin pigmentation disorder",
+        "disease_vi": "Rối loạn sắc tố da",
+        "description_vi": "Đây là bệnh lý cần được bác sĩ thăm khám lâm sàng và làm xét nghiệm chuyên sâu để xác định chính xác.",
+        "confidence": 0.98
+      }
+    ],
+    "top1": false,
+    "top3": null,
+    "features": [
+      "headache"
+    ],
+    "questions": [
+      "Bạn đau đầu ở một bên, hai bên hay vị trí nào cụ thể?",
+      "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?"
+    ]
+  }
+]

@@ -2,9 +2,9 @@
 Bộ xử lý Chatbot 100% Offline:
 - Parser mệnh đề đầy đủ (khẳng định, phủ định, tiền sử đã hết, chưa chắc chắn, đổi chủ thể người bệnh)
 - Cầu nối Việt -> Anh kết hợp Từ điển chuẩn + Dịch máy Offline (VietAI/envit5-translation)
-- Semantic Symptom Matching (all-MiniLM-L6-v2) cho bộ Tabular 377 cột
+- Khớp đồng nghĩa và lỗi chính tả cục bộ cho bộ Tabular
 - Ngưỡng từ chối OOD & cảnh báo độ tin cậy thấp hiệu chỉnh từ tập Validation
-- Hiển thị 100% tiếng Việt phủ đủ 71/71 bệnh của cả 3 bộ dữ liệu
+- Tên hiển thị tiếng Việt cho cả 3 bộ dữ liệu
 """
 
 from __future__ import annotations
@@ -14,6 +14,8 @@ import json
 import re
 import time
 import unicodedata
+from difflib import SequenceMatcher
+from functools import lru_cache
 from typing import Any, Dict, List, Tuple
 
 import numpy as np
@@ -23,7 +25,6 @@ from ung_dung.cau_hinh import MODEL_DIR
 from ung_dung.ood_van_ban import scope_score
 from ung_dung.nlp_offline import (
     has_vietnamese_diacritics,
-    semantic_match_tabular_features,
     translate_vi_to_en_offline,
     uses_vietnamese_negation_context,
 )
@@ -34,6 +35,8 @@ from ung_dung.tu_dien_benh_hoc import (  # noqa: F401
     FOLK_CONCEPTS,
     QUICK_SYMPTOMS_VI,
     RED_FLAG_PATTERNS,
+    TABULAR_LOCALIZED_SYMPTOMS,
+    TABULAR_SYMPTOM_ALIASES,
     TREATMENT_PATTERNS,
     VI_NORMALIZATION_MAP,
     VI_TO_EN_SYMPTOMS,
@@ -246,6 +249,7 @@ def parse_symptom_clauses(text: str) -> Dict[str, Any]:
     )
     resolved_cue = re.compile(
         r"(?<!\w)(?:da het|het ca|het roi|khoi roi|resolved|tuan truoc|thang truoc|may hom truoc|hom qua|toi qua|truoc day|truoc co|truoc kia"
+        r"|tung(?=\s+(?:bi|gap|co|mac|dau|sot|ho|non|oi|ngua|kho tho)\b)"
         r"|het(?!\s+(?:suc|co|muc|cho\s+noi)))(?!\w)"
     )
     question_clause_cue = re.compile(
@@ -484,49 +488,97 @@ def has_english_symptom_anchor(text: str) -> bool:
     return any(re.search(rf"\b{re.escape(anchor)}\b", norm) for anchor in EN_SYMPTOM_ANCHORS)
 
 
+_GENERIC_FEATURE_WORDS = set("the and with for from feels feel skin pain ache or of in to on up".split())
+_LOCAL_GAP = r"(?:\s+(?!(?:và|hoặc|kèm|nhưng|không)\b)\w+){0,2}\s+"
+
+
+def _compile_localized_pattern(location: str, symptom: str) -> re.Pattern:
+    pattern = rf"(?<!\w)(?:(?:{location}){_LOCAL_GAP}(?:{symptom})|(?:{symptom}){_LOCAL_GAP}(?:{location}))(?!\w)"
+    return re.compile(pattern)
+
+
+_LOCALIZED_PATTERNS = {
+    col: (_compile_localized_pattern(location, sign),
+          _compile_localized_pattern(_strip_vi_accents(location), _strip_vi_accents(sign)))
+    for col, (location, sign) in TABULAR_LOCALIZED_SYMPTOMS.items()
+}
+
+
+def _normalize_feature_phrase(text: str) -> str:
+    return " ".join(re.findall(r"\w+", text.lower().replace("_", " ")))
+
+
+@lru_cache(maxsize=8)
+def _tabular_alias_index(feature_cols: Tuple[str, ...]) -> tuple:
+    aliases = {}
+    fuzzy = {}
+    for col in feature_cols:
+        spellings = TABULAR_SYMPTOM_ALIASES.get(col, ())
+        for phrase in (col, *spellings):
+            key = _normalize_feature_phrase(phrase)
+            aliases.setdefault(key, set()).add(col)
+            if has_vietnamese_diacritics(phrase):
+                aliases.setdefault(_strip_vi_accents(key), set()).add(col)
+            elif phrase == col and "." not in phrase:
+                words = key.split()
+                if 2 <= len(words) <= 5:
+                    for token in set(words) - _GENERIC_FEATURE_WORDS:
+                        fuzzy.setdefault((len(words), token), []).append((key, col))
+    pattern = re.compile(r"(?<!\w)(?:" + "|".join(
+        re.escape(phrase) for phrase in sorted(aliases, key=lambda s: (-len(s), s))
+    ) + r")(?!\w)") if aliases else re.compile(r"(?!)")
+    return aliases, pattern, fuzzy
+
+
+def _exact_tabular_features(text: str, aliases: dict, pattern: re.Pattern) -> set[str]:
+    return {col for match in pattern.finditer(_normalize_feature_phrase(text)) for col in aliases[match[0]]}
+
+
+def _fuzzy_tabular_features(text: str, aliases: dict, index: dict) -> set[str]:
+    """Chỉ sửa lỗi gần tên cột khi còn từ đặc trưng chung và ứng viên dẫn rõ."""
+    found = set()
+    for clause in re.split(r"[,;.!?]|\b(?:and|but|with)\b", text.lower()):
+        words = _normalize_feature_phrase(clause).split()
+        for size in range(2, min(5, len(words)) + 1):
+            for pos in range(len(words) - size + 1):
+                span = words[pos:pos + size]
+                phrase = " ".join(span)
+                if phrase in aliases:
+                    continue
+                entries = {item for token in set(span) for item in index.get((size, token), ())}
+                ranked = sorted(
+                    ((SequenceMatcher(None, phrase, target).ratio(), col) for target, col in entries),
+                    reverse=True,
+                )
+                if ranked and ranked[0][0] >= .88 and (len(ranked) == 1 or ranked[0][0] - ranked[1][0] >= .06):
+                    found.add(ranked[0][1])
+    return found
+
+
 def text_to_tabular_vector(text: str, feature_cols: List[str], nmt_en_text: str | None = None) -> Tuple[np.ndarray, List[str]]:
-    """
-    Chuyển văn bản triệu chứng sang vector nhị phân 0/1 khớp với các cột của bộ Tabular:
-    - Kết hợp khớp ranh giới từ chuẩn từ từ điển/câu tiếng Anh + Semantic Matching (all-MiniLM-L6-v2, ngưỡng 0.72).
-    """
+    """Ánh xạ các triệu chứng khẳng định vào đúng schema của bundle."""
     positive_only = strip_negated_clauses(text)
-    mapped_text, _ = map_vietnamese_to_english(text)
+    aliases, pattern, fuzzy = _tabular_alias_index(tuple(feature_cols))
+    _, dictionary_matches = map_vietnamese_to_english(text)
     if nmt_en_text is None and positive_only and has_vietnamese_diacritics(positive_only):
         nmt_en_text = translate_vi_to_en_offline(positive_only)
         if nmt_en_text:
             nmt_en_text = _sanitize_nmt_no_disease_leak(nmt_en_text, positive_only)
 
-    combined_source = f"{mapped_text} {nmt_en_text or ''}".strip()
-    norm_text = re.sub(r"[^a-z0-9\s]", " ", combined_source.lower())
-    for inflected, base in (("coughing", "cough"), ("headaches", "headache"), ("fevers", "fever"), ("rashes", "rash")):
-        norm_text = re.sub(rf"\b{inflected}\b", f"{inflected} {base}", norm_text)
-
-    vec = np.zeros((1, len(feature_cols)), dtype=np.float32)
-    matched_cols: List[str] = []
-    matched_set = set()
-
-    for i, col in enumerate(feature_cols):
-        col_clean = col.replace("_", " ").strip().lower()
-        tokens = [t for t in col_clean.split() if len(t) > 2]
-        if re.search(rf"\b{re.escape(col_clean)}\b", norm_text) or (
-            tokens and all(re.search(rf"\b{re.escape(t)}\b", norm_text) for t in tokens)
-        ):
-            vec[0, i] = 1.0
-            matched_cols.append(col)
-            matched_set.add(col)
-
-    # Bổ sung Semantic Symptom Matching từ câu dịch tiếng Anh (hoặc câu gốc tiếng Anh)
-    sem_source = nmt_en_text or (positive_only if has_english_symptom_anchor(positive_only) else "")
-    if sem_source:
-        sem_hits = semantic_match_tabular_features(sem_source, feature_cols, threshold=0.72)
-        col_index_map = {c: idx for idx, c in enumerate(feature_cols)}
-        for col in sem_hits:
-            if col not in matched_set and col in col_index_map:
-                vec[0, col_index_map[col]] = 1.0
-                matched_cols.append(col)
-                matched_set.add(col)
-
-    return vec, matched_cols
+    matched = _exact_tabular_features(positive_only, aliases, pattern)
+    plain_vi = not has_vietnamese_diacritics(positive_only)
+    matched.update(col for col in feature_cols if col in _LOCALIZED_PATTERNS
+                   and _LOCALIZED_PATTERNS[col][plain_vi].search(positive_only.lower()))
+    for item in dictionary_matches:
+        matched.update(_exact_tabular_features(item.split("→", 1)[1], aliases, pattern))
+    english = strip_negated_clauses(nmt_en_text) if nmt_en_text else positive_only
+    if nmt_en_text:
+        matched.update(_exact_tabular_features(english, aliases, pattern))
+    if english and not has_vietnamese_diacritics(english):
+        matched.update(_fuzzy_tabular_features(english, aliases, fuzzy))
+    return np.array([[col in matched for col in feature_cols]], dtype=np.float32), [
+        col for col in feature_cols if col in matched
+    ]
 
 
 def extract_canonical_symptom_ids(text: str) -> List[str]:
@@ -650,6 +702,48 @@ def _evaluate_confidence_gating(probs: np.ndarray, ds_type: str) -> Dict[str, An
         "confidence_level": conf_level,
         "top1_prob": round(p1, 4),
         "top1_margin": round(margin, 4),
+    }
+
+
+@lru_cache(maxsize=4)
+def _read_clarification_profiles(dataset: str, run_id: str, split_run_id: str, schema_hash: str) -> dict:
+    path = MODEL_DIR / dataset / "clarification_profiles.json"
+    if not path.exists():
+        return {}
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    expected = (run_id, split_run_id, schema_hash)
+    actual = tuple(payload.get(key) for key in ("run_id", "split_run_id", "feature_schema_hash"))
+    return payload["profiles"] if actual == expected else {}
+
+
+def _tabular_clarification_spec(bundle: dict, query: str, features: list, candidates: list) -> dict:
+    columns = tuple(bundle["feature_cols"])
+    profiles = _read_clarification_profiles(
+        bundle.get("dataset", "disease_symptom_extensive"), bundle.get("run_id"), bundle.get("split_run_id"),
+        _compute_feature_schema_hash(list(columns)),
+    )
+    group = [profiles.get(label, {}) for label in candidates]
+    aliases, pattern, _ = _tabular_alias_index(columns)
+    known = set(features) | _exact_tabular_features(query, aliases, pattern)
+    choices = []
+    for col in set().union(*group) - known:
+        if col not in TABULAR_SYMPTOM_ALIASES:
+            continue
+        rates = [profile.get(col, 0.0) for profile in group]
+        difference = max(rates) - min(rates)
+        if difference >= .2:
+            choices.append((difference, max(rates), col))
+    if not choices:
+        return {
+            "text": "Triệu chứng bắt đầu khi nào, ở vị trí nào và có biểu hiện nào khác đi kèm?",
+            "kind": "open_detail", "slot_id": "tabular_more_detail",
+        }
+    col = max(choices)[2]
+    label = TABULAR_SYMPTOM_ALIASES[col][0]
+    return {
+        "text": f"Bạn có {label} không?",
+        "kind": "yes_no", "slot_id": f"tabular:{col}",
+        "yes_clause": f"có {label}", "no_clause": f"không {label}",
     }
 
 
@@ -789,7 +883,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
 
         if len(all_matched) == 0:
             return _rejected_result(
-                "no_symptom_detected",
+                "past_resolved_only" if past_resolved else "no_symptom_detected",
                 t0,
                 vi_matches,
                 flags=flags,
@@ -812,10 +906,11 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
 
     low_conf_warn = False
     conf_level = "high"
+    clarification = None
     if hasattr(model, "predict_proba"):
         probs = model.predict_proba(X)[0]
         gating = _evaluate_confidence_gating(probs, ds_type)
-        if gating["hard_reject"]:
+        if gating["hard_reject"] and ds_type == "text":
             return _rejected_result(
                 "out_of_scope_low_confidence",
                 t0,
@@ -833,7 +928,8 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             )
         low_conf_warn = gating["low_confidence_warning"]
         conf_level = gating["confidence_level"]
-        top_idx = np.argsort(probs)[::-1][:top_k]
+        ranked = np.argsort(-probs, kind="stable") if ds_type == "tabular" else np.argsort(probs)[::-1]
+        top_idx = ranked[:top_k]
         predictions = [
             {
                 "disease": str(le.inverse_transform([idx])[0]),
@@ -841,6 +937,9 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             }
             for idx in top_idx
         ]
+        if ds_type == "tabular" and (len(matched_features) < 2 or probs[ranked[0]] < .05):
+            candidates = list(le.inverse_transform(ranked[:5]))
+            clarification = _tabular_clarification_spec(bundle, user_input, matched_features, candidates)
     else:
         pred_idx = int(model.predict(X)[0])
         predictions = [
@@ -850,7 +949,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
 
     return {
         "status": "ok",
-        "reason": "ok",
+        "reason": "tabular_needs_clarification" if clarification else "ok",
         "query_text": user_input,
         "nmt_english_text": nmt_en,
         "predictions": predictions,
@@ -867,6 +966,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
         "is_general_info_query": flags["is_general_info_query"],
         "low_confidence_warning": low_conf_warn,
         "confidence_level": conf_level,
+        "clarification_spec": clarification,
         "degraded_to_single_model": False,
         "active_models": [bundle.get("model_key", "unknown")],
         "inference_ms": round((time.perf_counter() - t0) * 1000.0, 2),
@@ -1216,6 +1316,8 @@ def build_clarifying_question_specs(result: Dict[str, Any], state: Dict[str, Any
         r"|hom qua|toi qua|sang nay|tu sang|tu toi|tu trua",
         current_raw,
     ))
+    if result.get("clarification_spec"):
+        return specs[:1] or [result["clarification_spec"]]
     if current and not duration_known:
         specs.append({"text": "Các triệu chứng bạn vừa mô tả bắt đầu từ khi nào?", "kind": "duration", "slot_id": "duration"})
     return specs[:3]
@@ -1342,6 +1444,13 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
             "hoặc chuyển sang bộ **`symptom2disease`** để phân tích mô tả tự nhiên tốt hơn.",
         ]
         return "\n".join(lines)
+
+    if reason == "tabular_needs_clarification":
+        return "\n".join(prefix_lines + [
+            "### Cần thêm thông tin triệu chứng",
+            "Mô tả hiện tại chưa đủ để xếp một bệnh lên đầu. Bạn bổ sung giúp thông tin sau.",
+            *[f"- {question}" for question in build_clarifying_questions(result)],
+        ])
 
     preds = result["predictions"]
     top1 = preds[0]
