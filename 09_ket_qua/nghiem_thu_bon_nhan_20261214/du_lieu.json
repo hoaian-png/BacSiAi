@@ -1,0 +1,123 @@
+{
+  "before": {
+    "peptic ulcer disease": 66,
+    "Hypertension": 66,
+    "Typhoid": 57,
+    "Arthritis": 56,
+    "Acne": 56,
+    "Pneumonia": 56,
+    "urinary tract infection": 56,
+    "diabetes": 56,
+    "Fungal infection": 55,
+    "Dengue": 55,
+    "allergy": 55,
+    "Bronchial Asthma": 55,
+    "gastroesophageal reflux disease": 52,
+    "Migraine": 45,
+    "Common Cold": 45,
+    "Chicken pox": 44,
+    "Cervical spondylosis": 43,
+    "Varicose Veins": 42,
+    "Impetigo": 41,
+    "Psoriasis": 40,
+    "Malaria": 40,
+    "drug reaction": 39,
+    "Jaundice": 34,
+    "Dimorphic Hemorrhoids": 29
+  },
+  "added": {
+    "Common Cold": 2,
+    "Fungal infection": 8,
+    "drug reaction": 3,
+    "Typhoid": 3
+  },
+  "after": {
+    "peptic ulcer disease": 66,
+    "Hypertension": 66,
+    "Fungal infection": 63,
+    "Typhoid": 60,
+    "Arthritis": 56,
+    "Acne": 56,
+    "Pneumonia": 56,
+    "urinary tract infection": 56,
+    "diabetes": 56,
+    "Dengue": 55,
+    "allergy": 55,
+    "Bronchial Asthma": 55,
+    "gastroesophageal reflux disease": 52,
+    "Common Cold": 47,
+    "Migraine": 45,
+    "Chicken pox": 44,
+    "Cervical spondylosis": 43,
+    "drug reaction": 42,
+    "Varicose Veins": 42,
+    "Impetigo": 41,
+    "Psoriasis": 40,
+    "Malaria": 40,
+    "Jaundice": 34,
+    "Dimorphic Hemorrhoids": 29
+  },
+  "sources": {
+    "lavita/ChatDoctor-HealthCareMagic-100k": {
+      "scanned": 112165,
+      "file_sha256": {
+        "02_du_lieu\\01_goc\\nhom_text\\huggingface\\chatdoctor\\train-00000-of-00001-5e7cb295b9cff0bf.parquet": "8a7c2759464574b93a5a3ec1458760ebcd459d328d3b595f10ae29f05cb04f8c"
+      },
+      "used": 10
+    },
+    "medalpaca/medical_meadow_wikidoc_patient_information": {
+      "scanned": 5942,
+      "file_sha256": {
+        "02_du_lieu\\01_goc\\nhom_text\\huggingface\\wikidoc_patient_information\\medical_meadow_wikidoc_patient_info.json": "85d02713906a7cffb17022c84404c205b7cd96f85ec295cedae3892a44b536ce"
+      },
+      "used": 3
+    },
+    "prognosis/symptoms_disease_v1": {
+      "scanned": 10110,
+      "file_sha256": {
+        "02_du_lieu\\01_goc\\nhom_text\\huggingface\\prognosis\\combined_disease_prediction_symptom.json": "972ce3b34169c246edab7ca38aa5952e764caa477aa29408a4fd73397666d31e"
+      },
+      "used": 1
+    },
+    "dux-tecblic/symptom-disease-dataset": {
+      "scanned": 5634,
+      "file_sha256": {
+        "02_du_lieu\\01_goc\\nhom_text\\huggingface\\dux-tecblic\\mapping.json": "d1ba75902cd2326139cf05a9fd4f85571c9f4ab2c8d4176f9838dbcf7f037028",
+        "02_du_lieu\\01_goc\\nhom_text\\huggingface\\dux-tecblic\\symptom-disease-train-dataset.csv": "d093e01c76d82d78cab8325adb72668f1565dfb55f3582ef1ff761694657839e",
+        "02_du_lieu\\01_goc\\nhom_text\\huggingface\\dux-tecblic\\symptom-disease-test-dataset.csv": "5d100f42be52c3749a6209f8b21630332f5e1af22e0ba271d906b69665dd9482"
+      },
+      "used": 2
+    }
+  },
+  "leakage_overlap_rows": 0,
+  "excluded": {
+    "exact": 227,
+    "near": 144
+  },
+  "protected_sha256": {
+    "02_du_lieu\\02_da_xu_ly\\nhom_tabular\\disease_symptom_extensive\\val.csv": "6d815df010ee21f5743976b3f261f7552ef65268c0a7b8bcd9541da4e0bcae35",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\backup_truoc_hf_20261212\\val.csv": "0c900fa45d95ed574262fdc460f8e854043e99cb5fe9de215e9854a0a0e1db8e",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\bo_sung_ood_20261212\\backup\\val.csv": "0c900fa45d95ed574262fdc460f8e854043e99cb5fe9de215e9854a0a0e1db8e",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\val.csv": "0c900fa45d95ed574262fdc460f8e854043e99cb5fe9de215e9854a0a0e1db8e",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom_to_diagnosis\\val.csv": "1d40aa42ac752d75c79f2226ad7bde6321a8e05b01dfbb600285e7f7fd8c8935",
+    "02_du_lieu\\02_da_xu_ly\\nhom_tabular\\disease_symptom_extensive\\test.csv": "d0a78af05facfeb24db0edb88c5b435f8cb0bc106c3faf0d0d15ca6051a7cea8",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\backup_truoc_hf_20261212\\test.csv": "0cb21228f2cb1340568a192ad470d322c22c3af360b2d026803273d64b7722f9",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\bo_sung_ood_20261212\\backup\\test.csv": "0cb21228f2cb1340568a192ad470d322c22c3af360b2d026803273d64b7722f9",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\test.csv": "0cb21228f2cb1340568a192ad470d322c22c3af360b2d026803273d64b7722f9",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom_to_diagnosis\\test.csv": "8ceb4f3a7e0a2a0810af539ede162995e386985b94a62e39d74eb8eeec7da652",
+    "02_du_lieu\\03_du_lieu_app\\vimedical_external_test.csv": "ea03d0d435bb4d2f672a49fcc066630167003f170a4bfd05fa82ef94a3d2dcd1",
+    "09_ket_qua\\bo_50_cau_hoi_kiem_thu_he_thong.md": "de0cd588582b55f40aaa7a5278e80634b2aa91ff3dd1a569bba82580e421e7d7",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\bo_sung_ood_20261212\\ood_calibration.csv": "82054721759f5e8aec80ebebcfc26d05d3cd0b9702f086a7746d329f334eca49",
+    "02_du_lieu\\02_da_xu_ly\\nhom_text\\symptom2disease\\bo_sung_ood_20261212\\ood_test.csv": "25daf3b9fd540a27f060e3d9591971a14891446fdd22512267f467c3a4a21720",
+    "02_du_lieu\\01_goc\\nhom_text\\huggingface\\dux-tecblic\\symptom-disease-test-dataset.csv": "5d100f42be52c3749a6209f8b21630332f5e1af22e0ba271d906b69665dd9482"
+  },
+  "char_tfidf_dedup": {
+    "ngram_range": [
+      3,
+      5
+    ],
+    "reject_at_cosine": 0.8,
+    "trigram_containment": 0.75,
+    "fit": "original train.csv only"
+  }
+}

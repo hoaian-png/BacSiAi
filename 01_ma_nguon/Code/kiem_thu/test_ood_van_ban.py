@@ -120,3 +120,14 @@ def test_translation_preserves_context_without_inventing_symptoms():
     assert "watery eyes" in terms and "itchy eyes" not in terms
     assert "pain behind the eyes" in terms
     assert "loss of appetite" in terms and "fatigued" not in terms
+
+
+@pytest.mark.parametrize(("query", "term"), [
+    ("Tôi bị ngứa vùng bẹn khi mặc đồ chật.", "itching in groin"),
+    ("Da bị lở loét kẽ chân.", "sores between toes"),
+    ("Toi thay ngua sau khi dung khang sinh.", "after taking antibiotics"),
+    ("Bé bị sốt dai dẳng từ đầu tuần.", "persistent fever"),
+])
+def test_translation_keeps_location_exposure_and_duration(query, term):
+    _, matches = map_vietnamese_to_english(query)
+    assert any(term == match.split("→")[1].strip() for match in matches)

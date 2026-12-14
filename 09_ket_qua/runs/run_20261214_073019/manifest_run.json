@@ -1,0 +1,18 @@
+{
+  "run_id": "run_20261214_073019",
+  "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213_four_20261214",
+  "scope": "partial_dataset_symptom2disease",
+  "created_at": "2026-12-14T07:31:29",
+  "random_state": 42,
+  "git_commit": "3fa14ba",
+  "git_dirty": true,
+  "source_hash": "6d7aff069c69cb8b",
+  "python_version": "3.11.9",
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.1.2",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.2.0"
+  },
+  "models_count": 5
+}

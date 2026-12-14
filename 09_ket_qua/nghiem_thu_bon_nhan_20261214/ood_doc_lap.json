@@ -1,0 +1,23 @@
+{
+  "scope_threshold": 2,
+  "in_scope": {
+    "before": {
+      "n": 174,
+      "rejected": 8
+    },
+    "after": {
+      "n": 174,
+      "rejected": 8
+    }
+  },
+  "out_of_scope": {
+    "before": {
+      "n": 14,
+      "rejected": 8
+    },
+    "after": {
+      "n": 14,
+      "rejected": 8
+    }
+  }
+}
