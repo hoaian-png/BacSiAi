@@ -16,6 +16,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from ung_dung.bo_nap_tai_nguyen import (  # noqa: E402
+    get_bundle_scope,
     list_available_models,
     load_chat_history,
     load_model_bundle,
@@ -74,7 +75,7 @@ def main() -> None:
             use_ensemble = st.checkbox(
                 "Hội chẩn 3 mô hình",
                 value=False,
-                help="Kết hợp xác suất của Logistic Regression, LinearSVC và Naive Bayes để tăng độ ổn định khi tư vấn.",
+                help="Kết hợp điểm xếp hạng của Logistic Regression, LinearSVC và Naive Bayes.",
             )
 
     is_ready = model_key in available.get(dataset_key, [])
@@ -87,6 +88,11 @@ def main() -> None:
     except Exception:
         bundle = None
         st.error("Không thể nạp mô hình đã chọn. Hãy thử mô hình khác hoặc kiểm tra tệp mô hình.")
+    if bundle:
+        scope = get_bundle_scope(bundle)
+        counts = scope.get("split_rows")
+        rows = f" · {sum(counts.values()):,} mẫu" if counts else ""
+        st.caption(f"Phạm vi mô hình: {scope['num_classes']} nhãn bệnh{rows}")
 
     ensemble_bundles = None
     ensemble_status_msg = None

@@ -41,7 +41,7 @@ def render_app_header(is_ready: bool = True) -> None:
             <div>
               <div class="brand-name-row">
                 <span class="brand-name">Bác Sĩ AI</span>
-                <span class="brand-tag">OFFLINE ML · 71 BỆNH</span>
+                <span class="brand-tag">OFFLINE ML</span>
               </div>
               <p class="app-subtitle">Hệ thống đối chiếu triệu chứng y khoa bằng Học máy cục bộ</p>
             </div>
@@ -220,7 +220,7 @@ def render_structured_prediction_card(
                 '</div>'
             )
         if raw_conf is None:
-            score_label = "Không hỗ trợ điểm xác suất"
+            score_label = "Chưa có điểm mô hình"
             bar_width = 0.0
         else:
             top1_score = float(raw_conf)

@@ -61,12 +61,13 @@ def test_tabular_requires_85_percent_confidence_to_conclude():
     assert _tabular_questions(bundle, "", feats, high_conf_scores) == []
 
 
-def test_tabular_clarification_exits_after_max_turns_with_warning():
+def test_tabular_clarification_abstains_after_max_turns():
     bundle = load_model_bundle("disease_symptom_extensive", "naive_bayes")
     state = create_empty_dialogue_state()
     state, r1 = process_conversation_turn(state, "Tôi bị đau đầu và mệt mỏi.", bundle, "disease_symptom_extensive", "naive_bayes")
     assert r1["reason"] == "tabular_needs_clarification"
     state, _ = process_conversation_turn(state, "Có thêm chóng mặt", bundle, "disease_symptom_extensive", "naive_bayes")
     state, r3 = process_conversation_turn(state, "Có thêm buồn nôn", bundle, "disease_symptom_extensive", "naive_bayes")
-    assert r3["reason"] == "ok"
+    assert r3["reason"] == "insufficient_evidence"
+    assert r3["status"] == "rejected" and not r3["predictions"]
     assert r3["low_confidence_warning"] is True

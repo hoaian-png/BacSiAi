@@ -189,7 +189,11 @@ def render_khu_vuc_tu_van(
                         render_user_message(msg.get("content", ""), timestamp=ts)
                     else:
                         structured = msg.get("structured_result")
-                        if isinstance(structured, dict) and structured.get("predictions"):
+                        if (
+                            isinstance(structured, dict)
+                            and structured.get("predictions")
+                            and structured.get("reason", "ok") == "ok"
+                        ):
                             render_structured_prediction_card(
                                 result=structured,
                                 dataset_key=msg.get("dataset", dataset_key),

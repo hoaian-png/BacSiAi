@@ -1,0 +1,624 @@
+{
+  "50_3_datasets": {
+    "symptom2disease": {
+      "baseline": {
+        "n": 37,
+        "qa_pass": 17,
+        "qa_ci95": [
+          0.3103856980437303,
+          0.6161595310782052
+        ],
+        "outcomes": {
+          "direct": 18,
+          "ask": 17,
+          "unmapped_or_no_current": 2
+        },
+        "labeled": 35,
+        "top1": 30,
+        "top3": 34,
+        "direct_labeled": 18,
+        "correct_direct": 15,
+        "direct_ci95": [
+          0.6077796189608428,
+          0.9416342319413856
+        ],
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "17",
+          "27",
+          "33"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 1.6756756756756757
+      },
+      "current": {
+        "n": 37,
+        "qa_pass": 17,
+        "qa_ci95": [
+          0.3103856980437303,
+          0.6161595310782052
+        ],
+        "outcomes": {
+          "direct": 18,
+          "ask": 17,
+          "unmapped_or_no_current": 2
+        },
+        "labeled": 35,
+        "top1": 30,
+        "top3": 34,
+        "direct_labeled": 18,
+        "correct_direct": 15,
+        "direct_ci95": [
+          0.6077796189608428,
+          0.9416342319413856
+        ],
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "17",
+          "27",
+          "33"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 1.6756756756756757
+      },
+      "changed_cases": {}
+    },
+    "symptom_to_diagnosis": {
+      "baseline": {
+        "n": 34,
+        "qa_pass": 20,
+        "qa_ci95": [
+          0.4222159387881251,
+          0.7363403163612885
+        ],
+        "outcomes": {
+          "direct": 20,
+          "ask": 12,
+          "unmapped_or_no_current": 2
+        },
+        "labeled": 32,
+        "top1": 23,
+        "top3": 30,
+        "direct_labeled": 20,
+        "correct_direct": 18,
+        "direct_ci95": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "17",
+          "33"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 1.7352941176470589
+      },
+      "current": {
+        "n": 34,
+        "qa_pass": 20,
+        "qa_ci95": [
+          0.4222159387881251,
+          0.7363403163612885
+        ],
+        "outcomes": {
+          "direct": 20,
+          "ask": 12,
+          "unmapped_or_no_current": 2
+        },
+        "labeled": 32,
+        "top1": 23,
+        "top3": 30,
+        "direct_labeled": 20,
+        "correct_direct": 18,
+        "direct_ci95": [
+          0.6989663547715128,
+          0.9721335187862319
+        ],
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "17",
+          "33"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 1.7352941176470589
+      },
+      "changed_cases": {}
+    },
+    "disease_symptom_extensive": {
+      "baseline": {
+        "n": 25,
+        "qa_pass": 3,
+        "qa_ci95": [
+          0.04166817150440358,
+          0.2995579392092732
+        ],
+        "outcomes": {
+          "ask": 17,
+          "direct": 2,
+          "unmapped_or_no_current": 5,
+          "past_resolved_only": 1
+        },
+        "labeled": 23,
+        "top1": 4,
+        "top3": 7,
+        "direct_labeled": 2,
+        "correct_direct": 1,
+        "direct_ci95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ],
+        "labeled_unmapped": 4,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "04"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 2.16
+      },
+      "current": {
+        "n": 25,
+        "qa_pass": 3,
+        "qa_ci95": [
+          0.04166817150440358,
+          0.2995579392092732
+        ],
+        "outcomes": {
+          "ask": 17,
+          "direct": 2,
+          "unmapped_or_no_current": 5,
+          "past_resolved_only": 1
+        },
+        "labeled": 23,
+        "top1": 4,
+        "top3": 7,
+        "direct_labeled": 2,
+        "correct_direct": 1,
+        "direct_ci95": [
+          0.09453120573423074,
+          0.9054687942657693
+        ],
+        "labeled_unmapped": 4,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "04"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 2.16
+      },
+      "changed_cases": {}
+    }
+  },
+  "200": {
+    "disease_symptom_extensive": {
+      "baseline": {
+        "n": 200,
+        "qa_pass": 22,
+        "qa_ci95": [
+          0.07377244460125304,
+          0.1609269099730149
+        ],
+        "outcomes": {
+          "ask": 177,
+          "direct": 3,
+          "unmapped_or_no_current": 15,
+          "past_resolved_only": 5
+        },
+        "labeled": 180,
+        "top1": 18,
+        "top3": 35,
+        "direct_labeled": 3,
+        "correct_direct": 2,
+        "direct_ci95": [
+          0.2076596008020477,
+          0.9385080552796037
+        ],
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "009"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 2.66
+      },
+      "current": {
+        "n": 200,
+        "qa_pass": 22,
+        "qa_ci95": [
+          0.07377244460125304,
+          0.1609269099730149
+        ],
+        "outcomes": {
+          "ask": 177,
+          "direct": 3,
+          "unmapped_or_no_current": 15,
+          "past_resolved_only": 5
+        },
+        "labeled": 180,
+        "top1": 18,
+        "top3": 35,
+        "direct_labeled": 3,
+        "correct_direct": 2,
+        "direct_ci95": [
+          0.2076596008020477,
+          0.9385080552796037
+        ],
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "009"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 2.66
+      },
+      "changed_cases": {}
+    }
+  },
+  "ood_calibration": {
+    "symptom2disease": {
+      "baseline": {
+        "n": 29,
+        "qa_pass": 18,
+        "qa_ci95": [
+          0.4400254420598852,
+          0.7731197789919015
+        ],
+        "outcomes": {
+          "ask": 11,
+          "unmapped_or_no_current": 3,
+          "scope_reject": 15
+        },
+        "labeled": 0,
+        "top1": 0,
+        "top3": 0,
+        "direct_labeled": 0,
+        "correct_direct": 0,
+        "direct_ci95": null,
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [],
+        "ood_n": 29,
+        "ood_blocked": 18,
+        "mean_questions": 0.4482758620689655
+      },
+      "current": {
+        "n": 29,
+        "qa_pass": 18,
+        "qa_ci95": [
+          0.4400254420598852,
+          0.7731197789919015
+        ],
+        "outcomes": {
+          "ask": 11,
+          "unmapped_or_no_current": 3,
+          "scope_reject": 15
+        },
+        "labeled": 0,
+        "top1": 0,
+        "top3": 0,
+        "direct_labeled": 0,
+        "correct_direct": 0,
+        "direct_ci95": null,
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [],
+        "ood_n": 29,
+        "ood_blocked": 18,
+        "mean_questions": 0.4482758620689655
+      },
+      "changed_cases": {}
+    }
+  },
+  "ood_test": {
+    "symptom2disease": {
+      "baseline": {
+        "n": 14,
+        "qa_pass": 8,
+        "qa_ci95": [
+          0.3259064457965074,
+          0.7861920109552588
+        ],
+        "outcomes": {
+          "ask": 6,
+          "scope_reject": 7,
+          "unmapped_or_no_current": 1
+        },
+        "labeled": 0,
+        "top1": 0,
+        "top3": 0,
+        "direct_labeled": 0,
+        "correct_direct": 0,
+        "direct_ci95": null,
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [],
+        "ood_n": 14,
+        "ood_blocked": 8,
+        "mean_questions": 0.42857142857142855
+      },
+      "current": {
+        "n": 14,
+        "qa_pass": 8,
+        "qa_ci95": [
+          0.3259064457965074,
+          0.7861920109552588
+        ],
+        "outcomes": {
+          "ask": 6,
+          "scope_reject": 7,
+          "unmapped_or_no_current": 1
+        },
+        "labeled": 0,
+        "top1": 0,
+        "top3": 0,
+        "direct_labeled": 0,
+        "correct_direct": 0,
+        "direct_ci95": null,
+        "labeled_unmapped": 0,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [],
+        "ood_n": 14,
+        "ood_blocked": 8,
+        "mean_questions": 0.42857142857142855
+      },
+      "changed_cases": {}
+    }
+  },
+  "symptom2disease_internal_test": {
+    "symptom2disease": {
+      "baseline": {
+        "n": 174,
+        "qa_pass": 125,
+        "qa_ci95": [
+          0.6474001935910172,
+          0.7799467282345949
+        ],
+        "outcomes": {
+          "ask": 40,
+          "direct": 126,
+          "unmapped_or_no_current": 8
+        },
+        "labeled": 174,
+        "top1": 161,
+        "top3": 166,
+        "direct_labeled": 126,
+        "correct_direct": 125,
+        "direct_ci95": [
+          0.9564132000148392,
+          0.9985976349391875
+        ],
+        "labeled_unmapped": 8,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "152"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 1.5862068965517242
+      },
+      "current": {
+        "n": 174,
+        "qa_pass": 125,
+        "qa_ci95": [
+          0.6474001935910172,
+          0.7799467282345949
+        ],
+        "outcomes": {
+          "ask": 40,
+          "direct": 126,
+          "unmapped_or_no_current": 8
+        },
+        "labeled": 174,
+        "top1": 161,
+        "top3": 166,
+        "direct_labeled": 126,
+        "correct_direct": 125,
+        "direct_ci95": [
+          0.9564132000148392,
+          0.9985976349391875
+        ],
+        "labeled_unmapped": 8,
+        "labeled_scope_reject": 0,
+        "labeled_insufficient": 0,
+        "wrong_direct_cases": [
+          "152"
+        ],
+        "ood_n": 0,
+        "ood_blocked": 0,
+        "mean_questions": 1.5862068965517242
+      },
+      "changed_cases": {}
+    }
+  },
+  "200_multiturn_train_profile_simulation": {
+    "baseline": {
+      "n": 200,
+      "qa_pass": 94,
+      "qa_ci95": [
+        0.40204754873265425,
+        0.5390831708499817
+      ],
+      "outcomes": {
+        "direct": 169,
+        "ask": 11,
+        "unmapped_or_no_current": 15,
+        "past_resolved_only": 5
+      },
+      "labeled": 180,
+      "top1": 78,
+      "top3": 116,
+      "direct_labeled": 169,
+      "correct_direct": 74,
+      "direct_ci95": [
+        0.36527470039932813,
+        0.5132266722268692
+      ],
+      "labeled_unmapped": 0,
+      "labeled_scope_reject": 0,
+      "labeled_insufficient": 0,
+      "wrong_direct_cases": [
+        "002",
+        "004",
+        "005",
+        "006",
+        "007",
+        "008",
+        "009",
+        "010",
+        "011",
+        "015",
+        "021",
+        "022",
+        "023",
+        "031",
+        "032",
+        "033",
+        "034",
+        "035",
+        "038",
+        "044",
+        "045",
+        "046",
+        "048",
+        "051",
+        "053",
+        "055",
+        "056",
+        "057",
+        "058",
+        "059",
+        "060",
+        "062",
+        "067",
+        "068",
+        "075",
+        "077",
+        "079",
+        "086",
+        "090",
+        "096",
+        "097",
+        "098",
+        "099",
+        "101",
+        "104",
+        "105",
+        "106",
+        "107",
+        "111",
+        "112",
+        "113",
+        "115",
+        "116",
+        "117",
+        "118",
+        "119",
+        "120",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "131",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "140",
+        "141",
+        "143",
+        "144",
+        "147",
+        "148",
+        "150",
+        "151",
+        "152",
+        "153",
+        "154",
+        "155",
+        "156",
+        "157",
+        "158",
+        "159",
+        "162",
+        "167",
+        "168",
+        "169",
+        "170",
+        "174",
+        "175",
+        "176",
+        "178",
+        "180"
+      ],
+      "ood_n": 0,
+      "ood_blocked": 0,
+      "mean_questions": 2.33
+    },
+    "current": {
+      "n": 200,
+      "qa_pass": 42,
+      "qa_ci95": [
+        0.15928412069979,
+        0.2716461685990246
+      ],
+      "outcomes": {
+        "insufficient_evidence": 140,
+        "direct": 29,
+        "ask": 11,
+        "unmapped_or_no_current": 15,
+        "past_resolved_only": 5
+      },
+      "labeled": 180,
+      "top1": 26,
+      "top3": 34,
+      "direct_labeled": 29,
+      "correct_direct": 22,
+      "direct_ci95": [
+        0.5789239838218867,
+        0.8778157755747991
+      ],
+      "labeled_unmapped": 0,
+      "labeled_scope_reject": 0,
+      "labeled_insufficient": 140,
+      "wrong_direct_cases": [
+        "009",
+        "053",
+        "077",
+        "079",
+        "104",
+        "106",
+        "143"
+      ],
+      "ood_n": 0,
+      "ood_blocked": 0,
+      "mean_questions": 0.23
+    }
+  }
+}

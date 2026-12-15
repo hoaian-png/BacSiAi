@@ -16,6 +16,7 @@ if str(SRC_DIR) not in sys.path:
     sys.path.insert(0, str(SRC_DIR))
 
 from ung_dung.bo_nap_tai_nguyen import (  # noqa: E402
+    get_bundle_scope,
     list_available_models,
     load_chat_history,
     load_dataset_stats,
@@ -139,7 +140,10 @@ def _serialize_structured_result(
             }
         )
 
-    effective_md = "Hội chẩn 3 mô hình (LR + SVC + NB)" if model_key == "ensemble_top3" else MODELS.get(model_key, model_key)
+    active_models = result.get("active_models", [])
+    effective_md = MODELS.get(model_key, model_key)
+    if model_key == "ensemble_top3":
+        effective_md = " + ".join(MODELS.get(key, key) for key in active_models) or "Hội chẩn"
     return {
         "status": result.get("status", "ok"),
         "reason": result.get("reason", ""),
@@ -147,6 +151,7 @@ def _serialize_structured_result(
         "dataset_name": DATASETS.get(dataset_key, {}).get("ten_ngan", dataset_key),
         "model_key": model_key,
         "model_name": effective_md,
+        "active_models": active_models,
         "predictions": preds_out,
         "vi_matches": result.get("vi_matches", []),
         "matched_tabular_features": result.get("matched_tabular_features", []),
@@ -157,6 +162,8 @@ def _serialize_structured_result(
         "red_flag_detected": bool(result.get("red_flag_detected")),
         "is_treatment_request": bool(result.get("is_treatment_request")),
         "low_confidence_warning": bool(result.get("low_confidence_warning")),
+        "confidence_level": result.get("confidence_level"),
+        "score_details": result.get("score_details"),
         "no_feature_matched": bool(result.get("no_feature_matched")),
         "clarifying_questions": build_clarifying_questions(result),
         "suggested_symptoms": build_suggested_symptoms(result),
@@ -426,10 +433,11 @@ def get_initial_config_payload() -> Dict[str, Any]:
         bundle_sample = None
         if available.get(k):
             bundle_sample = get_cached_bundle(k, available[k][0])
-        datasets_meta[k] = {
-            **v,
-            "feature_count": len(bundle_sample.get("feature_cols") or []) if bundle_sample else 0,
-        }
+        scope = get_bundle_scope(bundle_sample)
+        name = v["ten_hien_thi"]
+        if scope.get("num_classes"):
+            name += f" · {scope['num_classes']} bệnh"
+        datasets_meta[k] = {**v, "ten_hien_thi": name, "feature_count": 0, **scope}
 
     return {
         "datasets": datasets_meta,

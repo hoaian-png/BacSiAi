@@ -153,7 +153,7 @@ def test_empty_input_and_no_predict_proba() -> None:
     res = predict_top_k(fake_bundle, "high fever headache")
     assert res["predictions"][0]["confidence"] is None
     reply = format_chatbot_reply(res, "symptom2disease", "no_proba_mock")
-    assert "Không hỗ trợ điểm xác suất" in reply
+    assert "chưa có điểm mô hình" in reply
 
 
 def test_run_id_consistency_across_artifacts() -> None:

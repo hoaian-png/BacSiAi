@@ -61,11 +61,18 @@ def load_chat_model():
     return joblib.load(path) if path.is_file() else None
 
 
-def chat_probabilities(bundle, X):
-    """Áp dụng ứng viên đã kiểm tra provenance cho đúng tổ hợp hội thoại."""
+def matching_chat_model(bundle):
     selected = load_chat_model()
     keys = ("model_key", "split_run_id", "feature_schema_hash")
     if selected and all(selected[key] == bundle.get(key) for key in keys):
+        return selected
+    return None
+
+
+def chat_probabilities(bundle, X):
+    """Áp dụng ứng viên đã kiểm tra provenance cho đúng tổ hợp hội thoại."""
+    selected = matching_chat_model(bundle)
+    if selected:
         result = selected["model"].predict_proba(X)[0]
         result = apply_training_prior(result, selected["prior"], selected["prior_power"])
         if np.count_nonzero(X) < 4:

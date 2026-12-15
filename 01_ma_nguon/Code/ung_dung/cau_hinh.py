@@ -14,25 +14,25 @@ DATA_STATS_PATH = RESULT_DIR / "thong_ke_du_lieu.json"
 
 DATASETS = {
     "symptom2disease": {
-        "ten_hien_thi": "Symptom2Disease (Văn bản · 24 bệnh)",
+        "ten_hien_thi": "Symptom2Disease (Văn bản)",
         "ten_ngan": "Symptom2Disease",
         "loai": "text",
         "nhom": "nhom_text",
         "mo_ta": "Mô tả triệu chứng bằng ngôn ngữ tự nhiên (Kaggle).",
     },
     "symptom_to_diagnosis": {
-        "ten_hien_thi": "Symptom to Diagnosis (Văn bản · 22 bệnh)",
+        "ten_hien_thi": "Symptom to Diagnosis (Văn bản)",
         "ten_ngan": "Symptom to Diagnosis",
         "loai": "text",
         "nhom": "nhom_text",
         "mo_ta": "Mô tả triệu chứng lâm sàng dạng câu ngắn (HuggingFace).",
     },
     "disease_symptom_extensive": {
-        "ten_hien_thi": "Disease Symptom Extensive (Bảng · 50 bệnh · 52,8k mẫu)",
+        "ten_hien_thi": "Disease Symptom Extensive (Bảng)",
         "ten_ngan": "Disease Symptom Extensive",
         "loai": "tabular",
         "nhom": "nhom_tabular",
-        "mo_ta": "377 cột triệu chứng nhị phân 0/1 (52.750 mẫu sạch sau khử trùng lặp).",
+        "mo_ta": "Dữ liệu bảng với các cột triệu chứng nhị phân 0/1.",
     },
 }
 

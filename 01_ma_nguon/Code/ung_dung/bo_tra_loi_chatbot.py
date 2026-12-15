@@ -23,7 +23,7 @@ import pandas as pd
 
 from ung_dung.cau_hinh import MODEL_DIR
 from ung_dung.ood_van_ban import scope_score
-from ung_dung.mo_hinh_chat_bang import chat_probabilities, specialty_probabilities
+from ung_dung.mo_hinh_chat_bang import chat_probabilities, matching_chat_model, specialty_probabilities
 from ung_dung.xep_hang_trieu_chung import rerank_tabular
 from ung_dung.nlp_offline import (
     has_vietnamese_diacritics,
@@ -741,11 +741,20 @@ def _has_meaningful_tfidf_signal(tfidf, text: str) -> bool:
     return False
 
 
+def _score_details(raw: np.ndarray, final: np.ndarray, steps: list[str]) -> dict:
+    return {
+        "kind": "model_score",
+        "steps": ["classifier", *steps],
+        "raw_top_score": float(raw.max()),
+        "final_top_score": float(final.max()),
+        "gate": "fixed_heuristic",
+    }
+
+
 def _evaluate_confidence_gating(probs: np.ndarray, ds_type: str) -> Dict[str, Any]:
     """
-    Ngưỡng OOD và cảnh báo độ tin cậy hiệu chỉnh từ phân bố tập Validation:
-    - Hard OOD reject chỉ kích hoạt khi xác suất sát mức đoán ngẫu nhiên đều (<= 1.5 / n_classes) và margin < 0.015.
-    - Soft low-confidence warning cảnh báo khi dưới mức bách phân vị thứ 5 (p05) của tập Validation.
+    Quy tắc cố định trên phân bố điểm cuối, chưa hiệu chỉnh từ Validation.
+    Ngưỡng gần phân bố đều chỉ là tín hiệu thiếu bằng chứng.
     """
     sorted_p = np.sort(probs)[::-1]
     p1 = float(sorted_p[0])
@@ -1023,9 +1032,20 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
     clarification = []
     if hasattr(model, "predict_proba"):
         probs = chat_probabilities(bundle, X) if ds_type == "tabular" else model.predict_proba(X)[0]
+        raw_scores = probs
+        score_steps = []
         if ds_type == "tabular":
+            selected = matching_chat_model(bundle)
+            if selected:
+                raw_scores = model.predict_proba(X)[0]
+                score_steps.extend(["chat_model", "training_prior"])
             probs = _tabular_context_scores(bundle, probs, matched_features, parsed["negated_text"])
+            score_steps.append("specialty_and_negation")
+            if len(matched_features) >= 4 and probs.max() >= .05:
+                probs = rerank_tabular(bundle, X[0], probs)
+                score_steps.append("tabular_rerank")
         gating = _evaluate_confidence_gating(probs, ds_type)
+        score_details = _score_details(raw_scores, probs, score_steps)
         if gating["hard_reject"] and ds_type == "text":
             return _rejected_result(
                 "out_of_scope_low_confidence",
@@ -1040,12 +1060,11 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
                     "no_feature_matched": False,
                     "top1_prob": gating["top1_prob"],
                     "top1_margin": gating["top1_margin"],
+                    "score_details": score_details,
                 },
             )
         low_conf_warn = gating["low_confidence_warning"]
         conf_level = gating["confidence_level"]
-        if ds_type == "tabular" and len(matched_features) >= 4 and probs.max() >= .05:
-            probs = rerank_tabular(bundle, X[0], probs)
         text_clarify = False
         if ds_type == "tabular":
             clarification = _tabular_questions(bundle, user_input, matched_features, probs)
@@ -1061,6 +1080,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
             for idx in top_idx
         ]
     else:
+        score_details = None
         text_clarify = False
         pred_idx = int(model.predict(X)[0])
         predictions = [
@@ -1092,6 +1112,7 @@ def predict_top_k(bundle: Dict[str, Any], user_input: str, top_k: int = 3) -> Di
         "is_general_info_query": flags["is_general_info_query"],
         "low_confidence_warning": low_conf_warn,
         "confidence_level": conf_level,
+        "score_details": score_details,
         "tabular_clarification_specs": clarification,
         "degraded_to_single_model": False,
         "active_models": [bundle.get("model_key", "unknown")],
@@ -1159,17 +1180,26 @@ def predict_ensemble_top_k(
         X_tab = _zero_unsupported_tabular_columns(X_tab_raw, feat_cols, supported_set)
 
     total_probs = np.zeros(len(le.classes_), dtype=np.float64)
+    raw_ensemble = total_probs.copy()
+    score_steps = ["weighted_ensemble"]
     for b, w in active:
         m = b["model"]
         if not hasattr(m, "predict_proba"):
             raise ValueError(f"Mô hình {b.get('model_key')} không hỗ trợ predict_proba cho Ensemble.")
         X_in = (X_raw if b.get("uses_raw_text_pipeline") else b["vectorizer"].transform(X_raw)) if ds_type == "text" else X_tab
-        total_probs += (chat_probabilities(b, X_in) if ds_type == "tabular" else m.predict_proba(X_in)[0]) * w
+        raw = m.predict_proba(X_in)[0]
+        raw_ensemble += raw * w
+        if ds_type == "tabular" and matching_chat_model(b):
+            total_probs += chat_probabilities(b, X_in) * w
+            score_steps.extend(["chat_model", "training_prior"])
+        else:
+            total_probs += raw * w
 
     clarification = []
     if ds_type == "tabular":
         negated = parse_symptom_clauses(user_input, tabular=True)["negated_text"]
         total_probs = _tabular_context_scores(ref, total_probs, matched_features, negated)
+        score_steps.append("specialty_and_negation")
         clarification = _tabular_questions(ref, user_input, matched_features, total_probs)
 
     gating = _evaluate_confidence_gating(total_probs, ds_type)
@@ -1231,6 +1261,7 @@ def predict_ensemble_top_k(
         "is_general_info_query": gate_res.get("is_general_info_query", False),
         "low_confidence_warning": gating["low_confidence_warning"],
         "confidence_level": gating["confidence_level"],
+        "score_details": _score_details(raw_ensemble, total_probs, score_steps),
         "tabular_clarification_specs": clarification,
         "degraded_to_single_model": False,
         "active_models": [b.get("model_key", "unknown") for b, _ in active],
@@ -1325,6 +1356,8 @@ def build_clarifying_question_specs(result: Dict[str, Any], state: Dict[str, Any
     """Tạo danh sách câu hỏi làm rõ kèm metadata loại câu hỏi và slot cập nhật cho hội thoại nhiều lượt."""
     if result.get("status", "ok") != "ok" or result.get("red_flag_detected") or result.get("is_general_info_query"):
         return []
+    if "displayed_question_specs" in result:
+        return result["displayed_question_specs"]
 
     query = result.get("query_text", "")
     parsed = parse_symptom_clauses(query) if query else {}
@@ -1643,6 +1676,12 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
         ]
         return "\n".join(lines)
 
+    if reason == "insufficient_evidence":
+        return "\n".join(prefix_lines + [
+            "### Chưa đủ cơ sở để đưa ra kết quả tham khảo",
+            "Những triệu chứng đã ghi nhận vẫn chưa đủ để phân biệt các khả năng trong bộ dữ liệu.",
+        ])
+
     if result.get("no_feature_matched"):
         lines = prefix_lines + [
             f"### Chưa đủ thông tin triệu chứng (`{dataset_key}` | `{model_key}`)",
@@ -1653,23 +1692,10 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
         return "\n".join(lines)
 
     if reason in ("tabular_needs_clarification", "text_needs_clarification"):
-        preds = result.get("predictions") or []
-        top1_conf = preds[0].get("confidence") if preds else None
-        if reason == "text_needs_clarification":
-            conf_note = (
-                f"Triệu chứng bạn nhập còn quá chung chung giữa nhiều bệnh (độ tin cậy cao nhất mới đạt `{top1_conf}%`). "
-                if top1_conf is not None
-                else "Triệu chứng bạn nhập còn quá chung chung giữa nhiều bệnh. "
-            )
-        else:
-            conf_note = (
-                f"Triệu chứng bạn nhập hiện còn chung chung giữa nhiều bệnh (độ tin cậy cao nhất mới đạt `{top1_conf}%` < `85%`). "
-                if top1_conf is not None
-                else "Triệu chứng bạn nhập hiện còn chung chung giữa nhiều bệnh (độ tin cậy chưa đạt `85%`). "
-            )
+        conf_note = "Các triệu chứng hiện tại chưa đủ để phân biệt các khả năng. "
         return "\n".join(prefix_lines + [
             "### Cần thêm thông tin triệu chứng",
-            conf_note + "Bạn vui lòng nhập thêm triệu chứng đi kèm hoặc trả lời các câu hỏi gợi ý sau:",
+            conf_note + "Bạn có thể mô tả thêm triệu chứng hoặc trả lời câu hỏi gợi ý nếu có.",
             *[f"{index}. {question}" for index, question in enumerate(build_clarifying_questions(result), 1)],
             "Bạn có thể mô tả thêm triệu chứng mới hoặc trả lời theo số, chẳng hạn `1: có, 2: không`.",
             "> **Lưu ý y tế:** Kết quả đối chiếu chỉ mang tính tham khảo. Hãy hỏi bác sĩ để được chẩn đoán.",
@@ -1678,7 +1704,7 @@ def format_chatbot_reply(result: Dict[str, Any], dataset_key: str, model_key: st
     preds = result["predictions"]
     top1 = preds[0]
     disease_display = get_disease_display_name(top1["disease"])
-    conf_str = f"`{top1['confidence']}%`" if top1["confidence"] is not None else "`Không hỗ trợ điểm xác suất`"
+    conf_str = f"điểm mô hình `{top1['confidence']}%`" if top1["confidence"] is not None else "chưa có điểm mô hình"
 
     lines = prefix_lines + [
         f"### Kết quả phân tích (`{dataset_key}` | `{model_key}`)",
@@ -1738,6 +1764,7 @@ def create_empty_dialogue_state() -> Dict[str, Any]:
         "duration_text": "",
         "pending_questions": [],
         "pending_question_specs": [],
+        "asked_question_slots": [],
         "known_details": [],
         "dataset_key": None,
         "model_key": None,
@@ -1877,6 +1904,25 @@ def _numbered_tabular_answers(text, specs):
     return [(specs[i - 1], match[2] == "co") for i, match in zip(ids, matches)]
 
 
+def _set_pending_questions(state: dict, result: dict) -> None:
+    asked = state["asked_question_slots"]
+    specs = [
+        spec for spec in build_clarifying_question_specs(result, state=state)
+        if spec["slot_id"] not in asked
+    ]
+    reason = result.get("reason")
+    if reason in ("tabular_needs_clarification", "text_needs_clarification"):
+        max_turns = 2 if reason == "tabular_needs_clarification" else 5
+        if state["turn_count"] >= max_turns:
+            result.update(status="rejected", reason="insufficient_evidence", predictions=[],
+                          low_confidence_warning=True, confidence_level="low")
+            specs = []
+    asked.extend(spec["slot_id"] for spec in specs)
+    state["pending_question_specs"] = specs
+    state["pending_questions"] = [spec["text"] for spec in specs]
+    result["displayed_question_specs"] = specs
+
+
 def process_conversation_turn(
     state: Dict[str, Any],
     user_input: str,
@@ -1906,6 +1952,7 @@ def process_conversation_turn(
         "duration_text": str(state.get("duration_text", "")),
         "pending_questions": list(state.get("pending_questions", [])),
         "pending_question_specs": list(state.get("pending_question_specs", [])),
+        "asked_question_slots": list(state.get("asked_question_slots", [])),
         "known_details": list(state.get("known_details", [])),
         "dataset_key": state.get("dataset_key"),
         "model_key": state.get("model_key"),
@@ -1939,9 +1986,7 @@ def process_conversation_turn(
             new_state["negated_clauses"] = _split_atomic_clauses(parsed_turn["negated_text"])
             new_state["past_resolved_clauses"] = _split_atomic_clauses(parsed_turn["past_resolved_text"])
             new_state["uncertain_clauses"] = _split_atomic_clauses(parsed_turn["uncertain_text"])
-            specs = build_clarifying_question_specs(res, state=new_state)
-            new_state["pending_question_specs"] = specs
-            new_state["pending_questions"] = [s["text"] for s in specs]
+            _set_pending_questions(new_state, res)
             new_state["dataset_key"] = dataset_key
             new_state["model_key"] = model_key
             new_state["turn_count"] += 1
@@ -1982,15 +2027,7 @@ def process_conversation_turn(
                     new_state["known_details"] = _merge_unique_clauses(new_state["known_details"], [clause])
             composed = _compose_state_query(new_state)
             res = _run_prediction_on_query(composed, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
-            max_clarify_turns = 5 if res.get("reason") == "text_needs_clarification" else 2
-            if res.get("reason") in ("tabular_needs_clarification", "text_needs_clarification") and new_state["turn_count"] >= max_clarify_turns:
-                res["reason"] = "ok"
-                res["clarification_questions"] = []
-                res["clarification_specs"] = []
-                res["low_confidence_warning"] = True
-            new_specs = build_clarifying_question_specs(res, state=new_state)
-            new_state["pending_question_specs"] = new_specs
-            new_state["pending_questions"] = [s["text"] for s in new_specs]
+            _set_pending_questions(new_state, res)
             new_state["dataset_key"] = dataset_key
             new_state["model_key"] = model_key
             new_state["turn_count"] += 1
@@ -2089,15 +2126,7 @@ def process_conversation_turn(
         return new_state, _rejected_result(reason, t0, past_resolved_symptoms=past_syms)
 
     res = _run_prediction_on_query(composed, bundle, ensemble_bundles=ensemble_bundles, top_k=top_k)
-    max_clarify_turns = 5 if res.get("reason") == "text_needs_clarification" else 2
-    if res.get("reason") in ("tabular_needs_clarification", "text_needs_clarification") and new_state["turn_count"] >= max_clarify_turns:
-        res["reason"] = "ok"
-        res["clarification_questions"] = []
-        res["clarification_specs"] = []
-        res["low_confidence_warning"] = True
-    new_specs = build_clarifying_question_specs(res, state=new_state)
-    new_state["pending_question_specs"] = new_specs
-    new_state["pending_questions"] = [s["text"] for s in new_specs]
+    _set_pending_questions(new_state, res)
     new_state["dataset_key"] = dataset_key
     new_state["model_key"] = model_key
     new_state["turn_count"] += 1

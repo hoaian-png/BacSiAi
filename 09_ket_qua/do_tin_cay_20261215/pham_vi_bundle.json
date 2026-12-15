@@ -1,0 +1,35 @@
+{
+  "symptom2disease": {
+    "run_id": "run_20261213_130729",
+    "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
+    "split_rows": {
+      "train": 1183,
+      "val": 164,
+      "test": 174
+    },
+    "num_classes": 24,
+    "feature_count": 0
+  },
+  "symptom_to_diagnosis": {
+    "run_id": "run_20261213_130729",
+    "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
+    "split_rows": {
+      "train": 1046,
+      "val": 158,
+      "test": 148
+    },
+    "num_classes": 22,
+    "feature_count": 0
+  },
+  "disease_symptom_extensive": {
+    "run_id": "run_20261213_130729",
+    "split_run_id": "split_20261211_094709_textaug_3d67fa3c_hf_003c5ef6_ood_d805ab42_vi_20261213",
+    "split_rows": {
+      "train": 95205,
+      "val": 20401,
+      "test": 20401
+    },
+    "num_classes": 450,
+    "feature_count": 377
+  }
+}

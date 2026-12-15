@@ -255,7 +255,7 @@ function populateSelectors() {
   const mdEntries = Object.entries(models);
 
   const dsOptionsHtml = dsEntries
-    .map(([k, v]) => `<option value="${escapeHtml(k)}">${escapeHtml(v.ten_ngan)}</option>`)
+    .map(([k, v]) => `<option value="${escapeHtml(k)}">${escapeHtml(v.ten_hien_thi || v.ten_ngan)}</option>`)
     .join("");
   const mdOptionsHtml = mdEntries
     .map(([k, label]) => `<option value="${escapeHtml(k)}">${escapeHtml(label)}</option>`)
@@ -446,10 +446,13 @@ function buildAssistantCardHtml(msg) {
   } else if (reason === "unsupported_zero_train_features") {
     mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Triệu chứng ngoài dữ liệu huấn luyện:</strong> Đặc trưng <code>${escapeHtml((s.unsupported_features || []).join(", "))}</code> không có mẫu dương trong tập Train của bộ này.</div>`;
   } else if (reason === "out_of_scope_low_confidence") {
-    mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Độ tin cậy quá thấp / Ngoài phạm vi bệnh:</strong> Phân bố xác suất quá dàn trải, chưa đủ cơ sở gợi ý bệnh trong bộ dữ liệu này.</div>`;
+    mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Chưa đủ cơ sở đối chiếu:</strong> Phân bố điểm chưa đủ rõ để gợi ý bệnh trong bộ dữ liệu này.</div>`;
+  } else if (reason === "out_of_scope_specialty") {
+    mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Ngoài phạm vi dữ liệu:</strong> Bộ dữ liệu hiện tại chưa hỗ trợ mô tả này.</div>`;
+  } else if (reason === "insufficient_evidence") {
+    mainSectionHtml = `<div class="alert-banner alert-warn"><strong>Chưa đủ cơ sở để trả kết quả tham khảo:</strong> Các thông tin đã ghi nhận vẫn chưa đủ để phân biệt các khả năng.</div>`;
   } else if (reason === "tabular_needs_clarification" || reason === "text_needs_clarification") {
-    const top1Pct = s.predictions?.[0]?.confidence != null ? ` (${Number(s.predictions[0].confidence).toFixed(1)}%)` : "";
-    mainSectionHtml = `<div class="alert-banner alert-info"><strong>Cần thêm thông tin triệu chứng${escapeHtml(top1Pct)}:</strong> Triệu chứng bạn nhập còn chung chung giữa nhiều bệnh (độ tin cậy chưa vượt 60%). Hãy mô tả thêm triệu chứng đi kèm hoặc chọn nhanh các câu hỏi gợi ý bên dưới.</div>`;
+    mainSectionHtml = `<div class="alert-banner alert-info"><strong>Cần thêm thông tin triệu chứng:</strong> Hãy mô tả thêm triệu chứng đi kèm hoặc trả lời các câu hỏi bên dưới.</div>`;
   } else if (reason === "subject_switch_confirmation") {
     mainSectionHtml = `<div class="alert-banner alert-info"><strong>Phát hiện chuyển người bệnh:</strong> Hãy bấm nút <strong>Ca mới</strong> ở thanh công cụ phía trên trước khi nhập triệu chứng cho người khác để tránh trộn lẫn dữ liệu.</div>`;
   } else if (reason === "uncertain_only") {
@@ -476,6 +479,7 @@ function buildAssistantCardHtml(msg) {
         <div class="diag-hero-content">
           <h3 class="diag-disease-title">${escapeHtml(top1.disease_vi)} <span class="diag-disease-en">(${escapeHtml(top1.disease_en)})</span></h3>
           <p class="diag-disease-desc">${escapeHtml(top1.description_vi)}</p>
+          <p class="diag-disease-desc">Điểm mô hình dùng để xếp hạng gợi ý tham khảo.</p>
         </div>
       </div>`;
 
@@ -762,16 +766,19 @@ function updateInspectors() {
 
   // 3. Model telemetry from real 09_ket_qua/
   const dsMeta = state.config?.datasets?.[state.datasetKey];
-  $("dataset-desc-note").textContent = dsMeta?.mo_ta || "";
+  const counts = dsMeta?.split_rows;
+  const sampleTotal = counts && (counts.train + counts.val + counts.test);
+  $("dataset-desc-note").textContent = [dsMeta?.mo_ta,
+    sampleTotal ? `${sampleTotal.toLocaleString("vi-VN")} mẫu trong phiên bản đã huấn luyện.` : ""
+  ].filter(Boolean).join(" ");
 
   const metrics = state.experiments?.metrics || [];
   const dsRows = metrics
-    .filter((r) => r.dataset === state.datasetKey && r.model !== "dummy_baseline")
+    .filter((r) => r.dataset === state.datasetKey && r.run_id === dsMeta?.run_id && r.model !== "dummy_baseline")
     .sort((a, b) => b.test_macro_f1 - a.test_macro_f1);
 
   const row = dsRows.find((r) => r.model === state.modelKey);
   const rank = row ? dsRows.findIndex((r) => r.model === state.modelKey) + 1 : null;
-  const statRow = (state.experiments?.dataset_stats || []).find((s) => s.dataset === state.datasetKey);
 
   $("model-rank-pill").textContent = state.useEnsemble
     ? "Chế độ Hội chẩn"
@@ -782,7 +789,7 @@ function updateInspectors() {
   $("stat-macro-f1").textContent = row ? row.test_macro_f1.toFixed(4) : "—";
   $("stat-top3").textContent = row ? `${(row.test_top3_accuracy * 100).toFixed(1)}%` : "—";
   $("stat-latency").textContent = row ? `${row.model_single_query_median_ms.toFixed(2)} ms` : "—";
-  $("stat-classes").textContent = statRow ? `${statRow.num_classes} bệnh` : "—";
+  $("stat-classes").textContent = dsMeta?.num_classes ? `${dsMeta.num_classes} bệnh` : "—";
 }
 
 /* ============================================================

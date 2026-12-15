@@ -58,6 +58,25 @@ def load_dataset_stats() -> Optional[List[Dict[str, Any]]]:
         return json.load(f)
 
 
+def get_bundle_scope(bundle: dict | None) -> dict:
+    if not bundle:
+        return {}
+    encoder = bundle.get("label_encoder")
+    scope = {
+        "num_classes": len(encoder.classes_) if encoder is not None else None,
+        "feature_count": len(bundle.get("feature_cols") or []),
+        "run_id": bundle.get("run_id"),
+        "split_run_id": bundle.get("split_run_id"),
+    }
+    path = RESULT_DIR / "do_tin_cay_20261215" / "pham_vi_bundle.json"
+    if path.is_file():
+        with path.open(encoding="utf-8") as f:
+            entry = json.load(f).get(bundle.get("dataset"), {})
+        if all(entry.get(key) == scope[key] for key in ("run_id", "split_run_id")):
+            scope["split_rows"] = entry.get("split_rows")
+    return scope
+
+
 def get_confusion_matrix_path(dataset_key: str, model_key: str) -> Optional[Path]:
     p = RESULT_DIR / "confusion_matrix" / f"{dataset_key}_{model_key}.png"
     return p if p.exists() else None
