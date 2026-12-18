@@ -340,7 +340,8 @@ function renderChatStream() {
   }
 
   els.chatStream.innerHTML = state.messages
-    .map((msg) => (msg.role === "user" ? buildUserBubbleHtml(msg) : buildAssistantCardHtml(msg)))
+    .map((msg, index) => (msg.role === "user" ? buildUserBubbleHtml(msg) :
+      buildAssistantCardHtml(msg, state.dialogueState?.active && index === state.messages.length - 1)))
     .join("");
 
   bindClarifyingButtons();
@@ -358,11 +359,11 @@ function buildUserBubbleHtml(msg) {
 function buildClarifyAnswerSamples(questions, clarificationItems) {
   const answers = [];
   const seen = new Set();
-  const addAns = (label, text) => {
+  const addAns = (label, text, group = "") => {
     const key = text.toLowerCase();
     if (seen.has(key)) return;
     seen.add(key);
-    answers.push({ label, text });
+    answers.push({ label, text, group });
   };
 
   (questions || []).forEach((q, idx) => {
@@ -370,8 +371,8 @@ function buildClarifyAnswerSamples(questions, clarificationItems) {
     const isYesNo = clarificationItems?.[idx]?.kind === "yes_no";
     if (isYesNo) {
       const n = idx + 1;
-      addAns(`${n}: Có`, `${n}: có`);
-      addAns(`${n}: Không`, `${n}: không`);
+      addAns(`${n}: Có`, `${n}: có`, `question-${n}`);
+      addAns(`${n}: Không`, `${n}: không`, `question-${n}`);
       return;
     }
     if (lower.includes("ho khan") || lower.includes("có đờm")) {
@@ -379,8 +380,8 @@ function buildClarifyAnswerSamples(questions, clarificationItems) {
       addAns("Ho có đờm", "ho có đờm");
     }
     if (lower.includes("khó thở")) {
-      addAns("Có khó thở", "có khó thở");
-      addAns("Không khó thở", "không khó thở");
+      addAns("Có khó thở", "có khó thở", "breathlessness");
+      addAns("Không khó thở", "không khó thở", "breathlessness");
     }
     if (lower.includes("tức ngực")) {
       addAns("Có tức ngực", "có tức ngực");
@@ -391,8 +392,8 @@ function buildClarifyAnswerSamples(questions, clarificationItems) {
       addAns("Hơn 1 tuần", "kéo dài hơn 1 tuần");
     }
     if (lower.includes("sốt")) {
-      addAns("Có sốt cao", "sốt cao");
-      addAns("Không sốt", "không sốt");
+      addAns("Có sốt cao", "sốt cao", "fever");
+      addAns("Không sốt", "không sốt", "fever");
     }
     if (lower.includes("chảy mũi") || lower.includes("hắt hơi")) {
       addAns("Có sổ mũi", "sổ mũi");
@@ -409,7 +410,8 @@ function buildClarifyAnswerSamples(questions, clarificationItems) {
   return answers.slice(0, 8);
 }
 
-function buildAssistantCardHtml(msg) {
+function buildAssistantCardHtml(msg, isCurrentTurn) {
+  const disabled = isCurrentTurn ? "" : " disabled";
   const s = msg.structured;
   if (!s) {
     return `<div class="diagnosis-card"><p>${escapeHtml(msg.content)}</p></div>`;
@@ -519,7 +521,7 @@ function buildAssistantCardHtml(msg) {
     const symBtns = s.suggested_symptoms
       .map(
         (sym) =>
-          `<button type="button" class="sym-suggest-btn" data-sym="${escapeHtml(sym)}">+ ${escapeHtml(sym)}</button>`
+          `<button type="button" class="sym-suggest-btn" data-sym="${escapeHtml(sym)}"${disabled}>+ ${escapeHtml(sym)}</button>`
       )
       .join("");
     mainSectionHtml += `
@@ -535,7 +537,7 @@ function buildAssistantCardHtml(msg) {
     const qBtns = s.clarifying_questions
       .map((q, index) => {
         const numbered = s.clarification_items?.[index]?.kind === "yes_no" ? index + 1 : "";
-        return `<button type="button" class="clarify-pill-btn" data-clarify="${escapeHtml(q)}" data-question-number="${numbered}">${numbered ? `${numbered}. ` : ""}${escapeHtml(q)}</button>`;
+        return `<button type="button" class="clarify-pill-btn" data-clarify="${escapeHtml(q)}" data-question-number="${numbered}"${disabled}>${numbered ? `${numbered}. ` : ""}${escapeHtml(q)}</button>`;
       })
       .join("");
     const sampleAnswers = buildClarifyAnswerSamples(s.clarifying_questions, s.clarification_items);
@@ -546,7 +548,7 @@ function buildAssistantCardHtml(msg) {
           ${sampleAnswers
             .map(
               (a) =>
-                `<button type="button" class="clarify-answer-btn" data-answer-text="${escapeHtml(a.text)}">${escapeHtml(a.label)}</button>`
+                `<button type="button" class="clarify-answer-btn" data-answer-text="${escapeHtml(a.text)}" data-answer-group="${a.group}" aria-pressed="false"${disabled}>${escapeHtml(a.label)}</button>`
             )
             .join("")}
         </div>`
@@ -619,7 +621,7 @@ function syncAllSelectedToInput() {
 }
 
 function bindClarifyingButtons() {
-  els.chatStream.querySelectorAll(".clarify-pill-btn").forEach((btn) => {
+  els.chatStream.querySelectorAll(".clarify-pill-btn:enabled").forEach((btn) => {
     btn.addEventListener("click", () => {
       const q = btn.dataset.clarify || "";
       els.chatInput.placeholder = `Trả lời gợi ý: ${q}`;
@@ -632,9 +634,19 @@ function bindClarifyingButtons() {
     });
   });
 
-  els.chatStream.querySelectorAll(".clarify-answer-btn, .sym-suggest-btn").forEach((btn) => {
+  els.chatStream.querySelectorAll(".clarify-answer-btn:enabled, .sym-suggest-btn:enabled").forEach((btn) => {
     btn.addEventListener("click", () => {
-      btn.classList.toggle("is-selected");
+      const selected = btn.classList.toggle("is-selected");
+      const group = btn.dataset.answerGroup;
+      if (selected && group) {
+        btn.closest(".clarify-answer-list").querySelectorAll(".clarify-answer-btn.is-selected").forEach((other) => {
+          if (other !== btn && other.dataset.answerGroup === group) {
+            other.classList.remove("is-selected");
+            other.setAttribute("aria-pressed", "false");
+          }
+        });
+      }
+      if (btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", String(selected));
       syncAllSelectedToInput();
       els.chatInput.focus();
     });
@@ -645,10 +657,7 @@ function scrollToBottom() {
   els.chatStream.scrollTop = els.chatStream.scrollHeight;
 }
 
-async function submitCurrentInput() {
-  const fullText = els.chatInput.value.trim();
-  if (!fullText) return;
-
+function resetChatInput() {
   els.chatInput.value = "";
   els.chatInput.dataset.autoText = "";
   els.chatInput.placeholder = DEFAULT_CHAT_PLACEHOLDER;
@@ -659,7 +668,13 @@ async function submitCurrentInput() {
     els.quickDrawer.classList.add("is-collapsed");
     els.btnToggleSymptoms.setAttribute("aria-expanded", "false");
   }
+}
 
+async function submitCurrentInput() {
+  if (state.isSending) return;
+  const fullText = els.chatInput.value.trim();
+  if (!fullText) return;
+  resetChatInput();
   await sendChatMessage(fullText);
 }
 
@@ -711,6 +726,11 @@ async function sendChatMessage(text) {
 }
 
 async function handleNewCase() {
+  if (state.isSending) return;
+  state.isSending = true;
+  els.btnNewCase.disabled = true;
+  els.btnClearChat.disabled = true;
+  els.btnSend.disabled = true;
   try {
     const res = await apiJson("/api/chat/new-case", {
       method: "POST",
@@ -718,21 +738,29 @@ async function handleNewCase() {
       body: JSON.stringify({ session_id: state.sessionId }),
     });
     state.dialogueState = res.dialogue_state;
-    els.chatInput.placeholder = DEFAULT_CHAT_PLACEHOLDER;
+    resetChatInput();
+    renderChatStream();
     updateInspectors();
   } catch (err) {
     console.error(err);
+  } finally {
+    state.isSending = false;
+    els.btnNewCase.disabled = false;
+    els.btnClearChat.disabled = false;
+    els.btnSend.disabled = false;
+    els.chatInput.focus();
   }
 }
 
 async function handleClearChat() {
+  if (state.isSending) return;
   try {
     const res = await apiJson(`/api/history?session_id=${encodeURIComponent(state.sessionId)}`, {
       method: "DELETE",
     });
     state.messages = [];
     state.dialogueState = res.dialogue_state;
-    els.chatInput.placeholder = DEFAULT_CHAT_PLACEHOLDER;
+    resetChatInput();
     renderChatStream();
     updateInspectors();
   } catch (err) {
