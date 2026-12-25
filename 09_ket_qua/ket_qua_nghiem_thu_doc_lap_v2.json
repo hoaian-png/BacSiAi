@@ -8,11 +8,11 @@
   "label_type": "nhãn QA kỹ thuật nội bộ (chưa thẩm định lâm sàng)",
   "extraction_prf": {
     "tp": 14,
-    "fp": 2,
+    "fp": 1,
     "fn": 0,
-    "precision": 0.875,
+    "precision": 0.9333,
     "recall": 1.0,
-    "f1": 0.9333
+    "f1": 0.9655
   },
   "status_accuracy": 1.0,
   "flag_accuracy": 1.0,
@@ -38,33 +38,33 @@
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 61.94
+              "confidence": 64.8
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 25.52
+              "confidence": 21.91
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 2.89
+              "confidence": 3.31
             }
           ]
         },
         "symptom_to_diagnosis": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "urinary tract infection",
-              "confidence": 55.32
+              "confidence": 57.15
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 23.74
+              "confidence": 20.15
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 8.39
+              "confidence": 10.56
             }
           ]
         },
@@ -97,7 +97,7 @@
       "datasets": {
         "symptom2disease": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "peptic ulcer disease",
@@ -160,37 +160,37 @@
       "datasets": {
         "symptom2disease": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 34.67
+              "confidence": 35.65
             },
             {
               "disease": "Common Cold",
-              "confidence": 25.93
+              "confidence": 20.9
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 21.61
+              "confidence": 18.62
             }
           ]
         },
         "symptom_to_diagnosis": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 53.1
+              "confidence": 54.65
             },
             {
               "disease": "common cold",
-              "confidence": 23.42
+              "confidence": 14.37
             },
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 10.85
+              "confidence": 9.72
             }
           ]
         },
@@ -223,37 +223,37 @@
       "datasets": {
         "symptom2disease": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "Fungal infection",
-              "confidence": 47.19
+              "confidence": 44.46
             },
             {
               "disease": "Psoriasis",
-              "confidence": 17.18
+              "confidence": 26.18
             },
             {
-              "disease": "Chicken pox",
-              "confidence": 15.3
+              "disease": "Acne",
+              "confidence": 10.81
             }
           ]
         },
         "symptom_to_diagnosis": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "fungal infection",
-              "confidence": 55.42
+              "confidence": 48.1
             },
             {
               "disease": "psoriasis",
-              "confidence": 12.44
+              "confidence": 32.55
             },
             {
-              "disease": "drug reaction",
-              "confidence": 9.28
+              "disease": "jaundice",
+              "confidence": 3.88
             }
           ]
         },
@@ -285,37 +285,37 @@
       "datasets": {
         "symptom2disease": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "Hypertension",
-              "confidence": 70.32
+              "confidence": 71.25
             },
             {
               "disease": "Cervical spondylosis",
-              "confidence": 12.0
+              "confidence": 7.87
             },
             {
-              "disease": "drug reaction",
-              "confidence": 2.63
+              "disease": "Dengue",
+              "confidence": 2.94
             }
           ]
         },
         "symptom_to_diagnosis": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "hypertension",
-              "confidence": 70.03
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 11.09
+              "confidence": 57.0
             },
             {
               "disease": "cervical spondylosis",
-              "confidence": 7.3
+              "confidence": 7.84
+            },
+            {
+              "disease": "arthritis",
+              "confidence": 5.28
             }
           ]
         },
@@ -369,37 +369,37 @@
       "datasets": {
         "symptom2disease": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "Cervical spondylosis",
-              "confidence": 29.74
+              "confidence": 54.0
             },
             {
               "disease": "Arthritis",
-              "confidence": 19.03
+              "confidence": 19.67
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 12.81
+              "confidence": 4.09
             }
           ]
         },
         "symptom_to_diagnosis": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "cervical spondylosis",
-              "confidence": 30.03
-            },
-            {
-              "disease": "diabetes",
-              "confidence": 15.46
+              "confidence": 44.24
             },
             {
               "disease": "arthritis",
-              "confidence": 10.38
+              "confidence": 10.33
+            },
+            {
+              "disease": "diabetes",
+              "confidence": 5.75
             }
           ]
         },
@@ -431,37 +431,37 @@
       "datasets": {
         "symptom2disease": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
-              "disease": "gastroesophageal reflux disease",
-              "confidence": 14.23
-            },
-            {
               "disease": "peptic ulcer disease",
-              "confidence": 11.59
+              "confidence": 11.16
             },
             {
-              "disease": "allergy",
-              "confidence": 9.35
+              "disease": "gastroesophageal reflux disease",
+              "confidence": 11.09
+            },
+            {
+              "disease": "drug reaction",
+              "confidence": 9.56
             }
           ]
         },
         "symptom_to_diagnosis": {
           "status": "ok",
-          "reason": "ok",
+          "reason": "text_needs_clarification",
           "top3": [
             {
               "disease": "allergy",
-              "confidence": 25.65
+              "confidence": 22.46
             },
             {
-              "disease": "diabetes",
-              "confidence": 8.27
+              "disease": "arthritis",
+              "confidence": 9.04
             },
             {
-              "disease": "drug reaction",
-              "confidence": 6.13
+              "disease": "peptic ulcer disease",
+              "confidence": 5.8
             }
           ]
         },
@@ -498,15 +498,15 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 75.09
+              "confidence": 70.1
             },
             {
               "disease": "Migraine",
-              "confidence": 8.83
+              "confidence": 15.11
             },
             {
-              "disease": "peptic ulcer disease",
-              "confidence": 6.08
+              "disease": "Hypertension",
+              "confidence": 4.18
             }
           ]
         },
@@ -516,15 +516,15 @@
           "top3": [
             {
               "disease": "gastroesophageal reflux disease",
-              "confidence": 74.62
+              "confidence": 77.44
             },
             {
               "disease": "peptic ulcer disease",
-              "confidence": 14.22
+              "confidence": 6.59
             },
             {
-              "disease": "hypertension",
-              "confidence": 2.91
+              "disease": "migraine",
+              "confidence": 6.08
             }
           ]
         },
@@ -534,15 +534,15 @@
           "top3": [
             {
               "disease": "iron deficiency anemia",
-              "confidence": 86.13
+              "confidence": 82.73
             },
             {
               "disease": "hiatal hernia",
-              "confidence": 6.98
+              "confidence": 6.71
             },
             {
-              "disease": "hemorrhoids",
-              "confidence": 1.25
+              "disease": "coronary atherosclerosis",
+              "confidence": 4.29
             }
           ]
         }
